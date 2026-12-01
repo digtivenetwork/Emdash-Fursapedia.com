@@ -1,50 +1,650 @@
 ---
-import { getEmDashCollection, getSiteSettings } from "emdash";
-import { Image } from "emdash/ui";
-import Base from "../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
-
-const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
-	orderBy: { published_at: "desc" },
-	limit: 10,
-});
-const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
-	await getSiteSettings(),
-);
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+import Landing from "../layouts/Landing.astro";
 ---
 
-<Base title={siteTitle} description={siteTagline}>
-	<h1>Recent Posts</h1>
+<Landing
+	title="Fursapedia — Learn. Find. Verify. Decide"
+	description="Telusuri informasi broker di Indonesia, termasuk profil, status perizinan, dan produk yang ditawarkan. Berbasis data regulator dan bursa resmi."
+>
 
-	{
-		posts.length === 0 ? (
-			<p>
-				No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
-			</p>
-		) : (
-			<ul>
-				{posts.map((post) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
-							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
-						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-						{post.data.publishedAt && (
-							<time datetime={post.data.publishedAt.toISOString()}>
-								{post.data.publishedAt.toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})}
-							</time>
-						)}
-					</li>
-				))}
-			</ul>
-		)
-	}
-</Base>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-starfield" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 id="heroTitle">Learn. Find. Verify. Decide</h1>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <form class="hero-search" action="#direktori" role="search">
+          <img class="search-star" src="/assets/icons/icon-star-gray.svg" alt="" width="34" height="34" />
+          <label class="sr-only" for="heroSearch">Cari broker</label>
+          <input id="heroSearch" type="search" placeholder="Ketik nama broker, nomor izin, atau domain website" autocomplete="off" />
+          <button class="btn btn-primary hero-cta" type="submit">
+            Cek Broker
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+
+        <div class="hero-quick">
+          <div class="quick-label">
+            <img src="/assets/icons/icon-badge-yellow-sparkle.svg" alt="" width="42" height="30" />
+            <span>Cek Cepat</span>
+          </div>
+          <div class="quick-chips">
+            <a href="#direktori">Broker Berizin Bappebti</a>
+            <a href="#direktori">Anggota JFX</a>
+            <a href="#direktori">Anggota ICDX</a>
+            <a href="#summary">Broker dengan Peringatan</a>
+          </div>
+        </div>
+
+        <p class="hero-copy">
+          Telusuri informasi broker di Indonesia, termasuk profil, status perizinan, dan produk yang ditawarkan.<br />
+          <span>Berbasis data regulator dan bursa resmi.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ RINGKASAN DATA ============ -->
+    <section class="section summary" id="summary" aria-labelledby="summaryTitle">
+      <div class="container">
+        <h2 class="section-title center" id="summaryTitle">Ringkasan Data Fursapedia</h2>
+        <div class="summary-grid">
+          <article class="stat-dark">
+            <div class="stat-head">
+              <span class="stat-label">Broker terdaftar</span>
+              <strong class="stat-number">68</strong>
+            </div>
+            <p class="stat-note">68 berizin Bappebti aktif</p>
+            <img class="stat-dots" src="/assets/images/decoration-broker-dots.svg" alt="" aria-hidden="true" />
+            <a class="stat-cta light" href="#summary">
+              Bandingkan Broker
+              <span class="arrow-circle dark-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+          </article>
+
+          <div class="summary-stack">
+            <article class="stat-light stat-sources">
+              <div class="stat-head">
+                <span class="stat-label">Sumber data resmi</span>
+                <strong class="stat-number">05</strong>
+              </div>
+              <div class="source-chips">
+                <span>BAPPEBTI</span><span>JFX</span><span>ICDX</span><span>KBI</span><span>ICH</span>
+              </div>
+            </article>
+
+            <article class="stat-light stat-updated">
+              <div class="updated-head">
+                <img src="/assets/images/decoration-status-halo.svg" alt="" width="26" height="26" />
+                <span>Data diperbarui</span>
+              </div>
+              <strong>17 Nov 2026</strong>
+              <a href="#summary">Lihat metodologi verifikasi</a>
+            </article>
+          </div>
+
+          <div class="summary-stack">
+            <article class="stat-light stat-warning">
+              <div class="stat-head">
+                <span class="stat-label">Peringatan aktif</span>
+                <strong class="stat-number">43</strong>
+              </div>
+              <p class="stat-note">Izin dicabut atau tidak ditemukan didata regulator</p>
+              <a class="stat-cta dark" href="#summary">
+                Lihat Daftar
+                <span class="arrow-circle light-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+            </article>
+
+            <article class="stat-navy">
+              <span>Cek Broker<br />Sekarang</span>
+              <span class="arrow-circle light-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APA YANG BISA DIPERIKSA ============ -->
+    <section class="section checks" id="checks" aria-labelledby="checksTitle">
+      <div class="container">
+        <h2 class="section-title" id="checksTitle">Apa yang Bisa Anda Periksa di Fursapedia?</h2>
+        <div class="check-row" id="checkRow">
+          <button class="check-card" type="button" data-index="0" aria-expanded="false">
+            <span class="check-num">01</span>
+            <span class="check-vertical">Kenali Broker Sebelum Memilih</span>
+            <span class="check-expanded">
+              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
+              <span class="check-content">
+                <span class="check-title">Kenali Broker Sebelum Memilih</span>
+                <span class="check-desc">Panduan singkat memilih broker sebelum membuka akun trading.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="check-card active" type="button" data-index="1" aria-expanded="true">
+            <span class="check-num">02</span>
+            <span class="check-vertical">Identitas Perusahaan</span>
+            <span class="check-expanded">
+              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
+              <span class="check-content">
+                <span class="check-title">Identitas Perusahaan</span>
+                <span class="check-desc">Nama badan hukum, brand, dan informasi perusahaan broker.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="check-card" type="button" data-index="2" aria-expanded="false">
+            <span class="check-num">03</span>
+            <span class="check-vertical">Status Legalitas</span>
+            <span class="check-expanded">
+              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
+              <span class="check-content">
+                <span class="check-title">Status Legalitas</span>
+                <span class="check-desc">Status izin Bappebti, keanggotaan bursa, dan riwayat sanksi.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="check-card" type="button" data-index="3" aria-expanded="false">
+            <span class="check-num">04</span>
+            <span class="check-vertical">Bursa &amp; Kliring</span>
+            <span class="check-expanded">
+              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
+              <span class="check-content">
+                <span class="check-title">Bursa &amp; Kliring</span>
+                <span class="check-desc">Bursa tempat terdaftar dan lembaga kliring yang menaungi dana Anda.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="check-card" type="button" data-index="4" aria-expanded="false">
+            <span class="check-num">05</span>
+            <span class="check-vertical">Riwayat Verifikasi</span>
+            <span class="check-expanded">
+              <span class="check-icon"><img src="/assets/icons/illustration-identitas-perusahaan-blue.svg" alt="" width="66" height="73" /></span>
+              <span class="check-content">
+                <span class="check-title">Riwayat Verifikasi</span>
+                <span class="check-desc">Jejak verifikasi data dan tanggal pembaruan terakhir tiap broker.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIREKTORI BROKER ============ -->
+    <section class="section directory" id="direktori" aria-labelledby="directoryTitle">
+      <div class="container">
+        <div class="dir-head">
+          <h2 class="section-title" id="directoryTitle">Filter Broker</h2>
+          <p>Atur sesuaikan preferensimu.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-search">
+            <div class="search-field">
+              <img src="/assets/icons/icon-search-gray.svg" alt="" width="18" height="18" />
+              <input type="search" placeholder="Cari nama broker atau regulator..." aria-label="Cari nama broker atau regulator" />
+            </div>
+            <span class="filter-hint">Cari berdasarkan nama broker, regulator, atau lisensi.</span>
+          </div>
+
+          <div class="filter-grid">
+            <fieldset class="filter-field">
+              <legend>Komisi trading</legend>
+              <label class="radio"><input type="radio" name="komisi" checked /><span></span>Semua</label>
+              <label class="radio"><input type="radio" name="komisi" /><span></span>Tanpa komisi</label>
+              <label class="radio"><input type="radio" name="komisi" /><span></span>Ada komisi</label>
+            </fieldset>
+
+            <label class="filter-field">
+              <span class="field-label">Bursa</span>
+              <span class="select-wrap">
+                <select><option>Semua bursa</option><option>JFX</option><option>ICDX</option></select>
+                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+
+            <label class="filter-field">
+              <span class="field-label">Kliring</span>
+              <span class="select-wrap">
+                <select><option>Semua</option><option>KBI</option><option>ICH</option></select>
+                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+
+            <label class="filter-field">
+              <span class="field-label">Status Izin</span>
+              <span class="select-wrap">
+                <select><option>Semua</option><option>Berizin</option><option>Peringatan</option><option>Dicabut</option></select>
+                <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+          </div>
+
+          <div class="filter-actions">
+            <fieldset class="filter-field fitur">
+              <legend>Fitur tambahan</legend>
+              <label class="check"><input type="checkbox" /><span></span>Memiliki SPA</label>
+              <label class="check"><input type="checkbox" /><span></span>Ada Peringatan</label>
+            </fieldset>
+            <div class="filter-buttons">
+              <button class="btn btn-ghost" type="button">Reset filter</button>
+              <button class="btn btn-primary" type="button">Terapkan filter</button>
+            </div>
+          </div>
+
+          <div class="filter-note">
+            <p><strong>Baru mulai trading?</strong> Deposit minimum adalah dana awal untuk membuka akun. Bandingkan juga biaya dan risikonya, bukan hanya bonus.</p>
+            <a href="#articles">Pahami istilah trading <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="list-head">
+          <div>
+            <h3>Semua broker</h3>
+            <p>Menampilkan 1–9 dari 68 broker ditemukan</p>
+          </div>
+          <div class="sort">
+            <span>Urutkan:</span>
+            <button class="sort-btn" type="button">A–Z (default) <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="sort-btn" type="button">Terakhir Diverifikasi</button>
+          </div>
+        </div>
+
+        <div class="broker-grid">
+          <!-- 1 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/01-xtb-indonesia-berjangka.png" alt="Logo XTB Indonesia Berjangka" /></div>
+              <div class="broker-id">
+                <h4>XTB Indonesia Berjangka</h4>
+                <p>Multi-Aset. Est. 2004</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>8389202...</b></div>
+              <div><small>Bursa</small><b>FX / ICDX</b></div>
+              <div><small>Kliring</small><b>ICH</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-bank-filled-navy.svg" alt="Desktop" /></i>
+                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
+              </div>
+              <span class="spa">SPA / SPAB: 9912 / 8923</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/02-monex-investindo-futures.png" alt="Logo Monex Investindo Futures" /></div>
+              <div class="broker-id">
+                <h4>Monex Investindo Futures</h4>
+                <p>Futures. Est. 1999</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>8839183...</b></div>
+              <div><small>Bursa</small><b>FX / ICDX</b></div>
+              <div><small>Kliring</small><b>KBI</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
+              </div>
+              <span class="spa muted">SPA / SPAB: -</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/03-finex-bisnis-solusi-futures.png" alt="Logo Finex Bisnis Solusi Futures" /></div>
+              <div class="broker-id">
+                <h4>Finex Bisnis Solusi Futures</h4>
+                <p>Forex. Est. 2012</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>8239183...</b></div>
+              <div><small>Bursa</small><b>ICDX</b></div>
+              <div><small>Kliring</small><b>KBI</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
+                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
+              </div>
+              <span class="spa">SPA / SPAB: 9452 / 5323</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/04-cyber-futures.png" alt="Logo Cyber Futures" /></div>
+              <div class="broker-id">
+                <h4>Cyber Futures</h4>
+                <p>Forex. Est. 2004</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>8834183...</b></div>
+              <div><small>Bursa</small><b>ICDX</b></div>
+              <div><small>Kliring</small><b>ICH</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+              </div>
+              <span class="spa">SPA / SPAB: 1212 / 5423</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/05-dupoin-futures-indonesia.png" alt="Logo Dupoin Futures Indonesia" /></div>
+              <div class="broker-id">
+                <h4>Dupoin Futures Indonesia</h4>
+                <p>Forex. Est. 2019</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>3439183...</b></div>
+              <div><small>Bursa</small><b>FX / ICDX</b></div>
+              <div><small>Kliring</small><b>ICH</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
+              </div>
+              <span class="spa muted">SPA / SPAB: -</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/06-trijaya-pratama-futures.png" alt="Logo Trijaya Pratama Futures" /></div>
+              <div class="broker-id">
+                <h4>Trijaya Pratama Futures</h4>
+                <p>Futures. Est. 2001</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>8129183...</b></div>
+              <div><small>Bursa</small><b>FX</b></div>
+              <div><small>Kliring</small><b>KBI</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+              </div>
+              <span class="spa">SPA / SPAB: 9222 / 5323</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/07-quickpro-berjangka-ind.png" alt="Logo Quickpro Berjangka Indonesia" /></div>
+              <div class="broker-id">
+                <h4>Quickpro Berjangka Ind...</h4>
+                <p>Futures. Est. 2005</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>3239183...</b></div>
+              <div><small>Bursa</small><b>FX / ICDX</b></div>
+              <div><small>Kliring</small><b>ICH</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+              </div>
+              <span class="spa">SPA / SPAB: 7712 / 7763</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/08-maxco-futures.png" alt="Logo Maxco Futures" /></div>
+              <div class="broker-id">
+                <h4>Maxco Futures</h4>
+                <p>Futures. Est. 2010</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>1239183...</b></div>
+              <div><small>Bursa</small><b>FX</b></div>
+              <div><small>Kliring</small><b>KBI</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i>MT4</i><i>MT5</i>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
+                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
+              </div>
+              <span class="spa">SPA / SPAB: 7412 / 8643</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="broker-card">
+            <div class="broker-head">
+              <div class="broker-logo"><img src="/assets/broker-logos/09-pluang-pg-berjangka.png" alt="Logo Pluang PG Berjangka" /></div>
+              <div class="broker-id">
+                <h4>Pluang (PG Berjangka)</h4>
+                <p>Futures. Est. 2014</p>
+              </div>
+              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
+            </div>
+            <div class="broker-facts">
+              <div><small>Izin Usaha</small><b>4539183...</b></div>
+              <div><small>Bursa</small><b>FX / ICDX</b></div>
+              <div><small>Kliring</small><b>ICH</b></div>
+            </div>
+            <div class="broker-mid">
+              <div class="platforms">
+                <span>Platform</span>
+                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
+                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
+              </div>
+              <span class="spa muted">SPA / SPAB: -</span>
+            </div>
+            <div class="broker-foot">
+              <div class="broker-marks">
+                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+              </div>
+              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="list-foot">
+          <div>
+            <p class="list-count">Menampilkan 1–20 dari 68 broker</p>
+            <p class="list-disclaimer">Trading memiliki risiko. Pastikan Anda memahami biaya dan ketentuan masing-masing broker.</p>
+          </div>
+          <nav class="pagination" aria-label="Halaman broker">
+            <a href="#" aria-label="Sebelumnya">‹</a>
+            <a href="#" class="current" aria-current="page">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#" aria-label="Berikutnya">›</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARTIKEL TERBARU ============ -->
+    <section class="section articles" id="articles" aria-labelledby="articlesTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="articlesTitle">Artikel Terbaru</h2>
+          <a class="link-arrow" href="#articles">Lihat semua <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="article-grid">
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-cek-legalitas-broker.jpeg" alt="Ilustrasi cek legalitas broker" /></a>
+            <h3><a href="#articles">Cara Mengecek Legalitas Broker Forex di Bappebti: Panduan Langkah demi Langkah</a></h3>
+            <p>Pelajari langkah mengecek izin broker di Bappebti dan mencocokkan identitasnya sebelum membuka akun.</p>
+          </article>
+
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-spa-vs-spab.jpeg" alt="Ilustrasi SPA versus SPAB" /></a>
+            <h3><a href="#articles">SPA vs SPAB: Apa Bedanya dan Mengapa Penting?</a></h3>
+            <p>Kenali perbedaan SPA dan SPAB serta hal yang perlu Anda pahami sebelum memilih layanan trading.</p>
+          </article>
+
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-rekening-terpisah.jpeg" alt="Ilustrasi rekening terpisah" /></a>
+            <h3><a href="#articles">Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur</a></h3>
+            <p>Pahami fungsi rekening terpisah dan cara memeriksa tujuan setoran agar dana Anda tidak tercampur dengan dana operasional broker.</p>
+          </article>
+
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-cek-legalitas-broker.jpeg" alt="Ilustrasi cek legalitas broker" /></a>
+            <h3><a href="#articles">Cara Mengecek Legalitas Broker Forex di Bappebti: Panduan Langkah demi Langkah</a></h3>
+            <p>Pelajari langkah mengecek izin broker di Bappebti dan mencocokkan identitasnya sebelum membuka akun.</p>
+          </article>
+
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-spa-vs-spab.jpeg" alt="Ilustrasi SPA versus SPAB" /></a>
+            <h3><a href="#articles">SPA vs SPAB: Apa Bedanya dan Mengapa Penting?</a></h3>
+            <p>Kenali perbedaan SPA dan SPAB serta hal yang perlu Anda pahami sebelum memilih layanan trading.</p>
+          </article>
+
+          <article class="article-card">
+            <a class="article-thumb" href="#articles"><img src="/assets/images/artikel-rekening-terpisah.jpeg" alt="Ilustrasi rekening terpisah" /></a>
+            <h3><a href="#articles">Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur</a></h3>
+            <p>Pahami fungsi rekening terpisah dan cara memeriksa tujuan setoran agar dana Anda tidak tercampur dengan dana operasional broker.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALAT BANTU ============ -->
+    <section class="section tools" id="tools" aria-labelledby="toolsTitle">
+      <div class="container">
+        <h2 class="section-title" id="toolsTitle">Alat Bantu</h2>
+        <div class="tool-grid">
+          <a class="tool-card" href="#tools">
+            <div class="tool-head"><h3>Kurs Mata Uang</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
+            <p>Konversi 160+ mata uang ke rupiah, diperbarui harian</p>
+          </a>
+          <a class="tool-card" href="#tools">
+            <div class="tool-head"><h3>Kalkulator Trading</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
+            <p>Hitung ukuran posisi sebelum membuka transaksi</p>
+          </a>
+          <a class="tool-card" href="#tools">
+            <div class="tool-head"><h3>Kalender Ekonomi</h3><img src="/assets/icons/icon-akar-icons-arrow-up-right-blue.svg" alt="" width="28" height="28" /></div>
+            <p>Jadwal rilis data yang menggerakkan pasar</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="section newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+      <div class="container">
+        <div class="newsletter-panel">
+          <h2 id="newsletterTitle">Dapatkan Kabar Perubahan Izin dan Peringatan Broker</h2>
+          <p>Berlangganan untuk update status izin, peringatan broker, dan panduan edukasi. Bisa berhenti kapan saja.</p>
+          <form class="newsletter-form" action="#" method="post">
+            <label class="sr-only" for="newsletterEmail">Email</label>
+            <input id="newsletterEmail" type="email" placeholder="email@anda.com" required />
+            <button class="btn btn-primary" type="submit">Berlangganan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  
+</Landing>

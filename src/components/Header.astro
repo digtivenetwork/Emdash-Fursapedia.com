@@ -1,0 +1,81 @@
+---
+// Header situs — sticky, dengan dropdown mobile
+---
+
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Fursapedia — Beranda">
+        <img class="brand-mark" src="/assets/icons/logo-mark.svg" alt="" width="31" height="36" />
+        <img class="brand-word" src="/assets/icons/logo-wordmark.svg" alt="Fursapedia" width="138" height="20" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <ul>
+          <li class="has-menu">
+            <button class="nav-link" type="button" aria-expanded="false">
+              Direktori
+              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="submenu">
+              <a href="#direktori">Semua Broker</a>
+              <a href="#summary">Bandingkan Broker</a>
+              <a href="#checks">Panduan Memilih</a>
+            </div>
+          </li>
+          <li class="has-menu">
+            <button class="nav-link" type="button" aria-expanded="false">
+              Waspada
+              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="submenu">
+              <a href="#summary">Peringatan Aktif</a>
+              <a href="#articles">Artikel Edukasi</a>
+              <a href="#newsletter">Berlangganan Kabar</a>
+            </div>
+          </li>
+          <li class="has-menu">
+            <button class="nav-link" type="button" aria-expanded="false">
+              Edukasi
+              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="submenu">
+              <a href="#articles">Artikel Terbaru</a>
+              <a href="#tools">Alat Bantu</a>
+              <a href="#checks">Apa yang Bisa Diperiksa</a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#footer">Tentang</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Dropdown menu mobile -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Navigasi mobile">
+        <details>
+          <summary>Direktori <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="#direktori">Semua Broker</a>
+          <a href="#summary">Bandingkan Broker</a>
+          <a href="#checks">Panduan Memilih</a>
+        </details>
+        <details>
+          <summary>Waspada <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="#summary">Peringatan Aktif</a>
+          <a href="#articles">Artikel Edukasi</a>
+          <a href="#newsletter">Berlangganan Kabar</a>
+        </details>
+        <details>
+          <summary>Edukasi <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="#articles">Artikel Terbaru</a>
+          <a href="#tools">Alat Bantu</a>
+          <a href="#checks">Apa yang Bisa Diperiksa</a>
+        </details>
+        <a class="mobile-link" href="#footer">Tentang</a>
+        <a class="btn btn-primary mobile-cta" href="#direktori">Cek Broker</a>
+      </nav>
+    </div>
+  </header>
