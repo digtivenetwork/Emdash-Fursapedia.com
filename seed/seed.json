@@ -64,6 +64,126 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "brokers",
+			"label": "Brokers",
+			"labelSingular": "Broker",
+			"description": "Broker directory entries",
+			"supports": ["drafts", "revisions", "preview", "search"],
+			"routable": false,
+			"titleField": "name",
+			"dateField": "verified_at",
+			"admin": {
+				"listColumns": ["license_number", "license_status", "verified_at"]
+			},
+			"fields": [
+				{
+					"slug": "name",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true,
+					"indexed": true
+				},
+				{
+					"slug": "tagline",
+					"label": "Tagline",
+					"type": "string"
+				},
+				{
+					"slug": "license_number",
+					"label": "License Number",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "license_status",
+					"label": "License Status",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": ["licensed", "warning", "revoked"]
+					}
+				},
+				{
+					"slug": "commission",
+					"label": "Commission",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": ["none", "yes"]
+					}
+				},
+				{
+					"slug": "has_spa",
+					"label": "Has SPA",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": ["yes", "no"]
+					}
+				},
+				{
+					"slug": "has_warning",
+					"label": "Has Warning",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": ["yes", "no"]
+					}
+				},
+				{
+					"slug": "platforms",
+					"label": "Platforms",
+					"type": "multiSelect",
+					"validation": {
+						"options": ["MT4", "MT5", "Desktop", "Aplikasi", "Dompet digital"]
+					}
+				},
+				{
+					"slug": "spa_number",
+					"label": "SPA Number",
+					"type": "string"
+				},
+				{
+					"slug": "spab_number",
+					"label": "SPAB Number",
+					"type": "string"
+				},
+				{
+					"slug": "verified",
+					"label": "Verified",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": ["yes", "no"]
+					}
+				},
+				{
+					"slug": "verified_at",
+					"label": "Verified At",
+					"type": "datetime",
+					"indexed": true
+				},
+				{
+					"slug": "logo_path",
+					"label": "Logo Path",
+					"type": "string"
+				},
+				{
+					"slug": "domain",
+					"label": "Domain",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "regulator",
+					"label": "Regulator",
+					"type": "string",
+					"searchable": true
+				}
+			]
 		}
 	],
 	"taxonomies": [
@@ -98,6 +218,40 @@
 				{
 					"slug": "example",
 					"label": "Example"
+				}
+			]
+		},
+		{
+			"name": "exchange",
+			"label": "Exchanges",
+			"labelSingular": "Exchange",
+			"hierarchical": false,
+			"collections": ["brokers"],
+			"terms": [
+				{
+					"slug": "jfx",
+					"label": "JFX"
+				},
+				{
+					"slug": "icdx",
+					"label": "ICDX"
+				}
+			]
+		},
+		{
+			"name": "clearing",
+			"label": "Clearing Houses",
+			"labelSingular": "Clearing House",
+			"hierarchical": false,
+			"collections": ["brokers"],
+			"terms": [
+				{
+					"slug": "kbi",
+					"label": "KBI"
+				},
+				{
+					"slug": "ich",
+					"label": "ICH"
 				}
 			]
 		}
@@ -227,6 +381,227 @@
 				"taxonomies": {
 					"category": ["general"],
 					"tag": ["starter", "example"]
+				}
+			}
+		],
+		"brokers": [
+			{
+				"id": "broker-xtb-indonesia-berjangka",
+				"status": "published",
+				"data": {
+					"name": "XTB Indonesia Berjangka",
+					"tagline": "Multi-Aset. Est. 2004",
+					"license_number": "8389202...",
+					"license_status": "licensed",
+					"commission": "none",
+					"has_spa": "yes",
+					"has_warning": "no",
+					"platforms": ["MT4", "MT5", "Desktop", "Aplikasi"],
+					"spa_number": "9912",
+					"spab_number": "8923",
+					"verified": "yes",
+					"verified_at": "2025-08-12T01:00:00.000Z",
+					"logo_path": "/assets/broker-logos/01-xtb-indonesia-berjangka.png",
+					"domain": "xtb.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx", "icdx"],
+					"clearing": ["ich"]
+				}
+			},
+			{
+				"id": "broker-monex-investindo-futures",
+				"status": "published",
+				"data": {
+					"name": "Monex Investindo Futures",
+					"tagline": "Futures. Est. 1999",
+					"license_number": "8839183...",
+					"license_status": "licensed",
+					"commission": "yes",
+					"has_spa": "no",
+					"has_warning": "no",
+					"platforms": ["MT4", "MT5", "Dompet digital"],
+					"verified": "yes",
+					"verified_at": "2025-08-12T02:00:00.000Z",
+					"logo_path": "/assets/broker-logos/02-monex-investindo-futures.png",
+					"domain": "monex.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx", "icdx"],
+					"clearing": ["kbi"]
+				}
+			},
+			{
+				"id": "broker-finex-bisnis-solusi-futures",
+				"status": "published",
+				"data": {
+					"name": "Finex Bisnis Solusi Futures",
+					"tagline": "Forex. Est. 2012",
+					"license_number": "8239183...",
+					"license_status": "licensed",
+					"commission": "yes",
+					"has_spa": "yes",
+					"has_warning": "no",
+					"platforms": ["MT4", "MT5", "Dompet digital", "Aplikasi"],
+					"spa_number": "9452",
+					"spab_number": "5323",
+					"verified": "yes",
+					"verified_at": "2025-08-12T03:00:00.000Z",
+					"logo_path": "/assets/broker-logos/03-finex-bisnis-solusi-futures.png",
+					"domain": "finex.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["icdx"],
+					"clearing": ["kbi"]
+				}
+			},
+			{
+				"id": "broker-cyber-futures",
+				"status": "published",
+				"data": {
+					"name": "Cyber Futures",
+					"tagline": "Forex. Est. 2004",
+					"license_number": "8834183...",
+					"license_status": "warning",
+					"commission": "yes",
+					"has_spa": "yes",
+					"has_warning": "yes",
+					"platforms": ["MT4", "MT5"],
+					"spa_number": "1212",
+					"spab_number": "5423",
+					"verified": "no",
+					"verified_at": "2025-08-12T04:00:00.000Z",
+					"logo_path": "/assets/broker-logos/04-cyber-futures.png",
+					"domain": "cyberfutures.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["icdx"],
+					"clearing": ["ich"]
+				}
+			},
+			{
+				"id": "broker-dupoin-futures-indonesia",
+				"status": "published",
+				"data": {
+					"name": "Dupoin Futures Indonesia",
+					"tagline": "Forex. Est. 2019",
+					"license_number": "3439183...",
+					"license_status": "licensed",
+					"commission": "none",
+					"has_spa": "no",
+					"has_warning": "no",
+					"platforms": ["Dompet digital"],
+					"verified": "yes",
+					"verified_at": "2025-08-12T05:00:00.000Z",
+					"logo_path": "/assets/broker-logos/05-dupoin-futures-indonesia.png",
+					"domain": "dupoin.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx", "icdx"],
+					"clearing": ["ich"]
+				}
+			},
+			{
+				"id": "broker-trijaya-pratama-futures",
+				"status": "published",
+				"data": {
+					"name": "Trijaya Pratama Futures",
+					"tagline": "Futures. Est. 2001",
+					"license_number": "8129183...",
+					"license_status": "warning",
+					"commission": "yes",
+					"has_spa": "yes",
+					"has_warning": "yes",
+					"platforms": ["MT4", "MT5"],
+					"spa_number": "9222",
+					"spab_number": "5323",
+					"verified": "no",
+					"verified_at": "2025-08-12T06:00:00.000Z",
+					"logo_path": "/assets/broker-logos/06-trijaya-pratama-futures.png",
+					"domain": "trijayafutures.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx"],
+					"clearing": ["kbi"]
+				}
+			},
+			{
+				"id": "broker-quickpro-berjangka-indonesia",
+				"status": "published",
+				"data": {
+					"name": "Quickpro Berjangka Indonesia",
+					"tagline": "Futures. Est. 2005",
+					"license_number": "3239183...",
+					"license_status": "licensed",
+					"commission": "yes",
+					"has_spa": "yes",
+					"has_warning": "no",
+					"platforms": ["MT4", "MT5"],
+					"spa_number": "7712",
+					"spab_number": "7763",
+					"verified": "yes",
+					"verified_at": "2025-08-12T07:00:00.000Z",
+					"logo_path": "/assets/broker-logos/07-quickpro-berjangka-ind.png",
+					"domain": "quickpro.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx", "icdx"],
+					"clearing": ["ich"]
+				}
+			},
+			{
+				"id": "broker-maxco-futures",
+				"status": "published",
+				"data": {
+					"name": "Maxco Futures",
+					"tagline": "Futures. Est. 2010",
+					"license_number": "1239183...",
+					"license_status": "licensed",
+					"commission": "none",
+					"has_spa": "yes",
+					"has_warning": "no",
+					"platforms": ["MT4", "MT5", "Dompet digital", "Aplikasi"],
+					"spa_number": "7412",
+					"spab_number": "8643",
+					"verified": "yes",
+					"verified_at": "2025-08-12T08:00:00.000Z",
+					"logo_path": "/assets/broker-logos/08-maxco-futures.png",
+					"domain": "maxco.co.id",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx"],
+					"clearing": ["kbi"]
+				}
+			},
+			{
+				"id": "broker-pluang-pg-berjangka",
+				"status": "published",
+				"data": {
+					"name": "Pluang (PG Berjangka)",
+					"tagline": "Futures. Est. 2014",
+					"license_number": "4539183...",
+					"license_status": "licensed",
+					"commission": "none",
+					"has_spa": "no",
+					"has_warning": "no",
+					"platforms": ["Dompet digital", "Aplikasi"],
+					"verified": "no",
+					"verified_at": "2025-08-12T09:00:00.000Z",
+					"logo_path": "/assets/broker-logos/09-pluang-pg-berjangka.png",
+					"domain": "pluang.com",
+					"regulator": "Bappebti"
+				},
+				"taxonomies": {
+					"exchange": ["jfx", "icdx"],
+					"clearing": ["ich"]
 				}
 			}
 		]

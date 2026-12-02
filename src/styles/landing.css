@@ -829,6 +829,7 @@ fieldset.filter-field legend { width: 100%; }
 .broker-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 18px 18px 14px;
   background: #fff;
   border: 1px solid #eef1f5;

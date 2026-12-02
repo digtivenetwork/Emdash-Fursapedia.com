@@ -1,5 +1,186 @@
 ---
+import { getEmDashCollection, getTaxonomyTerms } from "emdash";
 import Landing from "../layouts/Landing.astro";
+
+const PER_PAGE = 9;
+const params = Astro.url.searchParams;
+
+const exchangeTerms = await getTaxonomyTerms("exchange", { includeCounts: false });
+const clearingTerms = await getTaxonomyTerms("clearing", { includeCounts: false });
+const exchangeSlugs = new Set(exchangeTerms.map((term) => term.slug));
+const clearingSlugs = new Set(clearingTerms.map((term) => term.slug));
+
+const licenseStatusOptions = [
+	{ value: "licensed", label: "Berizin" },
+	{ value: "warning", label: "Peringatan" },
+	{ value: "revoked", label: "Dicabut" },
+];
+const licenseStatusSlugs = new Set(licenseStatusOptions.map((option) => option.value));
+
+const q = (params.get("q") ?? "").trim();
+const requestedCommission = params.get("commission") ?? "";
+const commission =
+	requestedCommission === "none" || requestedCommission === "yes"
+		? requestedCommission
+		: "";
+const requestedExchange = params.get("exchange") ?? "";
+const exchange = exchangeSlugs.has(requestedExchange) ? requestedExchange : "";
+const requestedClearing = params.get("clearing") ?? "";
+const clearing = clearingSlugs.has(requestedClearing) ? requestedClearing : "";
+const requestedLicenseStatus = params.get("license_status") ?? "";
+const licenseStatus = licenseStatusSlugs.has(requestedLicenseStatus)
+	? requestedLicenseStatus
+	: "";
+const spa = params.get("spa") === "1";
+const warning = params.get("warning") === "1";
+const sort = params.get("sort") === "verified" ? "verified" : "az";
+const requestedPage = Number.parseInt(params.get("page") ?? "1", 10);
+const pageNumber = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+const hasActiveFilters = Boolean(
+	q || commission || exchange || clearing || licenseStatus || spa || warning,
+);
+
+const where: Record<string, string | string[]> = {};
+if (commission) where.commission = commission;
+if (exchange) where.exchange = exchange;
+if (clearing) where.clearing = clearing;
+if (licenseStatus) where.license_status = licenseStatus;
+if (spa) where.has_spa = "yes";
+if (warning) where.has_warning = "yes";
+
+const orderBy: Record<string, "asc" | "desc"> =
+	sort === "verified"
+		? { verified_at: "desc", name: "asc" }
+		: { name: "asc" };
+
+const {
+	entries: brokerEntries,
+	error: brokersError,
+	cacheHint: brokersCacheHint,
+} = await getEmDashCollection("brokers", {
+	status: "published",
+	where,
+	orderBy,
+});
+if (brokersError) throw brokersError;
+if (Astro.cache?.enabled) Astro.cache.set(brokersCacheHint);
+
+let summaryBrokers = brokerEntries;
+if (Object.keys(where).length > 0) {
+	const { entries, error, cacheHint } = await getEmDashCollection("brokers", {
+		status: "published",
+		orderBy: { name: "asc" },
+	});
+	if (error) throw error;
+	if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+	summaryBrokers = entries;
+}
+
+const totalBrokerCount = summaryBrokers.length;
+const licensedBrokerCount = summaryBrokers.filter(
+	(broker) => broker.data.license_status === "licensed",
+).length;
+const warningBrokerCount = summaryBrokers.filter(
+	(broker) => broker.data.has_warning === "yes",
+).length;
+const latestVerifiedTime = summaryBrokers.reduce((latest, broker) => {
+	const time = Date.parse(broker.data.verified_at ?? "");
+	return Number.isNaN(time) ? latest : Math.max(latest, time);
+}, 0);
+
+const queryTerms = q.toLocaleLowerCase("id-ID").split(/\s+/).filter(Boolean);
+const filteredBrokers = brokerEntries.filter((broker) => {
+	if (queryTerms.length === 0) return true;
+	const data = broker.data;
+	const haystack = [data.name, data.license_number, data.domain, data.regulator]
+		.filter(Boolean)
+		.join(" ")
+		.toLocaleLowerCase("id-ID");
+	return queryTerms.every((term) => haystack.includes(term));
+});
+
+const total = filteredBrokers.length;
+const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+const currentPage = Math.min(pageNumber, totalPages);
+const startIndex = (currentPage - 1) * PER_PAGE;
+const pageBrokers = filteredBrokers.slice(startIndex, startIndex + PER_PAGE);
+const rangeStart = total === 0 ? 0 : startIndex + 1;
+const rangeEnd = total === 0 ? 0 : startIndex + pageBrokers.length;
+
+const filterParams = new URLSearchParams();
+if (q) filterParams.set("q", q);
+if (commission) filterParams.set("commission", commission);
+if (exchange) filterParams.set("exchange", exchange);
+if (clearing) filterParams.set("clearing", clearing);
+if (licenseStatus) filterParams.set("license_status", licenseStatus);
+if (spa) filterParams.set("spa", "1");
+if (warning) filterParams.set("warning", "1");
+
+function listHref(nextSort: "az" | "verified", page = 1) {
+	const nextParams = new URLSearchParams(filterParams);
+	nextParams.set("sort", nextSort);
+	if (page > 1) nextParams.set("page", String(page));
+	return `/?${nextParams.toString()}#direktori`;
+}
+
+const verifiedDateFormatter = new Intl.DateTimeFormat("id-ID", {
+	day: "2-digit",
+	month: "2-digit",
+	year: "numeric",
+	timeZone: "Asia/Jakarta",
+});
+
+const updatedDateFormatter = new Intl.DateTimeFormat("id-ID", {
+	day: "2-digit",
+	month: "short",
+	year: "numeric",
+	timeZone: "Asia/Jakarta",
+});
+
+const updatedDateLabel = latestVerifiedTime
+	? updatedDateFormatter.format(new Date(latestVerifiedTime))
+	: "—";
+
+function formatVerifiedAt(value: unknown) {
+	if (typeof value !== "string" || value === "") return "";
+	const date = new Date(value);
+	return Number.isNaN(date.getTime()) ? "" : verifiedDateFormatter.format(date);
+}
+
+const termOrder: Record<string, string[]> = {
+	exchange: ["jfx", "icdx"],
+	clearing: ["kbi", "ich"],
+};
+
+function termLabels(
+	terms: Record<string, Array<{ slug: string; label: string }>> | undefined,
+	taxonomy: string,
+) {
+	const order = termOrder[taxonomy] ?? [];
+	return [...(terms?.[taxonomy] ?? [])]
+		.sort((a, b) => {
+			const aIndex = order.indexOf(a.slug);
+			const bIndex = order.indexOf(b.slug);
+			return (aIndex === -1 ? order.length : aIndex) - (bIndex === -1 ? order.length : bIndex);
+		})
+		.map((term) => term.label)
+		.join(" / ");
+}
+
+const platformIcons: Record<string, { src: string; alt: string }> = {
+	Desktop: {
+		src: "/assets/icons/icon-ant-design-bank-filled-navy.svg",
+		alt: "Desktop",
+	},
+	Aplikasi: {
+		src: "/assets/icons/icon-fe-app-menu-red.svg",
+		alt: "Aplikasi",
+	},
+	"Dompet digital": {
+		src: "/assets/icons/icon-ant-design-wallet-outlined-blue.svg",
+		alt: "Dompet digital",
+	},
+};
 ---
 
 <Landing
@@ -15,10 +196,10 @@ import Landing from "../layouts/Landing.astro";
         <h1 id="heroTitle">Learn. Find. Verify. Decide</h1>
         <div class="hero-glow" aria-hidden="true"></div>
 
-        <form class="hero-search" action="#direktori" role="search">
+        <form class="hero-search" action="/#direktori" method="get" role="search">
           <img class="search-star" src="/assets/icons/icon-star-gray.svg" alt="" width="34" height="34" />
           <label class="sr-only" for="heroSearch">Cari broker</label>
-          <input id="heroSearch" type="search" placeholder="Ketik nama broker, nomor izin, atau domain website" autocomplete="off" />
+          <input id="heroSearch" name="q" type="search" value={q} placeholder="Ketik nama broker, nomor izin, atau domain website" autocomplete="off" />
           <button class="btn btn-primary hero-cta" type="submit">
             Cek Broker
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -53,9 +234,9 @@ import Landing from "../layouts/Landing.astro";
           <article class="stat-dark">
             <div class="stat-head">
               <span class="stat-label">Broker terdaftar</span>
-              <strong class="stat-number">68</strong>
+              <strong class="stat-number">{String(totalBrokerCount).padStart(2, "0")}</strong>
             </div>
-            <p class="stat-note">68 berizin Bappebti aktif</p>
+            <p class="stat-note">{licensedBrokerCount} berizin Bappebti aktif</p>
             <img class="stat-dots" src="/assets/images/decoration-broker-dots.svg" alt="" aria-hidden="true" />
             <a class="stat-cta light" href="#summary">
               Bandingkan Broker
@@ -81,7 +262,7 @@ import Landing from "../layouts/Landing.astro";
                 <img src="/assets/images/decoration-status-halo.svg" alt="" width="26" height="26" />
                 <span>Data diperbarui</span>
               </div>
-              <strong>17 Nov 2026</strong>
+              <strong>{updatedDateLabel}</strong>
               <a href="#summary">Lihat metodologi verifikasi</a>
             </article>
           </div>
@@ -90,9 +271,9 @@ import Landing from "../layouts/Landing.astro";
             <article class="stat-light stat-warning">
               <div class="stat-head">
                 <span class="stat-label">Peringatan aktif</span>
-                <strong class="stat-number">43</strong>
+                <strong class="stat-number">{String(warningBrokerCount).padStart(2, "0")}</strong>
               </div>
-              <p class="stat-note">Izin dicabut atau tidak ditemukan didata regulator</p>
+              <p class="stat-note">Broker dengan status peringatan di data regulator</p>
               <a class="stat-cta dark" href="#summary">
                 Lihat Daftar
                 <span class="arrow-circle light-arrow" aria-hidden="true">
@@ -188,11 +369,11 @@ import Landing from "../layouts/Landing.astro";
           <p>Atur sesuaikan preferensimu.</p>
         </div>
 
-        <div class="filter-panel">
+        <form class="filter-panel" action="/#direktori" method="get">
           <div class="filter-search">
             <div class="search-field">
               <img src="/assets/icons/icon-search-gray.svg" alt="" width="18" height="18" />
-              <input type="search" placeholder="Cari nama broker atau regulator..." aria-label="Cari nama broker atau regulator" />
+              <input type="search" name="q" value={q} placeholder="Cari nama broker atau regulator..." aria-label="Cari nama broker atau regulator" />
             </div>
             <span class="filter-hint">Cari berdasarkan nama broker, regulator, atau lisensi.</span>
           </div>
@@ -200,15 +381,20 @@ import Landing from "../layouts/Landing.astro";
           <div class="filter-grid">
             <fieldset class="filter-field">
               <legend>Komisi trading</legend>
-              <label class="radio"><input type="radio" name="komisi" checked /><span></span>Semua</label>
-              <label class="radio"><input type="radio" name="komisi" /><span></span>Tanpa komisi</label>
-              <label class="radio"><input type="radio" name="komisi" /><span></span>Ada komisi</label>
+              <label class="radio"><input type="radio" name="commission" value="" checked={commission === ""} /><span></span>Semua</label>
+              <label class="radio"><input type="radio" name="commission" value="none" checked={commission === "none"} /><span></span>Tanpa komisi</label>
+              <label class="radio"><input type="radio" name="commission" value="yes" checked={commission === "yes"} /><span></span>Ada komisi</label>
             </fieldset>
 
             <label class="filter-field">
               <span class="field-label">Bursa</span>
               <span class="select-wrap">
-                <select><option>Semua bursa</option><option>JFX</option><option>ICDX</option></select>
+                <select name="exchange">
+                  <option value="">Semua bursa</option>
+                  {exchangeTerms.map((term) => (
+                    <option value={term.slug} selected={exchange === term.slug}>{term.label}</option>
+                  ))}
+                </select>
                 <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </label>
@@ -216,7 +402,12 @@ import Landing from "../layouts/Landing.astro";
             <label class="filter-field">
               <span class="field-label">Kliring</span>
               <span class="select-wrap">
-                <select><option>Semua</option><option>KBI</option><option>ICH</option></select>
+                <select name="clearing">
+                  <option value="">Semua</option>
+                  {clearingTerms.map((term) => (
+                    <option value={term.slug} selected={clearing === term.slug}>{term.label}</option>
+                  ))}
+                </select>
                 <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </label>
@@ -224,7 +415,12 @@ import Landing from "../layouts/Landing.astro";
             <label class="filter-field">
               <span class="field-label">Status Izin</span>
               <span class="select-wrap">
-                <select><option>Semua</option><option>Berizin</option><option>Peringatan</option><option>Dicabut</option></select>
+                <select name="license_status">
+                  <option value="">Semua</option>
+                  {licenseStatusOptions.map((option) => (
+                    <option value={option.value} selected={licenseStatus === option.value}>{option.label}</option>
+                  ))}
+                </select>
                 <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </label>
@@ -233,12 +429,12 @@ import Landing from "../layouts/Landing.astro";
           <div class="filter-actions">
             <fieldset class="filter-field fitur">
               <legend>Fitur tambahan</legend>
-              <label class="check"><input type="checkbox" /><span></span>Memiliki SPA</label>
-              <label class="check"><input type="checkbox" /><span></span>Ada Peringatan</label>
+              <label class="check"><input type="checkbox" name="spa" value="1" checked={spa} /><span></span>Memiliki SPA</label>
+              <label class="check"><input type="checkbox" name="warning" value="1" checked={warning} /><span></span>Ada Peringatan</label>
             </fieldset>
             <div class="filter-buttons">
-              <button class="btn btn-ghost" type="button">Reset filter</button>
-              <button class="btn btn-primary" type="button">Terapkan filter</button>
+              <a class="btn btn-ghost" href="/#direktori">Reset filter</a>
+              <button class="btn btn-primary" type="submit">Terapkan filter</button>
             </div>
           </div>
 
@@ -246,319 +442,90 @@ import Landing from "../layouts/Landing.astro";
             <p><strong>Baru mulai trading?</strong> Deposit minimum adalah dana awal untuk membuka akun. Bandingkan juga biaya dan risikonya, bukan hanya bonus.</p>
             <a href="#articles">Pahami istilah trading <span aria-hidden="true">→</span></a>
           </div>
-        </div>
+        </form>
 
         <div class="list-head">
           <div>
-            <h3>Semua broker</h3>
-            <p>Menampilkan 1–9 dari 68 broker ditemukan</p>
+            <h3>{hasActiveFilters ? "Hasil filter" : "Semua broker"}</h3>
+            <p>{total === 0 ? "Tidak ada broker ditemukan" : `Menampilkan ${rangeStart}–${rangeEnd} dari ${total} broker ditemukan`}</p>
           </div>
           <div class="sort">
             <span>Urutkan:</span>
-            <button class="sort-btn" type="button">A–Z (default) <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="sort-btn" type="button">Terakhir Diverifikasi</button>
+            <a class="sort-btn" href={listHref("az")} aria-current={sort === "az" ? "true" : undefined}>A–Z (default) <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="sort-btn" href={listHref("verified")} aria-current={sort === "verified" ? "true" : undefined}>Terakhir Diverifikasi</a>
           </div>
         </div>
 
-        <div class="broker-grid">
-          <!-- 1 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/01-xtb-indonesia-berjangka.png" alt="Logo XTB Indonesia Berjangka" /></div>
-              <div class="broker-id">
-                <h4>XTB Indonesia Berjangka</h4>
-                <p>Multi-Aset. Est. 2004</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8389202...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-bank-filled-navy.svg" alt="Desktop" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 9912 / 8923</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 2 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/02-monex-investindo-futures.png" alt="Logo Monex Investindo Futures" /></div>
-              <div class="broker-id">
-                <h4>Monex Investindo Futures</h4>
-                <p>Futures. Est. 1999</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8839183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 3 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/03-finex-bisnis-solusi-futures.png" alt="Logo Finex Bisnis Solusi Futures" /></div>
-              <div class="broker-id">
-                <h4>Finex Bisnis Solusi Futures</h4>
-                <p>Forex. Est. 2012</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8239183...</b></div>
-              <div><small>Bursa</small><b>ICDX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 9452 / 5323</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 4 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/04-cyber-futures.png" alt="Logo Cyber Futures" /></div>
-              <div class="broker-id">
-                <h4>Cyber Futures</h4>
-                <p>Forex. Est. 2004</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8834183...</b></div>
-              <div><small>Bursa</small><b>ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 1212 / 5423</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 5 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/05-dupoin-futures-indonesia.png" alt="Logo Dupoin Futures Indonesia" /></div>
-              <div class="broker-id">
-                <h4>Dupoin Futures Indonesia</h4>
-                <p>Forex. Est. 2019</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>3439183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 6 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/06-trijaya-pratama-futures.png" alt="Logo Trijaya Pratama Futures" /></div>
-              <div class="broker-id">
-                <h4>Trijaya Pratama Futures</h4>
-                <p>Futures. Est. 2001</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>8129183...</b></div>
-              <div><small>Bursa</small><b>FX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 9222 / 5323</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 7 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/07-quickpro-berjangka-ind.png" alt="Logo Quickpro Berjangka Indonesia" /></div>
-              <div class="broker-id">
-                <h4>Quickpro Berjangka Ind...</h4>
-                <p>Futures. Est. 2005</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>3239183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-              </div>
-              <span class="spa">SPA / SPAB: 7712 / 7763</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 8 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/08-maxco-futures.png" alt="Logo Maxco Futures" /></div>
-              <div class="broker-id">
-                <h4>Maxco Futures</h4>
-                <p>Futures. Est. 2010</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>1239183...</b></div>
-              <div><small>Bursa</small><b>FX</b></div>
-              <div><small>Kliring</small><b>KBI</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i>MT4</i><i>MT5</i>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa">SPA / SPAB: 7412 / 8643</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-                <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <!-- 9 -->
-          <article class="broker-card">
-            <div class="broker-head">
-              <div class="broker-logo"><img src="/assets/broker-logos/09-pluang-pg-berjangka.png" alt="Logo Pluang PG Berjangka" /></div>
-              <div class="broker-id">
-                <h4>Pluang (PG Berjangka)</h4>
-                <p>Futures. Est. 2014</p>
-              </div>
-              <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">12/08/2025</a></div>
-            </div>
-            <div class="broker-facts">
-              <div><small>Izin Usaha</small><b>4539183...</b></div>
-              <div><small>Bursa</small><b>FX / ICDX</b></div>
-              <div><small>Kliring</small><b>ICH</b></div>
-            </div>
-            <div class="broker-mid">
-              <div class="platforms">
-                <span>Platform</span>
-                <i class="ico"><img src="/assets/icons/icon-ant-design-wallet-outlined-blue.svg" alt="Dompet digital" /></i>
-                <i class="ico"><img src="/assets/icons/icon-fe-app-menu-red.svg" alt="Aplikasi" /></i>
-              </div>
-              <span class="spa muted">SPA / SPAB: -</span>
-            </div>
-            <div class="broker-foot">
-              <div class="broker-marks">
-                <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
-              </div>
-              <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
+        {pageBrokers.length === 0 ? (
+          <div class="filter-note">
+            <p>Tidak ada broker yang cocok dengan filter Anda. Coba ubah atau reset filter.</p>
+          </div>
+        ) : (
+          <div class="broker-grid">
+            {pageBrokers.map((broker) => {
+              const data = broker.data;
+              const showSpa = data.has_spa === "yes" && Boolean(data.spa_number && data.spab_number);
+              const spaLabel = showSpa ? `${data.spa_number} / ${data.spab_number}` : "-";
+              return (
+                <article class="broker-card">
+                  <div class="broker-head">
+                    <div class="broker-logo"><img src={data.logo_path} alt={`Logo ${data.name}`} /></div>
+                    <div class="broker-id">
+                      <h4>{data.name}</h4>
+                      <p>{data.tagline}</p>
+                    </div>
+                    <div class="verified-date">Terakhir Diverifikasi<br /><a href="#">{formatVerifiedAt(data.verified_at)}</a></div>
+                  </div>
+                  <div class="broker-facts">
+                    <div><small>Izin Usaha</small><b>{data.license_number}</b></div>
+                    <div><small>Bursa</small><b>{termLabels(data.terms, "exchange") || "-"}</b></div>
+                    <div><small>Kliring</small><b>{termLabels(data.terms, "clearing") || "-"}</b></div>
+                  </div>
+                  <div class="broker-mid">
+                    <div class="platforms">
+                      <span>Platform</span>
+                      {(data.platforms ?? []).map((platform) => {
+                        const icon = platformIcons[platform];
+                        return icon ? (
+                          <i class="ico"><img src={icon.src} alt={icon.alt} /></i>
+                        ) : (
+                          <i>{platform}</i>
+                        );
+                      })}
+                    </div>
+                    <span class={showSpa ? "spa" : "spa muted"}>SPA / SPAB: {spaLabel}</span>
+                  </div>
+                  <div class="broker-foot">
+                    <div class="broker-marks">
+                      <img src="/assets/icons/icon-bookmark-navy.svg" alt="Simpan" width="16" height="20" />
+                      {data.verified === "yes" && (
+                        <span class="verified-dot" title="Terverifikasi"><img src="/assets/icons/icon-verified-blue.svg" alt="Terverifikasi" width="12" height="12" /></span>
+                      )}
+                    </div>
+                    <a class="btn-profile" href="#">Lihat Profil <span aria-hidden="true">→</span></a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
         <div class="list-foot">
           <div>
-            <p class="list-count">Menampilkan 1–20 dari 68 broker</p>
+            {total > 0 && (
+              <p class="list-count">{`Menampilkan ${rangeStart}–${rangeEnd} dari ${total} broker`}</p>
+            )}
             <p class="list-disclaimer">Trading memiliki risiko. Pastikan Anda memahami biaya dan ketentuan masing-masing broker.</p>
           </div>
-          <nav class="pagination" aria-label="Halaman broker">
-            <a href="#" aria-label="Sebelumnya">‹</a>
-            <a href="#" class="current" aria-current="page">1</a>
-            <a href="#">2</a>
-            <a href="#">3</a>
-            <a href="#">4</a>
-            <a href="#" aria-label="Berikutnya">›</a>
-          </nav>
+          {totalPages > 1 && (
+            <nav class="pagination" aria-label="Halaman broker">
+              <a href={listHref(sort, Math.max(1, currentPage - 1))} aria-label="Sebelumnya">‹</a>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                <a href={listHref(sort, page)} class={page === currentPage ? "current" : undefined} aria-current={page === currentPage ? "page" : undefined}>{page}</a>
+              ))}
+              <a href={listHref(sort, Math.min(totalPages, currentPage + 1))} aria-label="Berikutnya">›</a>
+            </nav>
+          )}
         </div>
       </div>
     </section>

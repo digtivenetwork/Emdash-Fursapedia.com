@@ -115,19 +115,4 @@
       panel.appendChild(note);
     });
   }
-
-  /* ---------- Hero search -> scroll ke direktori ---------- */
-  var search = document.querySelector(".hero-search");
-  if (search) {
-    search.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var input = document.getElementById("heroSearch");
-      var target = document.getElementById("direktori");
-      if (target) target.scrollIntoView({ behavior: "smooth" });
-      if (input && input.value.trim() === "") {
-        var dirSearch = document.querySelector(".filter-search input");
-        if (dirSearch) window.setTimeout(function () { dirSearch.focus(); }, 550);
-      }
-    });
-  }
 })();
