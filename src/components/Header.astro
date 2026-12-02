@@ -7,6 +7,7 @@
       <a href="/" class="brand" aria-label="Fursapedia — Beranda">
         <img class="brand-mark" src="/assets/icons/logo-mark.svg" alt="" width="31" height="36" />
         <img class="brand-word" src="/assets/icons/logo-wordmark.svg" alt="Fursapedia" width="138" height="20" />
+        <img class="brand-full" src="/assets/icons/logo-fursapedia-fullcolor.svg" alt="Fursapedia" width="214" height="73" />
       </a>
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
@@ -48,6 +49,12 @@
         </ul>
       </nav>
 
+      <form class="header-search" action="/#direktori" method="get" role="search">
+        <label class="sr-only" for="headerSearch">Cari broker</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="headerSearch" name="q" type="search" placeholder="Cari broker..." autocomplete="off" />
+      </form>
+
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
@@ -56,6 +63,11 @@
     <!-- Dropdown menu mobile -->
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav aria-label="Navigasi mobile">
+        <form class="mobile-search" action="/#direktori" method="get" role="search">
+          <label class="sr-only" for="mobileSearch">Cari broker</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="mobileSearch" name="q" type="search" placeholder="Cari broker..." autocomplete="off" />
+        </form>
         <details>
           <summary>Direktori <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <a href="#direktori">Semua Broker</a>
