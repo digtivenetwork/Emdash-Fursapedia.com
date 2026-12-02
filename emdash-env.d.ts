@@ -5,6 +5,33 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Broker {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  tagline?: string;
+  license_number?: string;
+  license_status?: "licensed" | "warning" | "revoked";
+  commission?: "none" | "yes";
+  has_spa?: "yes" | "no";
+  has_warning?: "yes" | "no";
+  platforms?: ("MT4" | "MT5" | "Desktop" | "Aplikasi" | "Dompet digital")[];
+  spa_number?: string;
+  spab_number?: string;
+  verified?: "yes" | "no";
+  verified_at?: string;
+  logo_path?: string;
+  domain?: string;
+  regulator?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Page {
   id: string;
   slug: string | null;
@@ -37,6 +64,7 @@ export interface Post {
 
 declare module "emdash" {
   interface EmDashCollections {
+    brokers: Broker;
     pages: Page;
     posts: Post;
   }
