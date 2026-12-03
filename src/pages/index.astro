@@ -2,6 +2,7 @@
 import { getEmDashCollection, getTaxonomyTerms } from "emdash";
 import Landing from "../layouts/Landing.astro";
 
+const heroTitle = "Learn. Find. Verify. Decide";
 const PER_PAGE = 9;
 const params = Astro.url.searchParams;
 
@@ -193,7 +194,12 @@ const platformIcons: Record<string, { src: string; alt: string }> = {
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-starfield" aria-hidden="true"></div>
       <div class="hero-inner">
-        <h1 id="heroTitle">Learn. Find. Verify. Decide</h1>
+        <h1 id="heroTitle" class="hero-title" aria-label={heroTitle}>
+          {Array.from(heroTitle).map((character, index) => (
+            <span class="hero-title-char" style={`--char-index: ${index}`} aria-hidden="true">{character}</span>
+          ))}
+          <span class="hero-title-caret" aria-hidden="true"></span>
+        </h1>
         <div class="hero-glow" aria-hidden="true"></div>
 
         <form class="hero-search" action="/#direktori" method="get" role="search">
