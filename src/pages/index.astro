@@ -61,6 +61,7 @@ const {
 	status: "published",
 	where,
 	orderBy,
+	limit: 100,
 });
 if (brokersError) throw brokersError;
 if (Astro.cache?.enabled) Astro.cache.set(brokersCacheHint);
@@ -70,6 +71,7 @@ if (Object.keys(where).length > 0) {
 	const { entries, error, cacheHint } = await getEmDashCollection("brokers", {
 		status: "published",
 		orderBy: { name: "asc" },
+		limit: 100,
 	});
 	if (error) throw error;
 	if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -212,10 +214,10 @@ const platformIcons: Record<string, { src: string; alt: string }> = {
             <span>Cek Cepat</span>
           </div>
           <div class="quick-chips">
-            <a href="#direktori">Broker Berizin Bappebti</a>
-            <a href="#direktori">Anggota JFX</a>
-            <a href="#direktori">Anggota ICDX</a>
-            <a href="#summary">Broker dengan Peringatan</a>
+            <a href="/?license_status=licensed#direktori">Broker Berizin Bappebti</a>
+            <a href="/?exchange=jfx#direktori">Anggota JFX</a>
+            <a href="/?exchange=icdx#direktori">Anggota ICDX</a>
+            <a href="/?warning=1#direktori">Broker dengan Peringatan</a>
           </div>
         </div>
 
@@ -274,7 +276,7 @@ const platformIcons: Record<string, { src: string; alt: string }> = {
                 <strong class="stat-number">{String(warningBrokerCount).padStart(2, "0")}</strong>
               </div>
               <p class="stat-note">Broker dengan status peringatan di data regulator</p>
-              <a class="stat-cta dark" href="#summary">
+              <a class="stat-cta dark" href="/?warning=1#direktori">
                 Lihat Daftar
                 <span class="arrow-circle light-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 16V7H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>

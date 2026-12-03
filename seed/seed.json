@@ -69,7 +69,7 @@
 			"slug": "brokers",
 			"label": "Brokers",
 			"labelSingular": "Broker",
-			"description": "Broker directory entries",
+			"description": "Placeholder demo broker entries; not verified against Bappebti or exchange records",
 			"supports": ["drafts", "revisions", "preview", "search"],
 			"routable": false,
 			"titleField": "name",
@@ -390,7 +390,7 @@
 				"status": "published",
 				"data": {
 					"name": "XTB Indonesia Berjangka",
-					"tagline": "Multi-Aset. Est. 2004",
+					"tagline": "Data demo · Multi-Aset. Est. 2004",
 					"license_number": "8389202...",
 					"license_status": "licensed",
 					"commission": "none",
@@ -415,7 +415,7 @@
 				"status": "published",
 				"data": {
 					"name": "Monex Investindo Futures",
-					"tagline": "Futures. Est. 1999",
+					"tagline": "Data demo · Futures. Est. 1999",
 					"license_number": "8839183...",
 					"license_status": "licensed",
 					"commission": "yes",
@@ -438,7 +438,7 @@
 				"status": "published",
 				"data": {
 					"name": "Finex Bisnis Solusi Futures",
-					"tagline": "Forex. Est. 2012",
+					"tagline": "Data demo · Forex. Est. 2012",
 					"license_number": "8239183...",
 					"license_status": "licensed",
 					"commission": "yes",
@@ -463,7 +463,7 @@
 				"status": "published",
 				"data": {
 					"name": "Cyber Futures",
-					"tagline": "Forex. Est. 2004",
+					"tagline": "Data demo · Forex. Est. 2004",
 					"license_number": "8834183...",
 					"license_status": "warning",
 					"commission": "yes",
@@ -488,7 +488,7 @@
 				"status": "published",
 				"data": {
 					"name": "Dupoin Futures Indonesia",
-					"tagline": "Forex. Est. 2019",
+					"tagline": "Data demo · Forex. Est. 2019",
 					"license_number": "3439183...",
 					"license_status": "licensed",
 					"commission": "none",
@@ -511,7 +511,7 @@
 				"status": "published",
 				"data": {
 					"name": "Trijaya Pratama Futures",
-					"tagline": "Futures. Est. 2001",
+					"tagline": "Data demo · Futures. Est. 2001",
 					"license_number": "8129183...",
 					"license_status": "warning",
 					"commission": "yes",
@@ -536,7 +536,7 @@
 				"status": "published",
 				"data": {
 					"name": "Quickpro Berjangka Indonesia",
-					"tagline": "Futures. Est. 2005",
+					"tagline": "Data demo · Futures. Est. 2005",
 					"license_number": "3239183...",
 					"license_status": "licensed",
 					"commission": "yes",
@@ -561,7 +561,7 @@
 				"status": "published",
 				"data": {
 					"name": "Maxco Futures",
-					"tagline": "Futures. Est. 2010",
+					"tagline": "Data demo · Futures. Est. 2010",
 					"license_number": "1239183...",
 					"license_status": "licensed",
 					"commission": "none",
@@ -586,7 +586,7 @@
 				"status": "published",
 				"data": {
 					"name": "Pluang (PG Berjangka)",
-					"tagline": "Futures. Est. 2014",
+					"tagline": "Data demo · Futures. Est. 2014",
 					"license_number": "4539183...",
 					"license_status": "licensed",
 					"commission": "none",

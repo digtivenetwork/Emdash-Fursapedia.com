@@ -2,65 +2,6 @@
 (function () {
   "use strict";
 
-  var header = document.getElementById("siteHeader");
-  var menuToggle = document.getElementById("menuToggle");
-  var mobileMenu = document.getElementById("mobileMenu");
-  var isMobile = function () {
-    return window.matchMedia("(max-width: 960px)").matches;
-  };
-
-  /* ---------- Header sticky: solid saat halaman digulir ---------- */
-  var onScroll = function () {
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  /* ---------- Dropdown menu mobile ---------- */
-  function closeMenu() {
-    mobileMenu.hidden = true;
-    mobileMenu.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Buka menu");
-    header.classList.remove("menu-active");
-    document.body.classList.remove("menu-open");
-  }
-
-  function openMenu() {
-    mobileMenu.hidden = false;
-    mobileMenu.classList.add("open");
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Tutup menu");
-    header.classList.add("menu-active");
-    document.body.classList.add("menu-open");
-  }
-
-  menuToggle.addEventListener("click", function () {
-    if (mobileMenu.hidden) {
-      openMenu();
-    } else {
-      closeMenu();
-    }
-  });
-
-  mobileMenu.addEventListener("click", function (event) {
-    if (event.target.closest("a")) closeMenu();
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeMenu();
-  });
-
-  document.addEventListener("click", function (event) {
-    if (mobileMenu.hidden) return;
-    if (header.contains(event.target)) return;
-    closeMenu();
-  });
-
-  window.addEventListener("resize", function () {
-    if (!isMobile()) closeMenu();
-  });
-
   /* ---------- Submenu desktop (klik keyboard/touch) ---------- */
   document.querySelectorAll(".has-menu > .nav-link").forEach(function (trigger) {
     trigger.addEventListener("click", function (event) {
