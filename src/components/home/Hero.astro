@@ -4,13 +4,28 @@ interface Props {
 }
 
 const { q } = Astro.props;
+const heroTitle = "Learn. Find. Verify. Decide";
 ---
+
+<script is:inline>
+  document.documentElement.classList.add("hero-motion");
+  window.setTimeout(function () {
+    if (document.documentElement.dataset.heroTyping !== "true") {
+      document.documentElement.classList.remove("hero-motion");
+    }
+  }, 4000);
+</script>
 
 <section class="hero" aria-labelledby="heroTitle">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-starfield" aria-hidden="true"></div>
   <div class="hero-inner">
-    <h1 id="heroTitle">Learn. Find. Verify. Decide</h1>
+    <h1 id="heroTitle" aria-label={heroTitle}>
+      {Array.from(heroTitle).map((character) => (
+        <span class="hero-title-char" aria-hidden="true">{character}</span>
+      ))}
+      <span class="hero-title-caret" aria-hidden="true"></span>
+    </h1>
     <div class="hero-glow" aria-hidden="true"></div>
 
     <form class="hero-search" action="/#direktori" method="get" role="search">
@@ -83,6 +98,29 @@ const { q } = Astro.props;
   line-height: 1;
   letter-spacing: -0.028em;
   white-space: nowrap;
+}
+.hero-title-char {
+  display: inline;
+}
+.hero-title-caret {
+  display: none;
+}
+:global(.hero-motion) .hero-title-char {
+  opacity: 0;
+}
+:global(.hero-motion) .hero-title-caret {
+  display: inline-block;
+  width: 0.055em;
+  height: 0.82em;
+  margin-left: 0.08em;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0;
+  vertical-align: -0.04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(.hero-motion) .hero-title-char { opacity: 1; }
+  :global(.hero-motion) .hero-title-caret { display: none; }
 }
 .hero-glow {
   position: relative;
@@ -209,3 +247,36 @@ const { q } = Astro.props;
   .quick-chips a { padding: 7px 12px; font-size: 12.5px; }
 }
 </style>
+
+<script>
+  import { animate, stagger } from "motion";
+
+  const root = document.documentElement;
+  const chars = Array.from(document.querySelectorAll<HTMLElement>(".hero-title-char"));
+  const caret = document.querySelector<HTMLElement>(".hero-title-caret");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  try {
+    if (chars.length > 0 && !reduceMotion) {
+      animate(
+        chars,
+        { opacity: [0, 1] },
+        { duration: 0.01, delay: stagger(0.055, { startDelay: 0.28 }) },
+      );
+
+      if (caret) {
+        animate(
+          caret,
+          { opacity: [0, 1] },
+          { duration: 0.45, repeat: Infinity, repeatType: "reverse", delay: 1.82, ease: "linear" },
+        );
+      }
+    } else {
+      root.classList.remove("hero-motion");
+    }
+
+    root.dataset.heroTyping = "true";
+  } catch {
+    root.classList.remove("hero-motion");
+  }
+</script>
