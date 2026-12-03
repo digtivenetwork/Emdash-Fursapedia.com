@@ -1,8 +1,12 @@
+import { fileURLToPath } from "node:url";
+
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
+
+import { assetsPlugin } from "./src/plugins/assets/index.ts";
 
 const SITE_ORIGIN = process.env.EMDASH_SITE_URL ?? "https://fursapedia.com";
 const SITE_HOSTNAME = new URL(SITE_ORIGIN).hostname;
@@ -11,6 +15,12 @@ const ALLOWED_ORIGINS = ["https://www.fursapedia.com"].filter((origin) => {
 	return hostname === SITE_HOSTNAME || hostname.endsWith(`.${SITE_HOSTNAME}`);
 });
 const DATA_DIR = "/home/u624248332/domains/fursapedia.com";
+const ASSETS_PLUGIN_ENTRY = fileURLToPath(
+	new URL("./src/plugins/assets/index.ts", import.meta.url),
+);
+const ASSETS_ADMIN_ENTRY = fileURLToPath(
+	new URL("./src/plugins/assets/admin.tsx", import.meta.url),
+);
 
 export default defineConfig({
 	output: "server",
@@ -33,6 +43,12 @@ export default defineConfig({
 				directory: process.env.UPLOADS_PATH ?? `${DATA_DIR}/uploads`,
 				baseUrl: "/_emdash/api/media/file",
 			}),
+			plugins: [
+				assetsPlugin({
+					entrypoint: ASSETS_PLUGIN_ENTRY,
+					adminEntry: ASSETS_ADMIN_ENTRY,
+				}),
+			],
 		}),
 	],
 	devToolbar: { enabled: false },

@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/node": "^11.1.5",
     "@astrojs/react": "^7.0.0",
+    "@cloudflare/kumo": "2.19.0",
     "astro": "^7.3.2",
     "emdash": "^1.5.0",
     "motion": "^14.14.0",
