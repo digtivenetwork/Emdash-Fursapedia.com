@@ -14,3 +14,4 @@ data.db-*
 # Local dev (Bun + SQLite lokal)
 .dev
 bun.lock
+.local

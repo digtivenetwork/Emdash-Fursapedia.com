@@ -15,10 +15,13 @@ const ALLOWED_ORIGINS = ["https://www.fursapedia.com"].filter((origin) => {
 	return hostname === SITE_HOSTNAME || hostname.endsWith(`.${SITE_HOSTNAME}`);
 });
 const DATA_DIR = "/home/u624248332/domains/fursapedia.com";
-const ASSETS_PLUGIN_ENTRY = fileURLToPath(
+/** EmDash injects the plugin entrypoint into a virtual module, so it must use
+ * forward slashes: a Windows path would otherwise lose its separators. */
+const toModulePath = (url) => fileURLToPath(url).replaceAll("\\", "/");
+const ASSETS_PLUGIN_ENTRY = toModulePath(
 	new URL("./src/plugins/assets/index.ts", import.meta.url),
 );
-const ASSETS_ADMIN_ENTRY = fileURLToPath(
+const ASSETS_ADMIN_ENTRY = toModulePath(
 	new URL("./src/plugins/assets/admin.tsx", import.meta.url),
 );
 

@@ -167,9 +167,9 @@
 					"indexed": true
 				},
 				{
-					"slug": "logo_path",
-					"label": "Logo Path",
-					"type": "string"
+					"slug": "logo",
+					"label": "Logo",
+					"type": "image"
 				},
 				{
 					"slug": "domain",
@@ -401,7 +401,12 @@
 					"spab_number": "8923",
 					"verified": "yes",
 					"verified_at": "2025-08-12T01:00:00.000Z",
-					"logo_path": "/assets/broker-logos/01-xtb-indonesia-berjangka.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/01-xtb-indonesia-berjangka.png",
+							"alt": "Logo XTB Indonesia Berjangka"
+						}
+					},
 					"domain": "xtb.co.id",
 					"regulator": "Bappebti"
 				},
@@ -424,7 +429,12 @@
 					"platforms": ["MT4", "MT5", "Dompet digital"],
 					"verified": "yes",
 					"verified_at": "2025-08-12T02:00:00.000Z",
-					"logo_path": "/assets/broker-logos/02-monex-investindo-futures.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/02-monex-investindo-futures.png",
+							"alt": "Logo Monex Investindo Futures"
+						}
+					},
 					"domain": "monex.co.id",
 					"regulator": "Bappebti"
 				},
@@ -449,7 +459,12 @@
 					"spab_number": "5323",
 					"verified": "yes",
 					"verified_at": "2025-08-12T03:00:00.000Z",
-					"logo_path": "/assets/broker-logos/03-finex-bisnis-solusi-futures.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/03-finex-bisnis-solusi-futures.png",
+							"alt": "Logo Finex Bisnis Solusi Futures"
+						}
+					},
 					"domain": "finex.co.id",
 					"regulator": "Bappebti"
 				},
@@ -474,7 +489,12 @@
 					"spab_number": "5423",
 					"verified": "no",
 					"verified_at": "2025-08-12T04:00:00.000Z",
-					"logo_path": "/assets/broker-logos/04-cyber-futures.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/04-cyber-futures.png",
+							"alt": "Logo Cyber Futures"
+						}
+					},
 					"domain": "cyberfutures.co.id",
 					"regulator": "Bappebti"
 				},
@@ -497,7 +517,12 @@
 					"platforms": ["Dompet digital"],
 					"verified": "yes",
 					"verified_at": "2025-08-12T05:00:00.000Z",
-					"logo_path": "/assets/broker-logos/05-dupoin-futures-indonesia.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/05-dupoin-futures-indonesia.png",
+							"alt": "Logo Dupoin Futures Indonesia"
+						}
+					},
 					"domain": "dupoin.co.id",
 					"regulator": "Bappebti"
 				},
@@ -522,7 +547,12 @@
 					"spab_number": "5323",
 					"verified": "no",
 					"verified_at": "2025-08-12T06:00:00.000Z",
-					"logo_path": "/assets/broker-logos/06-trijaya-pratama-futures.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/06-trijaya-pratama-futures.png",
+							"alt": "Logo Trijaya Pratama Futures"
+						}
+					},
 					"domain": "trijayafutures.co.id",
 					"regulator": "Bappebti"
 				},
@@ -547,7 +577,12 @@
 					"spab_number": "7763",
 					"verified": "yes",
 					"verified_at": "2025-08-12T07:00:00.000Z",
-					"logo_path": "/assets/broker-logos/07-quickpro-berjangka-ind.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/07-quickpro-berjangka-ind.png",
+							"alt": "Logo Quickpro Berjangka Indonesia"
+						}
+					},
 					"domain": "quickpro.co.id",
 					"regulator": "Bappebti"
 				},
@@ -572,7 +607,12 @@
 					"spab_number": "8643",
 					"verified": "yes",
 					"verified_at": "2025-08-12T08:00:00.000Z",
-					"logo_path": "/assets/broker-logos/08-maxco-futures.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/08-maxco-futures.png",
+							"alt": "Logo Maxco Futures"
+						}
+					},
 					"domain": "maxco.co.id",
 					"regulator": "Bappebti"
 				},
@@ -595,7 +635,12 @@
 					"platforms": ["Dompet digital", "Aplikasi"],
 					"verified": "no",
 					"verified_at": "2025-08-12T09:00:00.000Z",
-					"logo_path": "/assets/broker-logos/09-pluang-pg-berjangka.png",
+					"logo": {
+						"$media": {
+							"file": "assets/broker-logos/09-pluang-pg-berjangka.png",
+							"alt": "Logo Pluang (PG Berjangka)"
+						}
+					},
 					"domain": "pluang.com",
 					"regulator": "Bappebti"
 				},

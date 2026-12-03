@@ -1,4 +1,6 @@
 ---
+import { Image } from "emdash/ui";
+
 import type { HomepageData } from "../../lib/homepage";
 
 type Broker = HomepageData["directory"]["pageBrokers"][number];
@@ -61,7 +63,11 @@ const spaLabel = showSpa ? `${data.spa_number} / ${data.spab_number}` : "-";
 
 <article class="broker-card">
   <div class="broker-head">
-    <div class="broker-logo"><img src={data.logo_path} alt={`Logo ${data.name}`} /></div>
+    <div class="broker-logo">
+      {data.logo ? (
+        <Image image={data.logo} alt={data.logo.alt || `Logo ${data.name}`} />
+      ) : null}
+    </div>
     <div class="broker-id">
       <h4>{data.name}</h4>
       <p>{data.tagline}</p>
