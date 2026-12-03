@@ -23,6 +23,8 @@
   --surface-200: #e9edf2;
   --radius-card: 20px;
   --container: 1440px;
+  --page-gutter: clamp(14px, 2.1vw, 40px);
+  --hero-content-inset: 32px;
   --font-heading: "Outfit", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --shadow-soft: 0 18px 45px rgba(18, 48, 74, 0.08);
@@ -117,31 +119,22 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   inset: 0 0 auto 0;
   z-index: 100;
   padding: clamp(40px, 4.3vw, 64px) 0 0;
-  background: transparent;
-  transition: padding .28s ease, opacity .28s ease;
-}
-.site-header.menu-active {
-  padding: 10px 0;
-  background: rgba(9, 31, 49, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 34px rgba(4, 18, 30, 0.28);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: transparent;
 }
 
 /* Sticky: header menjadi pill gelap dengan logo full-colour */
 .site-header.is-scrolled {
   inset: clamp(14px, 1.7vw, 27px) 0 auto;
-  width: min(1500px, calc(100% - 48px));
+  width: min(var(--container), calc(100% - 96px));
   margin-inline: auto;
-  padding: 0 clamp(18px, 7.5vw, 40px) 0 clamp(22px, 6.6vw, 40px);
-  background: #0D1421;
+  padding: 0;
+  background-color: #0D1421;
   border-radius: 999px;
   border-bottom: 0;
   box-shadow: 0 18px 44px rgba(4, 18, 30, 0.32);
 }
 .site-header.is-scrolled .header-inner {
-  width: 100%;
+  width: min(var(--container), calc(100% - var(--hero-content-inset) * 2));
   height: clamp(64px, 5.2vw, 84px);
 }
 .site-header.is-scrolled .desktop-nav { margin-inline: auto; }
@@ -162,13 +155,33 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   gap: 24px;
 }
 
-.brand { display: flex; align-items: center; gap: 13px; color: #fff; }
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 181px;
+  height: 36px;
+  flex: none;
+  color: #fff;
+}
+.brand-default {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
 .brand-mark { width: 30px; height: 36px; }
 .brand-word { width: 138px; height: auto; }
-.brand-full { display: none; width: clamp(126px, 9.5vw, 152px); height: auto; }
-.site-header.is-scrolled .brand { gap: 0; }
-.site-header.is-scrolled .brand-mark,
-.site-header.is-scrolled .brand-word { display: none; }
+.brand-full {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: none;
+  width: clamp(126px, 9.5vw, 152px);
+  height: auto;
+  transform: translateY(-50%);
+}
+.site-header.is-scrolled .brand { width: clamp(126px, 9.5vw, 152px); }
+.site-header.is-scrolled .brand-default { display: none; }
 .site-header.is-scrolled .brand-full { display: block; }
 
 /* Pencarian di dalam header sticky */
@@ -275,8 +288,8 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   height: 44px;
   padding: 11px 9px;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 10px;
+  border: 0;
+  border-radius: 0;
   cursor: pointer;
   flex-direction: column;
   justify-content: space-between;
@@ -294,15 +307,23 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
 .mobile-menu {
-  width: min(var(--container), calc(100% - 96px));
-  margin: 12px auto 0;
+  position: fixed;
+  top: 90px;
+  left: 16px;
+  right: 16px;
+  z-index: 99;
+  width: auto;
+  max-width: 420px;
+  margin-inline: auto;
   background: #0d2437;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px;
   padding: 12px 18px 20px;
-  max-height: calc(100dvh - 100px);
+  max-height: calc(100dvh - 106px);
   overflow-y: auto;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, .35);
+  overscroll-behavior: contain;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .45);
+  transform-origin: top center;
 }
 .mobile-menu[hidden] { display: none; }
 .mobile-menu nav { display: flex; flex-direction: column; }
@@ -362,7 +383,7 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 /* ============================ HERO ============================ */
 .hero {
   position: relative;
-  margin: clamp(14px, 2.1vw, 40px) clamp(14px, 2.1vw, 40px) 0;
+  margin: var(--page-gutter) var(--page-gutter) 0;
   border-radius: 40px;
   overflow: hidden;
   background: var(--navy-950);
@@ -388,7 +409,7 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 }
 .hero-inner {
   position: relative;
-  width: min(1440px, calc(100% - 64px));
+  width: min(var(--container), calc(100% - var(--hero-content-inset) * 2));
   margin-inline: auto;
   text-align: center;
 }
@@ -1234,14 +1255,20 @@ fieldset.filter-field legend { width: 100%; }
 }
 
 @media (max-width: 960px) {
-  .container, .header-inner, .mobile-menu { width: calc(100% - 48px); }
-  .site-header { padding: 12px 0; }
-  .site-header.is-scrolled, .site-header.menu-active { padding: 8px 0; }
+  :root {
+    --page-gutter: 14px;
+    --hero-content-inset: 20px;
+    --card-margin: 24px;
+  }
+
+  .container { width: calc(100% - 48px); }
+  .header-inner { width: calc(100% - var(--page-gutter) * 2 - var(--hero-content-inset) * 2); }
+  .site-header { padding: 24px 0 0; }
+  .site-header.is-scrolled { padding: 8px 0; }
   .desktop-nav { display: none; }
   .menu-toggle { display: flex; }
 
-  .hero { margin: 14px 14px 0; border-radius: 30px; padding: 126px 0 72px; }
-  .hero-inner { width: calc(100% - 40px); }
+  .hero { margin: var(--page-gutter) var(--page-gutter) 0; border-radius: 30px; padding: 126px 0 72px; }
   .hero h1 { font-size: clamp(40px, 8.4vw, 68px); white-space: normal; }
   .hero-glow { height: 110px; margin-top: -30px; margin-bottom: -24px; background-size: 140% auto; }
   .hero-search { flex-wrap: wrap; padding: 16px; border-radius: 26px; gap: 12px; }
@@ -1330,10 +1357,16 @@ fieldset.filter-field legend { width: 100%; }
 }
 
 @media (max-width: 480px) {
-  .container, .header-inner, .mobile-menu { width: calc(100% - 32px); }
+  :root {
+    --page-gutter: 10px;
+    --card-margin: 16px;
+  }
+
+  .container { width: calc(100% - 32px); }
+  .brand { width: 149px; }
   .brand-mark { width: 24px; height: 29px; }
   .brand-word { width: 112px; }
-  .hero { margin: 10px 10px 0; border-radius: 24px; padding-top: 112px; }
+  .hero { margin: var(--page-gutter) var(--page-gutter) 0; border-radius: 24px; padding-top: 112px; }
   .hero h1 { font-size: clamp(34px, 10.5vw, 46px); }
   .hero-glow { height: 64px; margin-top: -22px; }
   .hero-search { padding: 14px; gap: 10px; }
@@ -1350,20 +1383,6 @@ fieldset.filter-field legend { width: 100%; }
 }
 
 /* ==================== HEADER STICKY — RESPONSIVE ==================== */
-.site-header.is-scrolled.menu-active {
-  inset: 0 0 auto;
-  width: auto;
-  margin-inline: 0;
-  padding: 8px 0;
-  border-radius: 0;
-  background: var(--navy-970);
-  box-shadow: 0 12px 34px rgba(4, 18, 30, 0.28);
-}
-.site-header.is-scrolled.menu-active .header-inner {
-  width: min(var(--container), calc(100% - 48px));
-  height: 56px;
-}
-
 @media (max-width: 1180px) {
   /* Pencarian tetap tampil di header sticky, versi lebih ringkas */
   .site-header.is-scrolled .header-search {
@@ -1377,10 +1396,14 @@ fieldset.filter-field legend { width: 100%; }
 
 @media (max-width: 960px) {
   /* Pencarian pindah ke menu hamburger */
+  .header-search { display: none; }
   .site-header.is-scrolled .header-search { display: none; }
-  .site-header.is-scrolled { padding: 0 18px; }
+  .site-header.is-scrolled {
+    width: calc(100% - var(--card-margin) * 2);
+    padding: 0;
+  }
   .site-header.is-scrolled .header-inner { height: 64px; }
   .site-header.is-scrolled .desktop-nav { margin-inline: 0; }
+  .site-header.is-scrolled .brand { width: 118px; }
   .site-header.is-scrolled .brand-full { width: 118px; }
-  .site-header.is-scrolled .mobile-menu { width: 100%; }
 }
