@@ -46,6 +46,9 @@ export default defineConfig({
 				directory: process.env.UPLOADS_PATH ?? `${DATA_DIR}/uploads`,
 				baseUrl: "/_emdash/api/media/file",
 			}),
+			// Enables the admin's Registry catalog: sandboxed plugins run in a
+			// separate workerd child process (installed with workerd).
+			sandboxRunner: "@emdash-cms/sandbox-workerd/sandbox",
 			plugins: [
 				assetsPlugin({
 					entrypoint: ASSETS_PLUGIN_ENTRY,
