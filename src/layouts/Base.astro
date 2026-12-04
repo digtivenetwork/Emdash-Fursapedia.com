@@ -37,6 +37,11 @@ const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 const menu = menuResult.data;
 
+/** Behind Hostinger's proxy Astro.url is the internal http://localhost URL,
+ * so fall back to the configured site origin for the public URL. */
+const SITE_ORIGIN = process.env.EMDASH_SITE_URL ?? "https://fursapedia.com";
+const pageCanonical = canonical ?? new URL(Astro.url.pathname, SITE_ORIGIN).href;
+
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
@@ -44,7 +49,7 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title,
 	description: pageDescription,
-	canonical,
+	canonical: pageCanonical,
 	image,
 	content,
 	siteName: siteTitle,

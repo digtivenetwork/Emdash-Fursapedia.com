@@ -19,6 +19,7 @@
     "@astrojs/react": "^7.0.0",
     "@cloudflare/kumo": "2.19.0",
     "@emdash-cms/sandbox-workerd": "^0.9.9",
+    "@moorage/plugin-seo": "^0.3.2",
     "astro": "^7.3.2",
     "emdash": "^1.7.0",
     "motion": "^14.14.0",

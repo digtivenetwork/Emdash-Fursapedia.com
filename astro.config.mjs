@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import node from "@astrojs/node";
 import react from "@astrojs/react";
+import seo from "@moorage/plugin-seo";
 import { defineConfig } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
@@ -54,6 +55,7 @@ export default defineConfig({
 					entrypoint: ASSETS_PLUGIN_ENTRY,
 					adminEntry: ASSETS_ADMIN_ENTRY,
 				}),
+				seo,
 			],
 		}),
 	],
