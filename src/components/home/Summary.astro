@@ -10,6 +10,15 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
 	Astro.props;
 ---
 
+<script is:inline>
+  document.documentElement.classList.add("summary-motion");
+  window.setTimeout(function () {
+    if (document.documentElement.dataset.summaryMotion !== "ready") {
+      document.documentElement.classList.remove("summary-motion");
+    }
+  }, 4000);
+</script>
+
 <section class="section summary" id="summary" aria-labelledby="summaryTitle">
   <div class="container">
     <h2 class="section-title center" id="summaryTitle">Ringkasan Data Fursapedia</h2>
@@ -17,7 +26,7 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
       <article class="stat-dark">
         <div class="stat-head">
           <span class="stat-label">Broker terdaftar</span>
-          <strong class="stat-number">{String(totalBrokerCount).padStart(2, "0")}</strong>
+          <strong class="stat-number" data-stat-number>{String(totalBrokerCount).padStart(2, "0")}</strong>
         </div>
         <p class="stat-note">{licensedBrokerCount} berizin Bappebti aktif</p>
         <img class="stat-dots" src="/assets/images/decoration-broker-dots.svg" alt="" aria-hidden="true" />
@@ -33,7 +42,7 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
         <article class="stat-light stat-sources">
           <div class="stat-head">
             <span class="stat-label">Sumber data resmi</span>
-            <strong class="stat-number">05</strong>
+            <strong class="stat-number" data-stat-number>05</strong>
           </div>
           <div class="source-chips">
             <span>BAPPEBTI</span><span>JFX</span><span>ICDX</span><span>KBI</span><span>ICH</span>
@@ -54,7 +63,7 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
         <article class="stat-light stat-warning">
           <div class="stat-head">
             <span class="stat-label">Peringatan aktif</span>
-            <strong class="stat-number">{String(warningBrokerCount).padStart(2, "0")}</strong>
+            <strong class="stat-number" data-stat-number>{String(warningBrokerCount).padStart(2, "0")}</strong>
           </div>
           <p class="stat-note">Broker dengan status peringatan di data regulator</p>
           <a class="stat-cta dark" href="/?warning=1#direktori">
@@ -111,6 +120,11 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
   font-weight: 300;
   line-height: .82;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:global(.summary-motion) [data-stat-number] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  :global(.summary-motion) [data-stat-number] { opacity: 1; }
 }
 .stat-note { margin-top: 4px; font-size: 15px; color: #cfdae5; }
 .stat-dark .stat-note { text-align: right; color: #d7e2ec; }
@@ -257,3 +271,56 @@ const { totalBrokerCount, licensedBrokerCount, warningBrokerCount, updatedDateLa
   .stat-head { gap: 12px; }
 }
 </style>
+
+<script>
+  import { animate, inView } from "motion";
+
+  document.documentElement.dataset.summaryMotion = "ready";
+
+  const numbers = Array.from(document.querySelectorAll<HTMLElement>("[data-stat-number]"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const randomNumber = (digits: number) =>
+    String(Math.floor(Math.random() * 10 ** digits)).padStart(digits, "0");
+
+  let started = false;
+
+  const start = () => {
+    if (started || reduceMotion) return;
+    started = true;
+
+    numbers.forEach((number, index) => {
+      const target = number.textContent ?? "";
+      const digits = target.length;
+      let lastTick = 0;
+
+      number.setAttribute("aria-label", target);
+      number.textContent = randomNumber(digits);
+      number.style.opacity = "0";
+
+      animate(0, 1, {
+        duration: 0.5 + index * 0.14,
+        delay: index * 0.06,
+        ease: "linear",
+        onUpdate: (progress) => {
+          number.style.opacity = String(progress);
+
+          if (progress >= 1) return;
+
+          const now = performance.now();
+          if (now - lastTick < 50) return;
+          lastTick = now;
+          number.textContent = randomNumber(digits);
+        },
+        onComplete: () => {
+          number.textContent = target;
+          number.style.opacity = "1";
+        },
+      });
+    });
+  };
+
+  if (numbers.length > 0 && !reduceMotion) {
+    inView(".summary-grid", start, { amount: 0.25 });
+  }
+</script>
