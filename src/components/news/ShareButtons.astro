@@ -1,0 +1,93 @@
+---
+import { shareLinks } from "../../lib/news";
+
+interface Props {
+	url: string;
+	title: string;
+	label?: string;
+	compact?: boolean;
+}
+
+const { url, title, label = "Bagikan artikel", compact = false } = Astro.props;
+const links = shareLinks(url, title);
+---
+
+<div class:list={["share", compact && "share--compact"]} data-share>
+	<span class="share__label">{label}</span>
+	<div class="share__buttons">
+		<a
+			class="share__button"
+			href={links.whatsapp}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Bagikan ke WhatsApp"
+			title="WhatsApp"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.75 4.9-1.28A9.9 9.9 0 1 0 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.9.76.77-2.83-.2-.3a8.1 8.1 0 1 1 6.76 3.68Zm4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
+		</a>
+		<a
+			class="share__button"
+			href={links.x}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Bagikan ke X"
+			title="X"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2l7.3-8.3L2.2 3h6.4l4.4 5.8L17.7 3Zm-1.1 16.1h1.7L7.5 4.8H5.7l10.9 14.3Z" fill="currentColor"/></svg>
+		</a>
+		<a
+			class="share__button"
+			href={links.facebook}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Bagikan ke Facebook"
+			title="Facebook"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.45-.13-2.4 0-4.05 1.47-4.05 4.17v2.26H7.5V13h2.7v8h3.3Z" fill="currentColor"/></svg>
+		</a>
+		<a
+			class="share__button"
+			href={links.telegram}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Bagikan ke Telegram"
+			title="Telegram"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 2.9 11.5c-1.1.4-1.1 1 .2 1.3l4.6 1.5 1.8 5.4c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.7-1.3-1.4Zm-3.6 3.4-7.9 7.1-.3 3.2-1.2-3.8 9.4-6.5Z" fill="currentColor"/></svg>
+		</a>
+		<button
+			class="share__button share__copy"
+			type="button"
+			data-copy-url={url}
+			aria-label="Salin tautan artikel"
+			title="Salin tautan"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9V5.5A2.5 2.5 0 0 1 11.5 3h7A2.5 2.5 0 0 1 21 5.5v7a2.5 2.5 0 0 1-2.5 2.5H15M4.5 9h7A2.5 2.5 0 0 1 14 11.5v7A2.5 2.5 0 0 1 11.5 21h-7A2.5 2.5 0 0 1 2 18.5v-7A2.5 2.5 0 0 1 4.5 9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+			<span class="share__copied" data-copy-label>Disalin</span>
+		</button>
+	</div>
+</div>
+
+<script is:inline>
+	(() => {
+		document.querySelectorAll("[data-copy-url]").forEach((button) => {
+			if (!(button instanceof HTMLButtonElement) || button.dataset.bound) return;
+			button.dataset.bound = "1";
+			button.addEventListener("click", async () => {
+				const url = button.dataset.copyUrl || window.location.href;
+				try {
+					await navigator.clipboard.writeText(url);
+					const label = button.querySelector("[data-copy-label]");
+					button.classList.add("is-copied");
+					if (label) label.textContent = "Disalin";
+					window.setTimeout(() => {
+						button.classList.remove("is-copied");
+						if (label) label.textContent = "Salin";
+					}, 1800);
+				} catch {
+					window.prompt("Salin tautan artikel:", url);
+				}
+			});
+		});
+	})();
+</script>

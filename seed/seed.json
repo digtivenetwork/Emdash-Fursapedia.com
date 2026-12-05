@@ -2,44 +2,127 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Starter",
-		"description": "A minimal EmDash starter with posts and pages",
-		"author": "EmDash"
+		"name": "Fursapedia",
+		"description": "Portal berita, edukasi, dan direktori broker berizin di Indonesia.",
+		"author": "Fursapedia"
 	},
 	"settings": {
-		"title": "My Site",
-		"tagline": "Built with EmDash"
+		"title": "Fursapedia",
+		"tagline": "Learn. Find. Verify. Decide."
 	},
 	"collections": [
 		{
 			"slug": "posts",
-			"label": "Posts",
-			"labelSingular": "Post",
-			"urlPattern": "/posts/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"label": "Berita",
+			"labelSingular": "Berita",
+			"description": "Artikel berita, analisis, edukasi, dan regulasi Fursapedia.",
+			"urlPattern": "/berita/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": true,
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "Judul",
 					"type": "string",
 					"required": true,
 					"searchable": true
 				},
 				{
+					"slug": "deck",
+					"label": "Deck / Ringkasan Pembuka",
+					"type": "text",
+					"searchable": true
+				},
+				{
 					"slug": "featured_image",
-					"label": "Featured Image",
+					"label": "Gambar Utama",
 					"type": "image"
 				},
 				{
+					"slug": "image_credit",
+					"label": "Kredit Gambar",
+					"type": "string"
+				},
+				{
 					"slug": "content",
-					"label": "Content",
+					"label": "Isi Artikel",
 					"type": "portableText",
 					"searchable": true
 				},
 				{
 					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text"
+					"label": "Excerpt (SEO)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "news_type",
+					"label": "Jenis Konten",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": [
+							"berita",
+							"analisis",
+							"edukasi",
+							"regulasi",
+							"opini",
+							"panduan"
+						]
+					}
+				},
+				{
+					"slug": "is_featured",
+					"label": "Jadikan Berita Utama",
+					"type": "boolean",
+					"indexed": true
+				},
+				{
+					"slug": "faq",
+					"label": "FAQ",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "question",
+								"label": "Pertanyaan",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "answer",
+								"label": "Jawaban",
+								"type": "text",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "sources",
+					"label": "Sumber & Referensi",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Nama Sumber",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "url",
+								"label": "URL",
+								"type": "url"
+							}
+						]
+					}
 				}
 			]
 		},
@@ -48,7 +131,13 @@
 			"label": "Pages",
 			"labelSingular": "Page",
 			"urlPattern": "/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
 				{
 					"slug": "title",
@@ -70,12 +159,21 @@
 			"label": "Brokers",
 			"labelSingular": "Broker",
 			"description": "Placeholder demo broker entries; not verified against Bappebti or exchange records",
-			"supports": ["drafts", "revisions", "preview", "search"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search"
+			],
 			"routable": false,
 			"titleField": "name",
 			"dateField": "verified_at",
 			"admin": {
-				"listColumns": ["license_number", "license_status", "verified_at"]
+				"listColumns": [
+					"license_number",
+					"license_status",
+					"verified_at"
+				]
 			},
 			"fields": [
 				{
@@ -103,7 +201,11 @@
 					"type": "select",
 					"indexed": true,
 					"validation": {
-						"options": ["licensed", "warning", "revoked"]
+						"options": [
+							"licensed",
+							"warning",
+							"revoked"
+						]
 					}
 				},
 				{
@@ -112,7 +214,10 @@
 					"type": "select",
 					"indexed": true,
 					"validation": {
-						"options": ["none", "yes"]
+						"options": [
+							"none",
+							"yes"
+						]
 					}
 				},
 				{
@@ -121,7 +226,10 @@
 					"type": "select",
 					"indexed": true,
 					"validation": {
-						"options": ["yes", "no"]
+						"options": [
+							"yes",
+							"no"
+						]
 					}
 				},
 				{
@@ -130,7 +238,10 @@
 					"type": "select",
 					"indexed": true,
 					"validation": {
-						"options": ["yes", "no"]
+						"options": [
+							"yes",
+							"no"
+						]
 					}
 				},
 				{
@@ -138,7 +249,13 @@
 					"label": "Platforms",
 					"type": "multiSelect",
 					"validation": {
-						"options": ["MT4", "MT5", "Desktop", "Aplikasi", "Dompet digital"]
+						"options": [
+							"MT4",
+							"MT5",
+							"Desktop",
+							"Aplikasi",
+							"Dompet digital"
+						]
 					}
 				},
 				{
@@ -157,7 +274,10 @@
 					"type": "select",
 					"indexed": true,
 					"validation": {
-						"options": ["yes", "no"]
+						"options": [
+							"yes",
+							"no"
+						]
 					}
 				},
 				{
@@ -189,35 +309,101 @@
 	"taxonomies": [
 		{
 			"name": "category",
-			"label": "Categories",
-			"labelSingular": "Category",
+			"label": "Kategori",
+			"labelSingular": "Kategori",
 			"hierarchical": true,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
 				{
-					"slug": "general",
-					"label": "General"
+					"slug": "berita",
+					"label": "Berita",
+					"description": "Kabar terbaru dari industri keuangan dan investasi."
 				},
 				{
-					"slug": "updates",
-					"label": "Updates"
+					"slug": "analisis",
+					"label": "Analisis",
+					"description": "Pembahasan mendalam atas peristiwa dan data pasar."
+				},
+				{
+					"slug": "edukasi",
+					"label": "Edukasi",
+					"description": "Panduan praktis untuk memahami produk dan risiko."
+				},
+				{
+					"slug": "regulasi",
+					"label": "Regulasi",
+					"description": "Perkembangan aturan, izin, dan pengawasan."
+				},
+				{
+					"slug": "kripto",
+					"label": "Kripto",
+					"description": "Aset digital, dompet, exchange, dan keamanannya."
+				},
+				{
+					"slug": "saham",
+					"label": "Saham",
+					"description": "Pasar saham, emiten, dan strategi investasi."
 				}
 			]
 		},
 		{
 			"name": "tag",
-			"label": "Tags",
+			"label": "Tag",
 			"labelSingular": "Tag",
 			"hierarchical": false,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
 				{
-					"slug": "starter",
-					"label": "Starter"
+					"slug": "hot-wallet",
+					"label": "Hot Wallet"
 				},
 				{
-					"slug": "example",
-					"label": "Example"
+					"slug": "cold-wallet",
+					"label": "Cold Wallet"
+				},
+				{
+					"slug": "keamanan",
+					"label": "Keamanan"
+				},
+				{
+					"slug": "bappebti",
+					"label": "Bappebti"
+				},
+				{
+					"slug": "legalitas",
+					"label": "Legalitas"
+				},
+				{
+					"slug": "spa",
+					"label": "SPA"
+				},
+				{
+					"slug": "spab",
+					"label": "SPAB"
+				},
+				{
+					"slug": "rekening-terpisah",
+					"label": "Rekening Terpisah"
+				},
+				{
+					"slug": "pemula",
+					"label": "Pemula"
+				},
+				{
+					"slug": "regulasi",
+					"label": "Regulasi"
+				},
+				{
+					"slug": "kripto",
+					"label": "Kripto"
+				},
+				{
+					"slug": "saham",
+					"label": "Saham"
 				}
 			]
 		},
@@ -226,7 +412,9 @@
 			"label": "Exchanges",
 			"labelSingular": "Exchange",
 			"hierarchical": false,
-			"collections": ["brokers"],
+			"collections": [
+				"brokers"
+			],
 			"terms": [
 				{
 					"slug": "jfx",
@@ -243,7 +431,9 @@
 			"label": "Clearing Houses",
 			"labelSingular": "Clearing House",
 			"hierarchical": false,
-			"collections": ["brokers"],
+			"collections": [
+				"brokers"
+			],
 			"terms": [
 				{
 					"slug": "kbi",
@@ -259,22 +449,37 @@
 	"menus": [
 		{
 			"name": "primary",
-			"label": "Primary Navigation",
+			"label": "Navigasi Utama",
 			"items": [
 				{
 					"type": "custom",
-					"label": "Home",
+					"label": "Beranda",
 					"url": "/"
 				},
 				{
 					"type": "custom",
-					"label": "Posts",
-					"url": "/posts"
+					"label": "Berita",
+					"url": "/berita"
 				},
 				{
 					"type": "custom",
-					"label": "About",
-					"url": "/about"
+					"label": "Kripto",
+					"url": "/kategori/kripto"
+				},
+				{
+					"type": "custom",
+					"label": "Saham",
+					"url": "/kategori/saham"
+				},
+				{
+					"type": "custom",
+					"label": "Broker",
+					"url": "/#direktori"
+				},
+				{
+					"type": "custom",
+					"label": "Tentang",
+					"url": "/tentang"
 				}
 			]
 		}
@@ -282,23 +487,23 @@
 	"widgetAreas": [
 		{
 			"name": "sidebar",
-			"label": "Sidebar",
-			"description": "Sidebar widget area",
+			"label": "Sidebar Berita",
+			"description": "Widget yang tampil di halaman artikel dan arsip.",
 			"widgets": [
 				{
 					"type": "component",
 					"componentId": "core:search",
-					"title": "Search"
+					"title": "Cari Berita"
 				},
 				{
 					"type": "component",
 					"componentId": "core:categories",
-					"title": "Categories"
+					"title": "Kategori"
 				},
 				{
 					"type": "component",
 					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
+					"title": "Berita Terbaru",
 					"props": {
 						"count": 5
 					}
@@ -309,11 +514,11 @@
 	"content": {
 		"pages": [
 			{
-				"id": "about",
-				"slug": "about",
+				"id": "tentang",
+				"slug": "tentang",
 				"status": "published",
 				"data": {
-					"title": "About",
+					"title": "Tentang Fursapedia",
 					"content": [
 						{
 							"_type": "block",
@@ -321,36 +526,11 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "This is the about page. Edit it in the admin panel or replace this template with your own design.",
-									"_key": "k1"
+									"text": "Fursapedia adalah portal berita dan direktori broker yang membantu pembaca memahami produk keuangan, regulasi, dan risiko investasi di Indonesia.",
+									"_key": "pg-0-span"
 								}
 							],
-							"_key": "k0"
-						}
-					]
-				}
-			}
-		],
-		"posts": [
-			{
-				"id": "post-1",
-				"slug": "welcome",
-				"status": "published",
-				"data": {
-					"title": "Welcome",
-					"excerpt": "Your first post. Replace this with your own content.",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is a starter post. The templates in this project show the basic patterns for querying and rendering EmDash content. Replace them with your own design.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
+							"_key": "pg-0"
 						},
 						{
 							"_type": "block",
@@ -358,11 +538,11 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "What to do next",
-									"_key": "k3"
+									"text": "Apa yang kami lakukan",
+									"_key": "pg-1-span"
 								}
 							],
-							"_key": "k2"
+							"_key": "pg-1"
 						},
 						{
 							"_type": "block",
@@ -370,17 +550,1529 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Open the admin panel to add content, or edit the Astro pages in src/pages to change how content is displayed.",
-									"_key": "k5"
+									"text": "Kami mengumpulkan informasi dari regulator, bursa, dan sumber publik lain, lalu menyajikannya dalam bahasa yang mudah dipahami. Setiap artikel berita ditulis untuk memberi konteks, bukan sekadar mengulang siaran pers.",
+									"_key": "pg-2-span"
 								}
 							],
-							"_key": "k4"
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Prinsip editorial",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami memisahkan konten editorial dari kerja sama komersial. Jika sebuah artikel memuat tautan afiliasi, hal itu akan dijelaskan secara terbuka. Kami juga terbuka terhadap koreksi data dan akan memperbarui artikel bila ada informasi baru yang relevan.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kontak",
+									"_key": "pg-5-span"
+								}
+							],
+							"_key": "pg-5"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pertanyaan, koreksi, atau masukan dapat dikirim melalui halaman kontak. Untuk informasi tentang cara kami memverifikasi data broker, lihat halaman metodologi verifikasi.",
+									"_key": "pg-6-span"
+								}
+							],
+							"_key": "pg-6"
+						}
+					]
+				}
+			},
+			{
+				"id": "metodologi-verifikasi",
+				"slug": "metodologi-verifikasi",
+				"status": "published",
+				"data": {
+					"title": "Metodologi Verifikasi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fursapedia memeriksa data broker dari sumber resmi seperti Bappebti, bursa berjangka, dan kliring. Kami tidak menganggap data dari iklan atau materi pemasaran broker sebagai bukti tunggal.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa yang kami periksa",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami mencocokkan nama badan hukum, nomor izin, status izin, jenis kegiatan yang diizinkan, serta keberadaan rekening resmi. Untuk produk tertentu, kami juga mencatat platform yang tersedia dan peringatan regulator.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keterbatasan",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Status izin dapat berubah kapan saja. Tanggal verifikasi dicantumkan agar pembaca tahu kapan data terakhir diperiksa. Informasi di Fursapedia bukan pengganti pengecekan langsung ke regulator.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "pedoman-ulasan",
+				"slug": "pedoman-ulasan",
+				"status": "published",
+				"data": {
+					"title": "Pedoman Ulasan",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ulasan di Fursapedia bertujuan membantu pembaca memahami kelebihan dan keterbatasan suatu produk atau layanan. Kami tidak menerima imbalan untuk mengubah kesimpulan editorial.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cara kami menilai",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Penilaian mempertimbangkan legalitas, transparansi biaya, kemudahan penggunaan, kualitas layanan, dan kejelasan informasi risiko. Setiap klaim faktual sedapat mungkin ditautkan ke sumber publik.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Koreksi",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Jika Anda menemukan kesalahan data, kirimkan bukti pendukung melalui halaman kontak. Kami akan meninjau dan memperbarui artikel bila diperlukan.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "kebijakan-privasi",
+				"slug": "kebijakan-privasi",
+				"status": "published",
+				"data": {
+					"title": "Kebijakan Privasi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fursapedia menghormati privasi pembaca. Kami hanya mengumpulkan data yang diperlukan untuk menjalankan situs, mengirim newsletter bila Anda berlangganan, dan memahami performa konten secara agregat.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Data yang kami kumpulkan",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Data yang Anda kirim secara sukarela, seperti alamat email untuk newsletter atau pesan melalui formulir kontak. Kami juga dapat memproses data teknis dasar seperti jenis perangkat dan halaman yang dikunjungi.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Penggunaan data",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Alamat email digunakan untuk mengirim newsletter dan informasi yang relevan. Anda dapat berhenti berlangganan kapan saja melalui tautan di setiap email. Kami tidak menjual data pribadi kepada pihak ketiga.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "penafian-risiko",
+				"slug": "penafian-risiko",
+				"status": "published",
+				"data": {
+					"title": "Penafian Risiko",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Seluruh informasi di Fursapedia bersifat umum dan edukatif. Informasi ini bukan rekomendasi investasi, ajakan membeli atau menjual produk tertentu, maupun jaminan hasil.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Risiko pasar",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Investasi dan trading memiliki risiko, termasuk kehilangan sebagian atau seluruh modal. Kinerja masa lalu tidak menjamin hasil di masa depan. Pastikan Anda memahami produk sebelum mengambil keputusan.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Tanggung jawab pembaca",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keputusan investasi sepenuhnya menjadi tanggung jawab pembaca. Konsultasikan dengan penasihat keuangan yang berwenang jika diperlukan, dan selalu periksa informasi terbaru dari regulator.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "syarat-ketentuan",
+				"slug": "syarat-ketentuan",
+				"status": "published",
+				"data": {
+					"title": "Syarat & Ketentuan",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dengan mengakses Fursapedia, Anda setuju untuk menggunakan situs ini secara wajar dan tidak menyalahgunakannya untuk kegiatan yang melanggar hukum.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hak kekayaan intelektual",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Teks, desain, dan elemen visual Fursapedia dilindungi hukum yang berlaku. Anda boleh membagikan tautan artikel, tetapi tidak boleh menyalin seluruh konten tanpa izin tertulis.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Perubahan",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami dapat memperbarui syarat dan ketentuan ini dari waktu ke waktu. Versi terbaru akan dipublikasikan di halaman ini.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "kontak",
+				"slug": "kontak",
+				"status": "published",
+				"data": {
+					"title": "Kontak Redaksi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Punya pertanyaan, koreksi data, atau usulan topik? Kirimkan pesan ke redaksi Fursapedia melalui alamat email resmi yang tercantum di halaman ini.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Email",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "redaksi@fursapedia.com",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Waktu respons",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami berusaha merespons pesan dalam 2–3 hari kerja. Untuk koreksi yang menyangkut data broker, sertakan tautan atau dokumen pendukung agar proses peninjauan lebih cepat.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-dompet-kripto-hot-wallet-vs-cold-wallet",
+				"slug": "dompet-kripto-hot-wallet-vs-cold-wallet",
+				"status": "published",
+				"data": {
+					"title": "Dompet Kripto: Hot Wallet vs Cold Wallet, Mana yang Lebih Aman?",
+					"deck": "Hot wallet praktis untuk transaksi harian, cold wallet lebih aman untuk penyimpanan jangka panjang. Pahami cara kerja, risiko, dan cara memilihnya.",
+					"excerpt": "Perbedaan hot wallet dan cold wallet, risiko masing-masing, serta cara menyimpan aset kripto dengan lebih aman.",
+					"news_type": "edukasi",
+					"is_featured": true,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/rekening-terpisah.jpeg",
+							"alt": "Ilustrasi keamanan aset digital dan dompet kripto"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dompet kripto adalah alat untuk menyimpan kunci privat yang memberi Anda kendali atas aset digital. Pilihan antara hot wallet dan cold wallet bukan sekadar soal merek atau harga, tetapi soal seberapa besar risiko yang siap Anda ambil.",
+									"_key": "hc-1-span"
+								}
+							],
+							"_key": "hc-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu hot wallet?",
+									"_key": "hc-2-span"
+								}
+							],
+							"_key": "hc-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet adalah dompet kripto yang terhubung ke internet. Bentuknya bisa aplikasi mobile, ekstensi browser, atau akun di exchange. Karena selalu online, hot wallet mudah dipakai untuk transaksi sehari-hari, tetapi juga lebih terbuka terhadap serangan siber.",
+									"_key": "hc-3-span"
+								}
+							],
+							"_key": "hc-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu cold wallet?",
+									"_key": "hc-4-span"
+								}
+							],
+							"_key": "hc-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cold wallet menyimpan kunci privat secara offline, umumnya di perangkat keras khusus atau kertas. Karena tidak terhubung langsung ke internet, cold wallet jauh lebih sulit dijangkau peretas. Konsekuensinya, transaksi membutuhkan langkah tambahan dan tidak praktis untuk aktivitas harian.",
+									"_key": "hc-5-span"
+								}
+							],
+							"_key": "hc-5"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet vs cold wallet: perbandingan",
+									"_key": "hc-6-span"
+								}
+							],
+							"_key": "hc-6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Tidak ada dompet yang unggul di semua aspek. Hot wallet menang di kemudahan, sedangkan cold wallet menang di keamanan jangka panjang. Berikut poin yang perlu dipertimbangkan.",
+									"_key": "hc-7-span"
+								}
+							],
+							"_key": "hc-7"
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kelebihan hot wallet",
+									"_key": "hc-8-span"
+								}
+							],
+							"_key": "hc-8"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mudah diakses dari ponsel atau browser tanpa perangkat tambahan.",
+									"_key": "hc-9-span"
+								}
+							],
+							"_key": "hc-9",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cocok untuk transaksi cepat, pembayaran, atau trading aktif.",
+									"_key": "hc-10-span"
+								}
+							],
+							"_key": "hc-10",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Banyak pilihan gratis dengan antarmuka yang ramah pemula.",
+									"_key": "hc-11-span"
+								}
+							],
+							"_key": "hc-11",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kelebihan cold wallet",
+									"_key": "hc-12-span"
+								}
+							],
+							"_key": "hc-12"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kunci privat tidak tersimpan di perangkat yang terhubung internet.",
+									"_key": "hc-13-span"
+								}
+							],
+							"_key": "hc-13",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Lebih tahan terhadap malware, phishing, dan pencurian akun.",
+									"_key": "hc-14-span"
+								}
+							],
+							"_key": "hc-14",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cocok untuk menyimpan aset dalam jumlah besar dan jangka panjang.",
+									"_key": "hc-15-span"
+								}
+							],
+							"_key": "hc-15",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mana yang sebaiknya dipilih?",
+									"_key": "hc-16-span"
+								}
+							],
+							"_key": "hc-16"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Untuk pemula, hot wallet dari penyedia yang reputasinya jelas bisa menjadi titik awal. Namun, begitu nilai aset bertambah, memindahkan sebagian besar dana ke cold wallet adalah langkah yang lebih bijak. Prinsipnya, pisahkan dana yang sering dipakai dari dana yang disimpan jangka panjang.",
+									"_key": "hc-17-span"
+								}
+							],
+							"_key": "hc-17"
+						},
+						{
+							"_type": "block",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aturan praktisnya: simpan dana harian di hot wallet, dan tabungan jangka panjang di cold wallet.",
+									"_key": "hc-18-span"
+								}
+							],
+							"_key": "hc-18"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cara menjaga keamanan dompet kripto",
+									"_key": "hc-19-span"
+								}
+							],
+							"_key": "hc-19"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Simpan seed phrase secara offline dan jangan pernah membagikannya ke siapa pun.",
+									"_key": "hc-20-span"
+								}
+							],
+							"_key": "hc-20",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aktifkan autentikasi dua faktor pada akun exchange dan email.",
+									"_key": "hc-21-span"
+								}
+							],
+							"_key": "hc-21",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Periksa alamat tujuan sebelum mengirim aset; kesalahan alamat tidak bisa dibatalkan.",
+									"_key": "hc-22-span"
+								}
+							],
+							"_key": "hc-22",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Beli perangkat cold wallet dari penjual resmi, bukan dari marketplace yang tidak terverifikasi.",
+									"_key": "hc-23-span"
+								}
+							],
+							"_key": "hc-23",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "hc-24-span"
+								}
+							],
+							"_key": "hc-24"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet dan cold wallet saling melengkapi. Gunakan hot wallet untuk kebutuhan yang membutuhkan kecepatan, dan cold wallet untuk menyimpan aset yang tidak ingin Anda sentuh setiap hari. Yang terpenting bukan dompetnya, melainkan disiplin Anda dalam menjaga kunci privat.",
+									"_key": "hc-25-span"
+								}
+							],
+							"_key": "hc-25"
+						}
+					],
+					"faq": [
+						{
+							"question": "Apakah hot wallet bisa dipakai untuk menyimpan aset jangka panjang?",
+							"answer": "Bisa, tetapi risikonya lebih tinggi karena hot wallet selalu terhubung internet. Untuk aset jangka panjang dalam jumlah besar, cold wallet lebih disarankan."
+						},
+						{
+							"question": "Apakah cold wallet sepenuhnya bebas dari risiko?",
+							"answer": "Tidak. Cold wallet mengurangi risiko serangan online, tetapi tetap rentan terhadap kerusakan perangkat, kehilangan seed phrase, atau pencurian fisik."
+						},
+						{
+							"question": "Berapa nilai aset yang sebaiknya disimpan di cold wallet?",
+							"answer": "Tidak ada angka baku. Jika nilai aset sudah signifikan bagi Anda atau tidak akan dipakai dalam waktu dekat, memindahkannya ke cold wallet adalah langkah yang wajar."
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti — Daftar Pedagang Berjangka",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "Otoritas Jasa Keuangan — Literasi Keuangan Digital",
+							"url": "https://ojk.go.id"
+						},
+						{
+							"label": "Bitcoin.org — Memilih Dompet",
+							"url": "https://bitcoin.org/id/pilih-dompet-anda"
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "byline-redaksi"
+					}
+				],
 				"taxonomies": {
-					"category": ["general"],
-					"tag": ["starter", "example"]
+					"category": [
+						"kripto",
+						"edukasi"
+					],
+					"tag": [
+						"hot-wallet",
+						"cold-wallet",
+						"keamanan",
+						"kripto",
+						"pemula"
+					]
+				}
+			},
+			{
+				"id": "post-cek-legalitas-broker-bappebti",
+				"slug": "cara-cek-legalitas-broker-forex-di-bappebti",
+				"status": "published",
+				"data": {
+					"title": "Cara Mengecek Legalitas Broker Forex di Bappebti",
+					"deck": "Jangan hanya percaya iklan. Cocokkan nama badan hukum, nomor izin, dan rekening resmi broker sebelum menyetorkan dana.",
+					"excerpt": "Panduan langkah demi langkah mengecek izin broker forex di Bappebti dan mengenali tanda-tanda broker tidak resmi.",
+					"news_type": "regulasi",
+					"is_featured": true,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/cek-legalitas-broker.jpeg",
+							"alt": "Ilustrasi pengecekan legalitas broker"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Sebelum membuka akun trading, pastikan broker yang Anda pilih benar-benar berizin. Legalitas bukan jaminan keuntungan, tetapi menjadi dasar perlindungan hukum dan jalur penyelesaian sengketa jika terjadi masalah.",
+									"_key": "lg-1-span"
+								}
+							],
+							"_key": "lg-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kenapa legalitas broker penting?",
+									"_key": "lg-2-span"
+								}
+							],
+							"_key": "lg-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Broker yang berizin tunduk pada pengawasan regulator, termasuk kewajiban pelaporan dan pemisahan dana nasabah. Tanpa izin, Anda tidak punya kepastian mengenai tempat dana disimpan atau kepada siapa Anda bisa mengadu.",
+									"_key": "lg-3-span"
+								}
+							],
+							"_key": "lg-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Langkah mengecek legalitas broker di Bappebti",
+									"_key": "lg-4-span"
+								}
+							],
+							"_key": "lg-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Buka situs resmi Bappebti dan cari daftar pedagang berjangka yang berizin.",
+									"_key": "lg-5-span"
+								}
+							],
+							"_key": "lg-5",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cocokkan nama badan hukum broker, bukan hanya nama merek yang dipakai di iklan.",
+									"_key": "lg-6-span"
+								}
+							],
+							"_key": "lg-6",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Periksa nomor izin dan jenis kegiatan yang diizinkan.",
+									"_key": "lg-7-span"
+								}
+							],
+							"_key": "lg-7",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pastikan alamat kantor dan kontak resmi sesuai dengan data yang tercantum.",
+									"_key": "lg-8-span"
+								}
+							],
+							"_key": "lg-8",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dokumen yang perlu dicocokkan",
+									"_key": "lg-9-span"
+								}
+							],
+							"_key": "lg-9"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Nama perusahaan dan nomor izin pada halaman legalitas broker.",
+									"_key": "lg-10-span"
+								}
+							],
+							"_key": "lg-10",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Nomor rekening tujuan setoran yang mengatasnamakan perusahaan, bukan individu.",
+									"_key": "lg-11-span"
+								}
+							],
+							"_key": "lg-11",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Alamat email dan nomor telepon yang menggunakan domain resmi.",
+									"_key": "lg-12-span"
+								}
+							],
+							"_key": "lg-12",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Red flags yang perlu diwaspadai",
+									"_key": "lg-13-span"
+								}
+							],
+							"_key": "lg-13"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Menjanjikan keuntungan tetap atau bebas risiko.",
+									"_key": "lg-14-span"
+								}
+							],
+							"_key": "lg-14",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Meminta setoran ke rekening pribadi atau dompet digital tanpa identitas perusahaan.",
+									"_key": "lg-15-span"
+								}
+							],
+							"_key": "lg-15",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Menawarkan bonus besar dengan syarat penarikan yang tidak jelas.",
+									"_key": "lg-16-span"
+								}
+							],
+							"_key": "lg-16",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "lg-17-span"
+								}
+							],
+							"_key": "lg-17"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Verifikasi legalitas sebaiknya menjadi kebiasaan, bukan sekadar langkah sekali saat mendaftar. Simpan bukti pengecekan dan perbarui secara berkala karena status izin dapat berubah.",
+									"_key": "lg-18-span"
+								}
+							],
+							"_key": "lg-18"
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti — Informasi Perizinan",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "JFX — Anggota Bursa",
+							"url": "https://www.jfx.co.id"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-riset"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"regulasi"
+					],
+					"tag": [
+						"bappebti",
+						"legalitas",
+						"pemula"
+					]
+				}
+			},
+			{
+				"id": "post-spa-vs-spab",
+				"slug": "spa-vs-spab-apa-bedanya",
+				"status": "published",
+				"data": {
+					"title": "SPA vs SPAB: Apa Bedanya dan Mengapa Penting?",
+					"deck": "Dua singkatan yang sering muncul di profil broker berjangka. Pahami konteksnya agar tidak salah membaca dokumen legalitas.",
+					"excerpt": "Penjelasan sederhana tentang SPA dan SPAB, perbedaannya, dan cara memakainya saat menilai broker berjangka.",
+					"news_type": "edukasi",
+					"is_featured": false,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/spa-vs-spab.jpeg",
+							"alt": "Ilustrasi perbedaan SPA dan SPAB"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "SPA dan SPAB sering muncul dalam dokumen broker berjangka. Keduanya berkaitan dengan izin usaha, tetapi memiliki cakupan yang berbeda. Memahami perbedaannya membantu Anda membaca profil broker dengan lebih kritis.",
+									"_key": "ss-1-span"
+								}
+							],
+							"_key": "ss-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu SPA?",
+									"_key": "ss-2-span"
+								}
+							],
+							"_key": "ss-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "SPA adalah Surat Persetujuan Anggota yang diberikan bursa berjangka kepada anggota untuk melakukan kegiatan tertentu. Izin ini menunjukkan bahwa perusahaan telah memenuhi persyaratan bursa untuk menjadi anggota.",
+									"_key": "ss-3-span"
+								}
+							],
+							"_key": "ss-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu SPAB?",
+									"_key": "ss-4-span"
+								}
+							],
+							"_key": "ss-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "SPAB adalah Surat Persetujuan Anggota Bursa yang diterbitkan oleh bursa berjangka. Dokumen ini menjadi bukti keanggotaan perusahaan pada bursa dan biasanya dicantumkan bersama nomor izin Bappebti.",
+									"_key": "ss-5-span"
+								}
+							],
+							"_key": "ss-5"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Perbedaan utama SPA dan SPAB",
+									"_key": "ss-6-span"
+								}
+							],
+							"_key": "ss-6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Secara sederhana, SPA dan SPAB sama-sama merupakan persetujuan keanggotaan bursa, tetapi konteks dan penomorannya dapat berbeda tergantung bursa yang menerbitkan. Karena itu, jangan hanya mencocokkan angka; periksa juga nama perusahaan dan tanggal berlaku dokumen.",
+									"_key": "ss-7-span"
+								}
+							],
+							"_key": "ss-7"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mengapa penting bagi nasabah?",
+									"_key": "ss-8-span"
+								}
+							],
+							"_key": "ss-8"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keberadaan SPA dan SPAB membantu memastikan broker terhubung ke ekosistem perdagangan berjangka yang diatur. Namun, keduanya bukan pengganti izin Bappebti. Gunakan informasi ini sebagai bagian dari pemeriksaan menyeluruh, bukan satu-satunya dasar keputusan.",
+									"_key": "ss-9-span"
+								}
+							],
+							"_key": "ss-9"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "ss-10-span"
+								}
+							],
+							"_key": "ss-10"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Baca SPA dan SPAB bersama status izin Bappebti, profil perusahaan, dan rekening resmi. Jika ada data yang tidak konsisten, tanyakan langsung kepada broker atau regulator sebelum menyetorkan dana.",
+									"_key": "ss-11-span"
+								}
+							],
+							"_key": "ss-11"
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti — Regulasi Perdagangan Berjangka",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "ICDX — Keanggotaan",
+							"url": "https://www.icdx.co.id"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-riset"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"edukasi",
+						"regulasi"
+					],
+					"tag": [
+						"spa",
+						"spab",
+						"regulasi"
+					]
+				}
+			},
+			{
+				"id": "post-rekening-terpisah-dana-broker",
+				"slug": "rekening-terpisah-cara-memastikan-dana-tidak-tercampur",
+				"status": "published",
+				"data": {
+					"title": "Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur",
+					"deck": "Rekening terpisah melindungi dana nasabah dari dana operasional broker. Ini yang perlu Anda periksa sebelum transfer.",
+					"excerpt": "Mengapa rekening terpisah penting, cara memastikan tujuan transfer benar, dan tanda-tanda yang perlu diwaspadai.",
+					"news_type": "edukasi",
+					"is_featured": false,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/rekening-terpisah.jpeg",
+							"alt": "Ilustrasi rekening terpisah dana nasabah"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Rekening terpisah adalah mekanisme pemisahan dana nasabah dari dana operasional broker. Tujuannya sederhana: memastikan dana Anda tidak tercampur dan tetap dapat dipertanggungjawabkan jika terjadi masalah.",
+									"_key": "rt-1-span"
+								}
+							],
+							"_key": "rt-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu rekening terpisah?",
+									"_key": "rt-2-span"
+								}
+							],
+							"_key": "rt-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Broker yang menerapkan rekening terpisah menempatkan dana nasabah pada rekening bank khusus, bukan pada rekening yang dipakai untuk biaya operasional perusahaan. Pemisahan ini memudahkan audit dan mengurangi risiko penyalahgunaan.",
+									"_key": "rt-3-span"
+								}
+							],
+							"_key": "rt-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mengapa rekening terpisah penting?",
+									"_key": "rt-4-span"
+								}
+							],
+							"_key": "rt-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ketika dana tercampur, sulit memastikan berapa bagian yang menjadi milik nasabah. Jika broker mengalami kesulitan keuangan, dana nasabah bisa ikut terdampak. Rekening terpisah memberi lapisan perlindungan dan transparansi tambahan.",
+									"_key": "rt-5-span"
+								}
+							],
+							"_key": "rt-5"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cara memastikan dana masuk ke rekening terpisah",
+									"_key": "rt-6-span"
+								}
+							],
+							"_key": "rt-6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Gunakan hanya nomor rekening yang tercantum di situs resmi atau aplikasi broker.",
+									"_key": "rt-7-span"
+								}
+							],
+							"_key": "rt-7",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pastikan nama pemilik rekening adalah badan hukum broker, bukan nama pribadi.",
+									"_key": "rt-8-span"
+								}
+							],
+							"_key": "rt-8",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Simpan bukti transfer dan cocokkan dengan riwayat deposit di akun Anda.",
+									"_key": "rt-9-span"
+								}
+							],
+							"_key": "rt-9",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hubungi layanan pelanggan resmi jika ada permintaan setoran ke rekening baru.",
+									"_key": "rt-10-span"
+								}
+							],
+							"_key": "rt-10",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "rt-11-span"
+								}
+							],
+							"_key": "rt-11"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Rekening terpisah bukan jaminan bebas risiko, tetapi merupakan indikator tata kelola yang penting. Biasakan memeriksa tujuan transfer sebelum menyetor, dan jangan ragu melaporkan kejanggalan kepada regulator.",
+									"_key": "rt-12-span"
+								}
+							],
+							"_key": "rt-12"
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti — Perlindungan Nasabah",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "KBI — Kliring Berjangka Indonesia",
+							"url": "https://kbi.co.id"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksi"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"edukasi"
+					],
+					"tag": [
+						"rekening-terpisah",
+						"keamanan",
+						"pemula"
+					]
 				}
 			}
 		],
@@ -396,7 +2088,12 @@
 					"commission": "none",
 					"has_spa": "yes",
 					"has_warning": "no",
-					"platforms": ["MT4", "MT5", "Desktop", "Aplikasi"],
+					"platforms": [
+						"MT4",
+						"MT5",
+						"Desktop",
+						"Aplikasi"
+					],
 					"spa_number": "9912",
 					"spab_number": "8923",
 					"verified": "yes",
@@ -411,8 +2108,13 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx", "icdx"],
-					"clearing": ["ich"]
+					"exchange": [
+						"jfx",
+						"icdx"
+					],
+					"clearing": [
+						"ich"
+					]
 				}
 			},
 			{
@@ -426,7 +2128,11 @@
 					"commission": "yes",
 					"has_spa": "no",
 					"has_warning": "no",
-					"platforms": ["MT4", "MT5", "Dompet digital"],
+					"platforms": [
+						"MT4",
+						"MT5",
+						"Dompet digital"
+					],
 					"verified": "yes",
 					"verified_at": "2025-08-12T02:00:00.000Z",
 					"logo": {
@@ -439,8 +2145,13 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx", "icdx"],
-					"clearing": ["kbi"]
+					"exchange": [
+						"jfx",
+						"icdx"
+					],
+					"clearing": [
+						"kbi"
+					]
 				}
 			},
 			{
@@ -454,7 +2165,12 @@
 					"commission": "yes",
 					"has_spa": "yes",
 					"has_warning": "no",
-					"platforms": ["MT4", "MT5", "Dompet digital", "Aplikasi"],
+					"platforms": [
+						"MT4",
+						"MT5",
+						"Dompet digital",
+						"Aplikasi"
+					],
 					"spa_number": "9452",
 					"spab_number": "5323",
 					"verified": "yes",
@@ -469,8 +2185,12 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["icdx"],
-					"clearing": ["kbi"]
+					"exchange": [
+						"icdx"
+					],
+					"clearing": [
+						"kbi"
+					]
 				}
 			},
 			{
@@ -484,7 +2204,10 @@
 					"commission": "yes",
 					"has_spa": "yes",
 					"has_warning": "yes",
-					"platforms": ["MT4", "MT5"],
+					"platforms": [
+						"MT4",
+						"MT5"
+					],
 					"spa_number": "1212",
 					"spab_number": "5423",
 					"verified": "no",
@@ -499,8 +2222,12 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["icdx"],
-					"clearing": ["ich"]
+					"exchange": [
+						"icdx"
+					],
+					"clearing": [
+						"ich"
+					]
 				}
 			},
 			{
@@ -514,7 +2241,9 @@
 					"commission": "none",
 					"has_spa": "no",
 					"has_warning": "no",
-					"platforms": ["Dompet digital"],
+					"platforms": [
+						"Dompet digital"
+					],
 					"verified": "yes",
 					"verified_at": "2025-08-12T05:00:00.000Z",
 					"logo": {
@@ -527,8 +2256,13 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx", "icdx"],
-					"clearing": ["ich"]
+					"exchange": [
+						"jfx",
+						"icdx"
+					],
+					"clearing": [
+						"ich"
+					]
 				}
 			},
 			{
@@ -542,7 +2276,10 @@
 					"commission": "yes",
 					"has_spa": "yes",
 					"has_warning": "yes",
-					"platforms": ["MT4", "MT5"],
+					"platforms": [
+						"MT4",
+						"MT5"
+					],
 					"spa_number": "9222",
 					"spab_number": "5323",
 					"verified": "no",
@@ -557,8 +2294,12 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx"],
-					"clearing": ["kbi"]
+					"exchange": [
+						"jfx"
+					],
+					"clearing": [
+						"kbi"
+					]
 				}
 			},
 			{
@@ -572,7 +2313,10 @@
 					"commission": "yes",
 					"has_spa": "yes",
 					"has_warning": "no",
-					"platforms": ["MT4", "MT5"],
+					"platforms": [
+						"MT4",
+						"MT5"
+					],
 					"spa_number": "7712",
 					"spab_number": "7763",
 					"verified": "yes",
@@ -587,8 +2331,13 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx", "icdx"],
-					"clearing": ["ich"]
+					"exchange": [
+						"jfx",
+						"icdx"
+					],
+					"clearing": [
+						"ich"
+					]
 				}
 			},
 			{
@@ -602,7 +2351,12 @@
 					"commission": "none",
 					"has_spa": "yes",
 					"has_warning": "no",
-					"platforms": ["MT4", "MT5", "Dompet digital", "Aplikasi"],
+					"platforms": [
+						"MT4",
+						"MT5",
+						"Dompet digital",
+						"Aplikasi"
+					],
 					"spa_number": "7412",
 					"spab_number": "8643",
 					"verified": "yes",
@@ -617,8 +2371,12 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx"],
-					"clearing": ["kbi"]
+					"exchange": [
+						"jfx"
+					],
+					"clearing": [
+						"kbi"
+					]
 				}
 			},
 			{
@@ -632,7 +2390,10 @@
 					"commission": "none",
 					"has_spa": "no",
 					"has_warning": "no",
-					"platforms": ["Dompet digital", "Aplikasi"],
+					"platforms": [
+						"Dompet digital",
+						"Aplikasi"
+					],
 					"verified": "no",
 					"verified_at": "2025-08-12T09:00:00.000Z",
 					"logo": {
@@ -645,10 +2406,59 @@
 					"regulator": "Bappebti"
 				},
 				"taxonomies": {
-					"exchange": ["jfx", "icdx"],
-					"clearing": ["ich"]
+					"exchange": [
+						"jfx",
+						"icdx"
+					],
+					"clearing": [
+						"ich"
+					]
 				}
 			}
 		]
-	}
+	},
+	"bylines": [
+		{
+			"id": "byline-redaksi",
+			"slug": "redaksi-fursapedia",
+			"displayName": "Redaksi Fursapedia",
+			"bio": "Tim editorial Fursapedia yang menulis tentang broker, regulasi, dan literasi keuangan di Indonesia."
+		},
+		{
+			"id": "byline-riset",
+			"slug": "tim-riset-fursapedia",
+			"displayName": "Tim Riset Fursapedia",
+			"bio": "Tim riset Fursapedia yang memverifikasi data regulator, bursa, dan kliring sebelum dipublikasikan."
+		}
+	],
+	"redirects": [
+		{
+			"source": "/posts",
+			"destination": "/berita",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/posts/[slug]",
+			"destination": "/berita/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/category/[slug]",
+			"destination": "/kategori/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/about",
+			"destination": "/tentang",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi halaman"
+		}
+	]
 }

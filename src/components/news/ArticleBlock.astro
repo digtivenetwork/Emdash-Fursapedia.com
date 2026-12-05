@@ -1,0 +1,39 @@
+---
+import type { Block, Props as PortableTextProps } from "astro-portabletext/types";
+import { usePortableText } from "astro-portabletext";
+import { blockText, slugifyHeading } from "../../lib/news";
+
+export type Props = PortableTextProps<Block>;
+
+const props = Astro.props;
+const { node, index, isInline, ...attrs } = props;
+const styleIs = (style: string) => node.style === style;
+const headingText = blockText(node).trim();
+const headingId =
+	styleIs("h2") || styleIs("h3")
+		? slugifyHeading(headingText) || undefined
+		: undefined;
+
+const { getUnknownComponent } = usePortableText(node);
+const UnknownStyle = getUnknownComponent();
+---
+
+{
+	styleIs("h2") ? (
+		<h2 id={headingId} {...attrs}><slot /></h2>
+	) : styleIs("h3") ? (
+		<h3 id={headingId} {...attrs}><slot /></h3>
+	) : styleIs("h4") ? (
+		<h4 {...attrs}><slot /></h4>
+	) : styleIs("h5") ? (
+		<h5 {...attrs}><slot /></h5>
+	) : styleIs("h6") ? (
+		<h6 {...attrs}><slot /></h6>
+	) : styleIs("blockquote") ? (
+		<blockquote {...attrs}><slot /></blockquote>
+	) : styleIs("normal") ? (
+		<p {...attrs}><slot /></p>
+	) : (
+		<UnknownStyle {...props}><slot /></UnknownStyle>
+	)
+}

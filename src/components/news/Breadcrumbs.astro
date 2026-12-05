@@ -1,0 +1,28 @@
+---
+interface Crumb {
+	name: string;
+	url: string;
+}
+
+interface Props {
+	items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+	<ol>
+		{
+			items.map((item, index) => (
+				<li>
+					{index < items.length - 1 ? (
+						<a href={item.url}>{item.name}</a>
+					) : (
+						<span aria-current="page">{item.name}</span>
+					)}
+				</li>
+			))
+		}
+	</ol>
+</nav>

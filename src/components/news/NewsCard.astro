@@ -1,0 +1,85 @@
+---
+import { Image } from "emdash/ui";
+import {
+	excerptFor,
+	formatDate,
+	newsTypeLabel,
+	postPath,
+	primaryCategory,
+	readingTime,
+	type NewsEntry,
+} from "../../lib/news";
+
+interface Props {
+	post: NewsEntry;
+	variant?: "default" | "featured" | "compact" | "horizontal";
+	showExcerpt?: boolean;
+	eager?: boolean;
+}
+
+const {
+	post,
+	variant = "default",
+	showExcerpt = true,
+	eager = false,
+} = Astro.props;
+
+const href = postPath(post.id);
+const category = primaryCategory(post);
+const image = post.data.featured_image;
+const excerpt = excerptFor(post);
+const minutes = readingTime(post.data.content);
+const typeLabel = newsTypeLabel(post.data.news_type);
+const showType = !category || category.label.toLowerCase() !== typeLabel.toLowerCase();
+---
+
+<article class:list={["news-card", `news-card--${variant}`]}>
+	<a class="news-card__media" href={href} tabindex="-1" aria-hidden="true">
+		{
+			image ? (
+				<Image
+					image={image}
+					alt={image.alt || post.data.title}
+					loading={eager ? "eager" : "lazy"}
+				/>
+			) : (
+				<span class="news-card__placeholder">
+					<img src="/assets/icons/logo-mark.svg" alt="" width="34" height="40" />
+				</span>
+			)
+		}
+	</a>
+
+	<div class="news-card__body">
+		<div class="news-card__eyebrow">
+			{
+				category ? (
+					<a class="news-card__category" href={`/kategori/${category.slug}`}>
+						{category.label}
+					</a>
+				) : (
+					<span class="news-card__category">{typeLabel}</span>
+				)
+			}
+			{showType && <span class="news-card__type">{typeLabel}</span>}
+		</div>
+
+		<h3 class="news-card__title">
+			<a href={href}>{post.data.title}</a>
+		</h3>
+
+		{
+			showExcerpt && excerpt && (
+				<p class="news-card__excerpt">{excerpt}</p>
+			)
+		}
+
+		<div class="news-card__meta">
+			<time datetime={post.data.publishedAt?.toISOString()}>
+				{formatDate(post.data.publishedAt, "short")}
+			</time>
+			<span aria-hidden="true">·</span>
+			<span>{minutes} menit baca</span>
+		</div>
+	</div>
+</article>

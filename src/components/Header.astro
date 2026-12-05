@@ -1,8 +1,19 @@
 ---
-// Header situs — sticky, dengan dropdown mobile
+// Header situs — sticky, dengan dropdown mobile.
+// `overlay` dipakai di landing (transparan di atas hero),
+// `solid` dipakai di halaman berita (bar navy yang selalu terlihat).
+interface Props {
+  variant?: "overlay" | "solid";
+}
+
+const { variant = "overlay" } = Astro.props;
 ---
 
-<header class="site-header" id="siteHeader">
+<header
+  class:list={["site-header", variant === "solid" && "site-header--solid"]}
+  id="siteHeader"
+  data-variant={variant}
+>
     <div class="header-inner">
       <a href="/" class="brand" aria-label="Fursapedia — Beranda">
         <span class="brand-default">
@@ -16,45 +27,48 @@
         <ul>
           <li class="has-menu">
             <button class="nav-link" type="button" aria-expanded="false">
+              Berita
+              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="submenu">
+              <a href="/berita">Semua Berita</a>
+              <a href="/kategori/analisis">Analisis</a>
+              <a href="/kategori/edukasi">Edukasi</a>
+              <a href="/kategori/regulasi">Regulasi</a>
+              <a href="/kategori/kripto">Kripto</a>
+              <a href="/kategori/saham">Saham</a>
+            </div>
+          </li>
+          <li class="has-menu">
+            <button class="nav-link" type="button" aria-expanded="false">
               Broker
               <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="submenu">
-              <a href="#direktori">Semua Broker</a>
-              <a href="#summary">Bandingkan Broker</a>
-              <a href="#checks">Panduan Memilih</a>
+              <a href="/#direktori">Direktori Broker</a>
+              <a href="/#summary">Bandingkan Broker</a>
+              <a href="/#checks">Panduan Memilih</a>
             </div>
           </li>
           <li class="has-menu">
             <button class="nav-link" type="button" aria-expanded="false">
-              Waspada
+              Tentang
               <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="submenu">
-              <a href="#summary">Peringatan Aktif</a>
-              <a href="#articles">Artikel Edukasi</a>
-              <a href="#newsletter">Berlangganan Kabar</a>
+              <a href="/tentang">Tentang Fursapedia</a>
+              <a href="/metodologi-verifikasi">Metodologi Verifikasi</a>
+              <a href="/pedoman-ulasan">Pedoman Ulasan</a>
+              <a href="/kontak">Kontak Redaksi</a>
             </div>
           </li>
-          <li class="has-menu">
-            <button class="nav-link" type="button" aria-expanded="false">
-              Edukasi
-              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="submenu">
-              <a href="#articles">Artikel Terbaru</a>
-              <a href="#tools">Alat Bantu</a>
-              <a href="#checks">Apa yang Bisa Diperiksa</a>
-            </div>
-          </li>
-          <li><a class="nav-link" href="#footer">Tentang</a></li>
         </ul>
       </nav>
 
-      <form class="header-search" action="/#direktori" method="get" role="search" inert>
-        <label class="sr-only" for="headerSearch">Cari broker</label>
+      <form class="header-search" action="/cari" method="get" role="search">
+        <label class="sr-only" for="headerSearch">Cari berita</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <input id="headerSearch" name="q" type="search" placeholder="Cari broker..." autocomplete="off" />
+        <input id="headerSearch" name="q" type="search" placeholder="Cari berita..." autocomplete="off" />
       </form>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -66,31 +80,35 @@
   <!-- Dropdown menu mobile -->
   <div class="mobile-menu" id="mobileMenu" hidden>
       <nav aria-label="Navigasi mobile">
-        <form class="mobile-search" action="/#direktori" method="get" role="search">
-          <label class="sr-only" for="mobileSearch">Cari broker</label>
+        <form class="mobile-search" action="/cari" method="get" role="search">
+          <label class="sr-only" for="mobileSearch">Cari berita</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="mobileSearch" name="q" type="search" placeholder="Cari broker..." autocomplete="off" />
+          <input id="mobileSearch" name="q" type="search" placeholder="Cari berita..." autocomplete="off" />
         </form>
         <details>
-          <summary>Direktori <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="#direktori">Semua Broker</a>
-          <a href="#summary">Bandingkan Broker</a>
-          <a href="#checks">Panduan Memilih</a>
+          <summary>Berita <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="/berita">Semua Berita</a>
+          <a href="/kategori/analisis">Analisis</a>
+          <a href="/kategori/edukasi">Edukasi</a>
+          <a href="/kategori/regulasi">Regulasi</a>
+          <a href="/kategori/kripto">Kripto</a>
+          <a href="/kategori/saham">Saham</a>
         </details>
         <details>
-          <summary>Waspada <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="#summary">Peringatan Aktif</a>
-          <a href="#articles">Artikel Edukasi</a>
-          <a href="#newsletter">Berlangganan Kabar</a>
+          <summary>Broker <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="/#direktori">Direktori Broker</a>
+          <a href="/#summary">Bandingkan Broker</a>
+          <a href="/#checks">Panduan Memilih</a>
         </details>
         <details>
-          <summary>Edukasi <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="#articles">Artikel Terbaru</a>
-          <a href="#tools">Alat Bantu</a>
-          <a href="#checks">Apa yang Bisa Diperiksa</a>
+          <summary>Tentang <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="/tentang">Tentang Fursapedia</a>
+          <a href="/metodologi-verifikasi">Metodologi Verifikasi</a>
+          <a href="/pedoman-ulasan">Pedoman Ulasan</a>
+          <a href="/kontak">Kontak Redaksi</a>
         </details>
-        <a class="mobile-link" href="#footer">Tentang</a>
-        <a class="btn btn-primary mobile-cta" href="#direktori">Cek Broker</a>
+        <a class="mobile-link" href="/berita">Berita Terbaru</a>
+        <a class="btn btn-primary mobile-cta" href="/#direktori">Cek Broker</a>
       </nav>
     </div>
 
@@ -98,7 +116,8 @@
   import { animate, stagger, type AnimationOptions } from "motion";
 
   const header = document.getElementById("siteHeader");
-  if (header) {
+  const solidHeader = header?.classList.contains("site-header--solid");
+  if (header && !solidHeader) {
     const search = header.querySelector(".header-search");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const threshold = 32;

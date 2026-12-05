@@ -1,0 +1,111 @@
+---
+import { search } from "emdash";
+import News from "../layouts/News.astro";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+
+let results: Awaited<ReturnType<typeof search>> | null = null;
+let searchError: string | null = null;
+
+if (q) {
+	try {
+		results = await search(q, {
+			collections: ["posts"],
+			limit: 20,
+			cursor,
+		});
+	} catch {
+		searchError = "Pencarian sedang tidak tersedia. Coba lagi beberapa saat lagi.";
+	}
+}
+
+const items = results?.items ?? [];
+---
+
+<News
+	title={q ? `Hasil pencarian "${q}" — Fursapedia` : "Cari Berita — Fursapedia"}
+	description="Cari berita, analisis, dan panduan di Fursapedia."
+	pageType="website"
+	robots="noindex, follow"
+	breadcrumbs={[
+		{ name: "Beranda", url: "/" },
+		{ name: "Cari", url: "/cari" },
+	]}
+>
+	<div class="container search-page">
+		<div class="search-head">
+			<h1>Cari di Fursapedia</h1>
+			<p>Telusuri berita, analisis, regulasi, dan panduan yang relevan.</p>
+
+			<form class="search-form" action="/cari" method="get" role="search">
+				<label class="sr-only" for="searchQuery">Kata kunci</label>
+				<input
+					id="searchQuery"
+					name="q"
+					type="search"
+					value={q}
+					placeholder="Misalnya: hot wallet, Bappebti, rekening terpisah"
+					autocomplete="off"
+					autofocus
+				/>
+				<button class="btn btn-primary" type="submit">Cari</button>
+			</form>
+		</div>
+
+		<div class="search-results">
+			{
+				searchError ? (
+					<p class="archive-empty">{searchError}</p>
+				) : !q ? (
+					<p class="archive-empty">
+						Ketik kata kunci untuk mulai mencari. Anda juga bisa menjelajahi{" "}
+						<a href="/berita">semua berita</a>.
+					</p>
+				) : items.length === 0 ? (
+					<p class="archive-empty">
+						Tidak ada hasil untuk <strong>“{q}”</strong>. Coba kata kunci lain
+						atau <a href="/berita">lihat semua berita</a>.
+					</p>
+				) : (
+					<>
+						<p class="search-results__meta">
+							{items.length} hasil untuk <strong>“{q}”</strong>
+						</p>
+						{items.map((item) => (
+							<article class="search-result">
+								<h2>
+									<a href={item.url ?? `/berita/${item.slug ?? item.id}`}>
+										{item.title ?? item.slug ?? "Tanpa judul"}
+									</a>
+								</h2>
+								{item.snippet ? (
+									<p set:html={item.snippet} />
+								) : (
+									<p>Artikel di Fursapedia.</p>
+								)}
+								<span class="search-result__url">
+									{item.url ?? `/berita/${item.slug ?? item.id}`}
+								</span>
+							</article>
+						))}
+					</>
+				)
+			}
+
+			{
+				results?.nextCursor && (
+					<nav class="pagination" aria-label="Navigasi hasil pencarian">
+						{cursor && <a href={`/cari?q=${encodeURIComponent(q)}`}>← Awal</a>}
+						<span class="pagination__spacer"></span>
+						<a
+							href={`/cari?q=${encodeURIComponent(q)}&cursor=${encodeURIComponent(results.nextCursor)}`}
+						>
+							Hasil lebih banyak →
+						</a>
+					</nav>
+				)
+			}
+		</div>
+	</div>
+</News>

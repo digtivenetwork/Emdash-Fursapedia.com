@@ -1,0 +1,145 @@
+---
+import {
+	decodeSlug,
+	getTaxonomyTermsWithCacheHint,
+} from "emdash";
+import News from "../../layouts/News.astro";
+import NewsCard from "../../components/news/NewsCard.astro";
+import NewsletterForm from "../../components/news/NewsletterForm.astro";
+import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
+
+const slug = decodeSlug(Astro.params.slug);
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+
+const categoriesResult = await getTaxonomyTermsWithCacheHint("category", {
+	includeCounts: true,
+});
+const category = slug
+	? categoriesResult.data.find((term) => term.slug === slug)
+	: null;
+
+if (!category) {
+	return Astro.rewrite("/404");
+}
+
+const postsResult = await queryPosts({
+	where: { category: category.slug },
+	limit: POSTS_PER_PAGE,
+	cursor,
+});
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(categoriesResult.cacheHint);
+	if (postsResult.cacheHint) Astro.cache.set(postsResult.cacheHint);
+}
+
+const posts = postsResult.posts;
+const categories = categoriesResult.data;
+const breadcrumbs = [
+	{ name: "Beranda", url: "/" },
+	{ name: "Berita", url: "/berita" },
+	{ name: category.label, url: `/kategori/${category.slug}` },
+];
+---
+
+<News
+	title={`${category.label} — Berita Fursapedia`}
+	description={category.description ?? `Kumpulan artikel kategori ${category.label} di Fursapedia.`}
+	pageType="website"
+	breadcrumbs={breadcrumbs}
+>
+	<section class="news-hero news-hero--compact">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Beranda</a></li>
+					<li><a href="/berita">Berita</a></li>
+					<li><span aria-current="page">{category.label}</span></li>
+				</ol>
+			</nav>
+			<h1>Kategori: {category.label}</h1>
+			{category.description && <p>{category.description}</p>}
+			<nav class="category-chips" aria-label="Kategori berita">
+				<a href="/berita">Semua</a>
+				{
+					categories.map((term) => (
+						<a
+							href={`/kategori/${term.slug}`}
+							aria-current={term.slug === category.slug ? "page" : undefined}
+						>
+							{term.label}
+						</a>
+					))
+				}
+			</nav>
+		</div>
+	</section>
+
+	<div class="container archive-page">
+		<div class="archive-head">
+			<p class="archive-head__meta">
+				{posts.length > 0
+					? `${posts.length} artikel ditampilkan`
+					: "Belum ada artikel"}
+			</p>
+		</div>
+
+		<div class="archive-layout">
+			<section aria-label={`Artikel kategori ${category.label}`}>
+				{
+					posts.length === 0 ? (
+						<p class="archive-empty">
+							Belum ada artikel di kategori ini. Kembali ke{" "}
+							<a href="/berita">semua berita</a>.
+						</p>
+					) : (
+						<div class="archive-grid">
+							{posts.map((post) => (
+								<NewsCard post={post} />
+							))}
+						</div>
+					)
+				}
+
+				<nav class="pagination" aria-label="Navigasi halaman kategori">
+					{cursor && <a href={`/kategori/${category.slug}`}>← Kembali ke awal</a>}
+					<span class="pagination__spacer"></span>
+					{postsResult.nextCursor && (
+						<a
+							href={`/kategori/${category.slug}?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
+						>
+							Artikel lebih lama →
+						</a>
+					)}
+				</nav>
+			</section>
+
+			<aside class="news-sidebar">
+				<NewsletterForm
+					variant="sidebar"
+					heading="Kabar kategori ini"
+					description="Dapatkan artikel baru dan update regulasi langsung di inbox."
+				/>
+				<div class="side-block">
+					<h2>Kategori Lain</h2>
+					<ul class="side-block__list">
+						{
+							categories
+								.filter((term) => term.slug !== category.slug)
+								.map((term) => (
+									<li>
+										<a href={`/kategori/${term.slug}`}>
+											{term.label}
+											{typeof term.count === "number" && (
+												<span>{term.count}</span>
+											)}
+										</a>
+									</li>
+								))
+						}
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div>
+</News>

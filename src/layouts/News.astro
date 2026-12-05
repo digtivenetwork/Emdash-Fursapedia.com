@@ -1,0 +1,124 @@
+---
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_NAME, SITE_ORIGIN } from "../lib/news";
+import "../styles/landing.css";
+import "../styles/news.css";
+
+interface Props {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+	pageType?: "website" | "article" | "profile";
+	bodyClass?: string;
+	breadcrumbs?: { name: string; url: string }[];
+	articleMeta?: {
+		publishedTime?: string | null;
+		modifiedTime?: string | null;
+		author?: string | null;
+	};
+	robots?: string | null;
+	readingProgress?: boolean;
+}
+
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	content,
+	pageType = "website",
+	bodyClass,
+	breadcrumbs,
+	articleMeta,
+	robots,
+	readingProgress = false,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, `${SITE_ORIGIN}/`).href;
+
+const pageCtx = createPublicPageContext({
+	url: Astro.url,
+	locale: "id",
+	kind: content ? "content" : "custom",
+	pageType,
+	title,
+	pageTitle: pageTitle ?? title,
+	description,
+	canonical: canonicalUrl,
+	image,
+	content,
+	articleMeta,
+	breadcrumbs,
+	seo: robots ? { robots } : undefined,
+	siteName: SITE_NAME,
+	siteUrl: SITE_ORIGIN,
+});
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#0D1421" />
+		<link rel="icon" href="/assets/icons/logo-mark.svg" type="image/svg+xml" />
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title="Fursapedia — Berita"
+			href="/rss.xml"
+		/>
+		<title>{title}</title>
+		<EmDashHead page={pageCtx} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class:list={["news-shell", bodyClass]}>
+		<EmDashBodyStart page={pageCtx} />
+
+		<a class="skip-link" href="#main">Lewati ke konten</a>
+
+		{readingProgress && <div class="reading-progress" data-reading-progress aria-hidden="true"></div>}
+
+		<Header variant="solid" />
+
+		<main id="main">
+			<slot />
+		</main>
+
+		<Footer />
+
+		<EmDashBodyEnd page={pageCtx} />
+
+		{
+			readingProgress && (
+				<script is:inline>
+					(() => {
+						const bar = document.querySelector("[data-reading-progress]");
+						if (!(bar instanceof HTMLElement)) return;
+						const update = () => {
+							const doc = document.documentElement;
+							const max = doc.scrollHeight - window.innerHeight;
+							const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+							bar.style.transform = `scaleX(${progress})`;
+						};
+						update();
+						window.addEventListener("scroll", update, { passive: true });
+						window.addEventListener("resize", update);
+					})();
+				</script>
+			)
+		}
+	</body>
+</html>

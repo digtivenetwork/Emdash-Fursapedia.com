@@ -4,6 +4,7 @@ import { createPublicPageContext } from "emdash/page";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/landing.css";
+import "../styles/news.css";
 
 interface Props {
 	title: string;
@@ -18,7 +19,8 @@ const SITE_ORIGIN = process.env.EMDASH_SITE_URL ?? "https://fursapedia.com";
 const canonical = new URL(Astro.url.pathname, SITE_ORIGIN).href;
 
 const pageCtx = createPublicPageContext({
-	Astro,
+	url: Astro.url,
+	locale: "id",
 	kind: "custom",
 	pageType: "website",
 	title,

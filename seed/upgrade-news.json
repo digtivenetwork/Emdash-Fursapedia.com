@@ -1,0 +1,310 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Fursapedia News Upgrade",
+		"description": "Schema dan navigasi modul berita Fursapedia. Tidak menimpa konten yang sudah ada.",
+		"author": "Fursapedia"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Berita",
+			"labelSingular": "Berita",
+			"description": "Artikel berita, analisis, edukasi, dan regulasi Fursapedia.",
+			"urlPattern": "/berita/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": true,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Judul",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "deck",
+					"label": "Deck / Ringkasan Pembuka",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Gambar Utama",
+					"type": "image"
+				},
+				{
+					"slug": "image_credit",
+					"label": "Kredit Gambar",
+					"type": "string"
+				},
+				{
+					"slug": "content",
+					"label": "Isi Artikel",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt (SEO)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "news_type",
+					"label": "Jenis Konten",
+					"type": "select",
+					"indexed": true,
+					"validation": {
+						"options": [
+							"berita",
+							"analisis",
+							"edukasi",
+							"regulasi",
+							"opini",
+							"panduan"
+						]
+					}
+				},
+				{
+					"slug": "is_featured",
+					"label": "Jadikan Berita Utama",
+					"type": "boolean",
+					"indexed": true
+				},
+				{
+					"slug": "faq",
+					"label": "FAQ",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "question",
+								"label": "Pertanyaan",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "answer",
+								"label": "Jawaban",
+								"type": "text",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "sources",
+					"label": "Sumber & Referensi",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Nama Sumber",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "url",
+								"label": "URL",
+								"type": "url"
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Kategori",
+			"labelSingular": "Kategori",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "berita",
+					"label": "Berita",
+					"description": "Kabar terbaru dari industri keuangan dan investasi."
+				},
+				{
+					"slug": "analisis",
+					"label": "Analisis",
+					"description": "Pembahasan mendalam atas peristiwa dan data pasar."
+				},
+				{
+					"slug": "edukasi",
+					"label": "Edukasi",
+					"description": "Panduan praktis untuk memahami produk dan risiko."
+				},
+				{
+					"slug": "regulasi",
+					"label": "Regulasi",
+					"description": "Perkembangan aturan, izin, dan pengawasan."
+				},
+				{
+					"slug": "kripto",
+					"label": "Kripto",
+					"description": "Aset digital, dompet, exchange, dan keamanannya."
+				},
+				{
+					"slug": "saham",
+					"label": "Saham",
+					"description": "Pasar saham, emiten, dan strategi investasi."
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Tag",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "hot-wallet",
+					"label": "Hot Wallet"
+				},
+				{
+					"slug": "cold-wallet",
+					"label": "Cold Wallet"
+				},
+				{
+					"slug": "keamanan",
+					"label": "Keamanan"
+				},
+				{
+					"slug": "bappebti",
+					"label": "Bappebti"
+				},
+				{
+					"slug": "legalitas",
+					"label": "Legalitas"
+				},
+				{
+					"slug": "spa",
+					"label": "SPA"
+				},
+				{
+					"slug": "spab",
+					"label": "SPAB"
+				},
+				{
+					"slug": "rekening-terpisah",
+					"label": "Rekening Terpisah"
+				},
+				{
+					"slug": "pemula",
+					"label": "Pemula"
+				},
+				{
+					"slug": "regulasi",
+					"label": "Regulasi"
+				},
+				{
+					"slug": "kripto",
+					"label": "Kripto"
+				},
+				{
+					"slug": "saham",
+					"label": "Saham"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-redaksi",
+			"slug": "redaksi-fursapedia",
+			"displayName": "Redaksi Fursapedia",
+			"bio": "Tim editorial Fursapedia yang menulis tentang broker, regulasi, dan literasi keuangan di Indonesia."
+		},
+		{
+			"id": "byline-riset",
+			"slug": "tim-riset-fursapedia",
+			"displayName": "Tim Riset Fursapedia",
+			"bio": "Tim riset Fursapedia yang memverifikasi data regulator, bursa, dan kliring sebelum dipublikasikan."
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigasi Utama",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Beranda",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Berita",
+					"url": "/berita"
+				},
+				{
+					"type": "custom",
+					"label": "Kripto",
+					"url": "/kategori/kripto"
+				},
+				{
+					"type": "custom",
+					"label": "Saham",
+					"url": "/kategori/saham"
+				},
+				{
+					"type": "custom",
+					"label": "Broker",
+					"url": "/#direktori"
+				},
+				{
+					"type": "custom",
+					"label": "Tentang",
+					"url": "/tentang"
+				}
+			]
+		}
+	],
+	"redirects": [
+		{
+			"source": "/posts",
+			"destination": "/berita",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/posts/[slug]",
+			"destination": "/berita/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/category/[slug]",
+			"destination": "/kategori/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi berita"
+		},
+		{
+			"source": "/about",
+			"destination": "/tentang",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi halaman"
+		}
+	]
+}

@@ -1,7 +1,15 @@
 ---
-import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
+import {
+	decodeSlug,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
 import { PortableText } from "emdash/ui";
-import Base from "../layouts/Base.astro";
+import News from "../layouts/News.astro";
+import ArticleBlock from "../components/news/ArticleBlock.astro";
+import Breadcrumbs from "../components/news/Breadcrumbs.astro";
+import { SITE_ORIGIN } from "../lib/news";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -17,25 +25,46 @@ if (!page) {
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 
+const settingsResult = await getSiteSettingsWithCacheHint();
+if (Astro.cache?.enabled) Astro.cache.set(settingsResult.cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(settingsResult.data);
+
+const path = `/${slug}`;
 const seo = getSeoMeta(page, {
 	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
+	siteUrl: SITE_ORIGIN,
+	path,
 });
+
+const breadcrumbs = [
+	{ name: "Beranda", url: "/" },
+	{ name: page.data.title, url: path },
+];
 ---
 
-<Base
+<News
 	title={seo.title}
 	pageTitle={seo.ogTitle}
 	description={seo.description}
+	image={seo.ogImage}
 	canonical={seo.canonical}
 	content={{ collection: "pages", id: page.data.id, slug }}
+	pageType="website"
+	breadcrumbs={breadcrumbs}
 >
-	<article>
-		<h1 {...page.edit.title}>{page.data.title}</h1>
+	<div class="container page-shell">
+		<Breadcrumbs items={breadcrumbs} />
 
-		<PortableText value={page.data.content} />
-	</article>
-</Base>
+		<header class="page-head">
+			<h1 {...(page.edit?.title as any)}>{page.data.title}</h1>
+		</header>
+
+		<article class="article-body page-body">
+			<PortableText
+				value={page.data.content}
+				components={{ block: ArticleBlock }}
+			/>
+		</article>
+	</div>
+</News>

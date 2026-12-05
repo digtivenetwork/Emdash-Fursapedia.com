@@ -1,0 +1,113 @@
+---
+import {
+	decodeSlug,
+	getBylineBySlug,
+	getEntriesByByline,
+} from "emdash";
+import News from "../../layouts/News.astro";
+import NewsCard from "../../components/news/NewsCard.astro";
+import NewsletterForm from "../../components/news/NewsletterForm.astro";
+import {
+	authorPath,
+	hydrateTerms,
+	type NewsEntry,
+} from "../../lib/news";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const byline = await getBylineBySlug(slug);
+
+if (!byline) {
+	return Astro.rewrite("/404");
+}
+
+const entries = await getEntriesByByline(
+	"posts",
+	byline.translationGroup ?? byline.id,
+	{
+		status: "published",
+		orderBy: { published_at: "desc" },
+		limit: 24,
+	},
+);
+
+const posts = entries as unknown as NewsEntry[];
+await hydrateTerms(posts);
+
+const breadcrumbs = [
+	{ name: "Beranda", url: "/" },
+	{ name: "Berita", url: "/berita" },
+	{ name: byline.displayName, url: authorPath(byline.slug) },
+];
+
+const avatarInitials = byline.displayName
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((part) => part.charAt(0).toUpperCase())
+	.join("");
+---
+
+<News
+	title={`${byline.displayName} — Penulis Fursapedia`}
+	description={byline.bio ?? `Artikel yang ditulis oleh ${byline.displayName} di Fursapedia.`}
+	pageType="profile"
+	breadcrumbs={breadcrumbs}
+>
+	<div class="container archive-page">
+		<div class="author-hero">
+			<span class="author-hero__avatar" aria-hidden="true">{avatarInitials}</span>
+			<div>
+				<nav class="breadcrumbs" aria-label="Breadcrumb">
+					<ol>
+						<li><a href="/">Beranda</a></li>
+						<li><a href="/berita">Berita</a></li>
+						<li><span aria-current="page">{byline.displayName}</span></li>
+					</ol>
+				</nav>
+				<h1>{byline.displayName}</h1>
+				{byline.bio && <p>{byline.bio}</p>}
+				<p class="author-hero__meta">
+					{posts.length} artikel dipublikasikan
+				</p>
+			</div>
+		</div>
+
+		<div class="archive-layout">
+			<section aria-label={`Artikel oleh ${byline.displayName}`}>
+				{
+					posts.length === 0 ? (
+						<p class="archive-empty">
+							Belum ada artikel dari penulis ini.
+						</p>
+					) : (
+						<div class="archive-grid">
+							{posts.map((post) => (
+								<NewsCard post={post} />
+							))}
+						</div>
+					)
+				}
+			</section>
+
+			<aside class="news-sidebar">
+				<NewsletterForm
+					variant="sidebar"
+					heading="Ikuti tulisan terbaru"
+					description="Berlangganan untuk menerima artikel baru dari redaksi Fursapedia."
+				/>
+				<div class="side-block">
+					<h2>Arsip</h2>
+					<p style="margin:0;color:#5a6675;font-size:14px;line-height:1.65;">
+						Lihat seluruh berita di{" "}
+						<a href="/berita" style="color:var(--brand-blue);">halaman berita</a>.
+					</p>
+				</div>
+			</aside>
+		</div>
+	</div>
+</News>

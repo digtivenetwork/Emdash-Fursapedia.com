@@ -184,6 +184,22 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 .site-header.is-scrolled .brand-default { display: none; }
 .site-header.is-scrolled .brand-full { display: block; }
 
+/* Header solid untuk halaman berita: selalu terlihat, tidak transparan */
+.site-header--solid {
+  position: sticky;
+  inset: auto;
+  padding: 0;
+  background: var(--navy-970);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+}
+.site-header--solid .header-inner { height: 74px; }
+.site-header--solid .brand { width: 152px; }
+.site-header--solid .brand-default { display: none; }
+.site-header--solid .brand-full { display: block; }
+.site-header--solid .header-search { display: flex; }
+.site-header--solid .desktop-nav ul { gap: 30px; }
+.site-header--solid .nav-link { font-size: 16px; }
+
 /* Pencarian di dalam header sticky */
 .header-search {
   display: none;
@@ -497,6 +513,7 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   /* Pencarian pindah ke menu hamburger */
   .header-search { display: none; }
   .site-header.is-scrolled .header-search { display: none; }
+  .site-header--solid .header-search { display: none; }
   .site-header.is-scrolled {
     width: calc(100% - var(--card-margin) * 2);
     padding: 0;

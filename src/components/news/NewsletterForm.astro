@@ -1,0 +1,140 @@
+---
+interface Props {
+	variant?: "panel" | "sidebar" | "inline";
+	heading?: string;
+	description?: string;
+	buttonLabel?: string;
+}
+
+const {
+	variant = "inline",
+	heading,
+	description,
+	buttonLabel = "Berlangganan",
+} = Astro.props;
+
+const inputId = `newsletter-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class:list={["newsletter-box", `newsletter-box--${variant}`]}>
+	{
+		heading && (
+			<div class="newsletter-box__head">
+				<h2>{heading}</h2>
+				{description && <p>{description}</p>}
+			</div>
+		)
+	}
+
+	<form
+		class="newsletter-form"
+		action="/api/newsletter"
+		method="post"
+		data-newsletter-form
+	>
+		<div class="newsletter-field">
+			<label class="sr-only" for={inputId}>Alamat email</label>
+			<input
+				id={inputId}
+				name="email"
+				type="email"
+				placeholder="email@anda.com"
+				autocomplete="email"
+				required
+			/>
+			<button class="btn btn-primary" type="submit" data-newsletter-submit>
+				{buttonLabel}
+			</button>
+		</div>
+
+		<div class="newsletter-hp" aria-hidden="true">
+			<label for={`${inputId}-company`}>Perusahaan</label>
+			<input
+				id={`${inputId}-company`}
+				name="company"
+				type="text"
+				tabindex="-1"
+				autocomplete="off"
+			/>
+		</div>
+
+		<p class="newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+		<p class="newsletter-disclaimer">
+			Dengan berlangganan, Anda menyetujui <a href="/kebijakan-privasi">Kebijakan Privasi</a>. Bisa berhenti kapan saja.
+		</p>
+	</form>
+</div>
+
+<script is:inline>
+	(() => {
+		const forms = document.querySelectorAll("[data-newsletter-form]");
+		forms.forEach((form) => {
+			if (!(form instanceof HTMLFormElement) || form.dataset.bound) return;
+			form.dataset.bound = "1";
+
+			const status = form.querySelector("[data-newsletter-status]");
+			const submit = form.querySelector("[data-newsletter-submit]");
+
+			const setStatus = (message, state) => {
+				if (!(status instanceof HTMLElement)) return;
+				status.textContent = message;
+				status.dataset.state = state;
+			};
+
+			form.addEventListener("submit", async (event) => {
+				event.preventDefault();
+				if (!form.reportValidity()) return;
+
+				const data = new FormData(form);
+				const email = String(data.get("email") || "").trim();
+				const company = String(data.get("company") || "").trim();
+				if (!email) return;
+
+				if (submit instanceof HTMLButtonElement) {
+					submit.disabled = true;
+					submit.dataset.label = submit.textContent || "";
+					submit.textContent = "Mengirim...";
+				}
+				setStatus("", "");
+
+				try {
+					const response = await fetch(form.action, {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify({ email, company }),
+					});
+					const payload = await response.json().catch(() => ({}));
+
+					if (response.ok && payload.ok) {
+						form.reset();
+						setStatus(
+							"Terima kasih! Cek inbox Anda untuk konfirmasi langganan.",
+							"success",
+						);
+					} else if (response.status === 503) {
+						setStatus(
+							"Newsletter sedang disiapkan. Silakan coba lagi nanti.",
+							"error",
+						);
+					} else if (response.status === 429) {
+						setStatus("Terlalu banyak percobaan. Coba lagi beberapa saat.", "error");
+					} else {
+						setStatus(
+							payload.error === "invalid_email"
+								? "Alamat email tidak valid."
+								: "Maaf, pendaftaran gagal. Coba lagi sebentar lagi.",
+							"error",
+						);
+					}
+				} catch {
+					setStatus("Koneksi bermasalah. Coba lagi sebentar lagi.", "error");
+				} finally {
+					if (submit instanceof HTMLButtonElement) {
+						submit.disabled = false;
+						submit.textContent = submit.dataset.label || "Berlangganan";
+					}
+				}
+			});
+		});
+	})();
+</script>

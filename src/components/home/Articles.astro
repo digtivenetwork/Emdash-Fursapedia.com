@@ -1,47 +1,54 @@
 ---
-const articles = [
-	{
-		image: "/assets/images/artikel-cek-legalitas-broker.jpeg",
-		imageAlt: "Ilustrasi cek legalitas broker",
-		title: "Cara Mengecek Legalitas Broker Forex di Bappebti: Panduan Langkah demi Langkah",
-		description:
-			"Pelajari langkah mengecek izin broker di Bappebti dan mencocokkan identitasnya sebelum membuka akun.",
-	},
-	{
-		image: "/assets/images/artikel-spa-vs-spab.jpeg",
-		imageAlt: "Ilustrasi SPA versus SPAB",
-		title: "SPA vs SPAB: Apa Bedanya dan Mengapa Penting?",
-		description:
-			"Kenali perbedaan SPA dan SPAB serta hal yang perlu Anda pahami sebelum memilih layanan trading.",
-	},
-	{
-		image: "/assets/images/artikel-rekening-terpisah.jpeg",
-		imageAlt: "Ilustrasi rekening terpisah",
-		title: "Rekening Terpisah: Cara Memastikan Dana Anda Tidak Tercampur",
-		description:
-			"Pahami fungsi rekening terpisah dan cara memeriksa tujuan setoran agar dana Anda tidak tercampur dengan dana operasional broker.",
-	},
-];
+import { Image } from "emdash/ui";
+import {
+	excerptFor,
+	formatDate,
+	getLatestPosts,
+	postPath,
+	primaryCategory,
+} from "../../lib/news";
 
-const displayArticles = [...articles, ...articles];
+const posts = await getLatestPosts(3);
 ---
 
 <section class="section articles" id="articles" aria-labelledby="articlesTitle">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title" id="articlesTitle">Artikel Terbaru</h2>
-      <a class="link-arrow" href="#articles">Lihat semua <span aria-hidden="true">→</span></a>
+      <h2 class="section-title" id="articlesTitle">Berita Terbaru</h2>
+      <a class="link-arrow" href="/berita">Lihat semua <span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="article-grid">
-      {displayArticles.map((article) => (
-        <article class="article-card">
-          <a class="article-thumb" href="#articles"><img src={article.image} alt={article.imageAlt} /></a>
-          <h3><a href="#articles">{article.title}</a></h3>
-          <p>{article.description}</p>
-        </article>
-      ))}
-    </div>
+    {posts.length === 0 ? (
+      <p class="articles-empty">Belum ada berita yang dipublikasikan.</p>
+    ) : (
+      <div class="article-grid">
+        {posts.map((post) => {
+          const category = primaryCategory(post);
+          const href = postPath(post.id);
+          const image = post.data.featured_image;
+          const excerpt = excerptFor(post);
+          return (
+            <article class="article-card">
+              <a class="article-thumb" href={href}>
+                {image ? (
+                  <Image image={image} alt={image.alt || post.data.title} loading="lazy" />
+                ) : (
+                  <img src="/assets/images/hero-background.png" alt="" loading="lazy" />
+                )}
+              </a>
+              <div class="article-card__meta">
+                {category && <a href={`/kategori/${category.slug}`}>{category.label}</a>}
+                <time datetime={post.data.publishedAt?.toISOString()}>
+                  {formatDate(post.data.publishedAt, "short")}
+                </time>
+              </div>
+              <h3><a href={href}>{post.data.title}</a></h3>
+              {excerpt && <p>{excerpt}</p>}
+            </article>
+          );
+        })}
+      </div>
+    )}
   </div>
 </section>
 
@@ -50,6 +57,7 @@ const displayArticles = [...articles, ...articles];
 .link-arrow { color: var(--brand-blue); font-size: 15.5px; font-weight: 600; }
 .link-arrow span { transition: transform .2s; display: inline-block; }
 .link-arrow:hover span { transform: translateX(3px); }
+.articles-empty { margin-top: 28px; color: #4a5563; }
 
 .article-grid {
   display: grid;
@@ -75,8 +83,24 @@ const displayArticles = [...articles, ...articles];
 }
 .article-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .article-card:hover .article-thumb img { transform: scale(1.03); }
+.article-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 6px 0;
+  color: #8a94a2;
+  font-size: 12px;
+}
+.article-card__meta a {
+  color: var(--brand-blue);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.article-card__meta time { color: #7b8797; }
 .article-card h3 {
-  margin: 18px 6px 10px;
+  margin: 8px 6px 10px;
   color: #0f1720;
   font-family: var(--font-body);
   font-size: clamp(18px, 1.5vw, 22px);
