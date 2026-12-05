@@ -2166,3 +2166,11 @@ body.news-shell .news-hero-card {
 .category-back:hover {
   color: #fff;
 }
+
+.search-results {
+  width: 100%;
+}
+
+.search-grid {
+  margin-top: 4px;
+}

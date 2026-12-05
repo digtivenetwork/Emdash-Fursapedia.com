@@ -1,6 +1,8 @@
 ---
-import { search } from "emdash";
+import { getEmDashEntry, search } from "emdash";
 import News from "../layouts/News.astro";
+import NewsCard from "../components/news/NewsCard.astro";
+import type { NewsEntry } from "../lib/news";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
@@ -21,6 +23,19 @@ if (q) {
 }
 
 const items = results?.items ?? [];
+const posts = (
+	await Promise.all(
+		items.map(async (item) => {
+			const slug =
+				item.slug ??
+				item.url?.split("/").filter(Boolean).pop() ??
+				item.id;
+			if (!slug) return null;
+			const { entry } = await getEmDashEntry("posts", slug);
+			return entry as unknown as NewsEntry | null;
+		}),
+	)
+).filter((post): post is NewsEntry => Boolean(post));
 ---
 
 <News
@@ -72,23 +87,11 @@ const items = results?.items ?? [];
 						<p class="search-results__meta">
 							{items.length} hasil untuk <strong>“{q}”</strong>
 						</p>
-						{items.map((item) => (
-							<article class="search-result">
-								<h2>
-									<a href={item.url ?? `/edukasi/${item.slug ?? item.id}`}>
-										{item.title ?? item.slug ?? "Tanpa judul"}
-									</a>
-								</h2>
-								{item.snippet ? (
-									<p set:html={item.snippet} />
-								) : (
-									<p>Artikel di Fursapedia.</p>
-								)}
-								<span class="search-result__url">
-									{item.url ?? `/edukasi/${item.slug ?? item.id}`}
-								</span>
-							</article>
-						))}
+						<div class="news-grid search-grid">
+							{posts.map((post) => (
+								<NewsCard post={post} />
+							))}
+						</div>
 					</>
 				)
 			}
