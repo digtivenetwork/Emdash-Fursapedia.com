@@ -2,8 +2,6 @@
 import { getTaxonomyTermsWithCacheHint } from "emdash";
 import News from "../../layouts/News.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
-import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
-import Tools from "../../components/home/Tools.astro";
 import Newsletter from "../../components/home/Newsletter.astro";
 import {
 	CATEGORY_ORDER,
@@ -153,9 +151,5 @@ const postCount = isFirstPage ? posts.length : 0;
 		</nav>
 	</div>
 
-	<div class="container news-modules">
-		<BrokerQuickCheck />
-	</div>
-	<Tools />
 	<Newsletter />
 </News>

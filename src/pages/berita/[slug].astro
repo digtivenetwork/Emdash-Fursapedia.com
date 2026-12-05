@@ -11,12 +11,10 @@ import News from "../../layouts/News.astro";
 import ArticleBlock from "../../components/news/ArticleBlock.astro";
 import Breadcrumbs from "../../components/news/Breadcrumbs.astro";
 import BrokerCta from "../../components/news/BrokerCta.astro";
-import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
 import NewsletterForm from "../../components/news/NewsletterForm.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
 import ShareButtons from "../../components/news/ShareButtons.astro";
 import TableOfContents from "../../components/news/TableOfContents.astro";
-import ToolsCard from "../../components/news/ToolsCard.astro";
 import TopBrokers from "../../components/news/TopBrokers.astro";
 import { getTopBrokers } from "../../lib/brokers";
 import {
@@ -107,7 +105,6 @@ const splitIndex =
 		: Math.min(blocks.length, Math.max(1, Math.ceil(blocks.length / 2)));
 const firstBlocks = blocks.slice(0, splitIndex);
 const secondBlocks = blocks.slice(splitIndex);
-const fillCount = Math.max(0, 3 - related.length);
 ---
 
 <News
@@ -385,15 +382,6 @@ const fillCount = Math.max(0, 3 - related.length);
 					{related.map((item) => (
 						<NewsCard post={item} />
 					))}
-					{fillCount >= 1 && <BrokerQuickCheck compact />}
-					{fillCount >= 2 && <ToolsCard />}
-					{fillCount >= 3 && (
-						<NewsletterForm
-							variant="sidebar"
-							heading="Kabar penting, langsung ke inbox"
-							description="Update regulasi, peringatan broker, dan analisis pilihan redaksi."
-						/>
-					)}
 				</div>
 			</section>
 

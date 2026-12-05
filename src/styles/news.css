@@ -2061,3 +2061,72 @@ body.news-index-body {
     padding-bottom: 48px;
   }
 }
+
+/* ============================================================
+   V2.1 — satu lebar konten untuk seluruh modul berita
+   ============================================================ */
+
+body.news-shell {
+  --news-container: 1088px;
+}
+
+body.news-shell .container {
+  width: min(var(--news-container), calc(100% - 48px));
+}
+
+body.news-shell .header-inner {
+  width: min(var(--news-container), calc(100% - 48px));
+}
+
+body.news-shell main {
+  padding-top: 74px;
+}
+
+/* Header berita selalu terlihat saat halaman di-scroll. */
+body.news-shell .site-header--solid {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: 100%;
+}
+
+body.news-shell .article-shell {
+  width: min(var(--news-container), calc(100% - 48px));
+}
+
+body.news-shell .article-header {
+  width: 100%;
+}
+
+body.news-shell .news-hero-card .container {
+  width: min(var(--news-container), calc(100% - 64px));
+}
+
+body.news-shell .news-hero-card {
+  width: min(
+    calc(var(--news-container) + 64px),
+    calc(100% - var(--page-gutter) * 2)
+  );
+  margin: 18px auto 0;
+}
+
+/* Input newsletter di sidebar memakai flex column; tanpa ini input
+   menyusut mengikuti flex-basis dan tingginya cuma ~19px. */
+.newsletter-box--sidebar .newsletter-field input {
+  flex: none;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  body.news-shell .news-hero-card .container {
+    width: calc(100% - 28px);
+  }
+
+  .newsletter-field input {
+    flex: none;
+    width: 100%;
+  }
+
+  body.news-shell .news-hero-card {
+    margin-top: 12px;
+  }
+}

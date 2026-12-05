@@ -6,7 +6,6 @@ import {
 } from "emdash";
 import News from "../../layouts/News.astro";
 import Breadcrumbs from "../../components/news/Breadcrumbs.astro";
-import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
 import {
 	authorPath,
@@ -84,8 +83,5 @@ const avatarInitials = byline.displayName
 			)
 		}
 
-		<div class="archive-module">
-			<BrokerQuickCheck />
-		</div>
 	</div>
 </News>
