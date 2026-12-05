@@ -317,9 +317,24 @@
 			],
 			"terms": [
 				{
-					"slug": "edukasi",
-					"label": "Edukasi",
-					"description": "Panduan praktis untuk memahami produk, broker, dan risiko keuangan."
+					"slug": "forex",
+					"label": "Forex",
+					"description": "Hub artikel edukasi dasar perdagangan valuta asing, mekanisme pialang berjangka, dan istilah teknis (pips, lot, leverage)."
+				},
+				{
+					"slug": "saham",
+					"label": "Saham",
+					"description": "Panduan dasar pasar modal Indonesia, perbedaan sekuritas vs pialang berjangka, dan mekanisme transaksi saham (non-sinyal jual/beli)."
+				},
+				{
+					"slug": "crypto",
+					"label": "Crypto",
+					"description": "Artikel seputar perdagangan fisik aset kripto di Indonesia, regulasi bursa kripto, dan mitigasi risiko volatilitas aset digital."
+				},
+				{
+					"slug": "komoditas",
+					"label": "Komoditas & Aset Lain",
+					"description": "Konten yang berisi di luar tiga kategori sebelumnya."
 				}
 			]
 		},
@@ -438,13 +453,33 @@
 				},
 				{
 					"type": "custom",
+					"label": "Forex",
+					"url": "/forex"
+				},
+				{
+					"type": "custom",
+					"label": "Saham",
+					"url": "/saham"
+				},
+				{
+					"type": "custom",
+					"label": "Crypto",
+					"url": "/crypto"
+				},
+				{
+					"type": "custom",
+					"label": "Komoditas & Aset Lain",
+					"url": "/komoditas"
+				},
+				{
+					"type": "custom",
 					"label": "Broker",
 					"url": "/#direktori"
 				},
 				{
 					"type": "custom",
-					"label": "Tentang",
-					"url": "/tentang"
+					"label": "Tentang Kami",
+					"url": "/tentang-kami"
 				}
 			]
 		}
@@ -479,11 +514,11 @@
 	"content": {
 		"pages": [
 			{
-				"id": "tentang",
-				"slug": "tentang",
+				"id": "tentang-kami",
+				"slug": "tentang-kami",
 				"status": "published",
 				"data": {
-					"title": "Tentang Fursapedia",
+					"title": "Tentang Kami",
 					"content": [
 						{
 							"_type": "block",
@@ -1291,7 +1326,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"forex"
 					],
 					"tag": [
 						"bappebti",
@@ -1469,7 +1504,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"forex"
 					],
 					"tag": [
 						"spa",
@@ -1667,7 +1702,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"forex"
 					],
 					"tag": [
 						"rekening-terpisah",
@@ -1863,7 +1898,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"forex"
 					],
 					"tag": [
 						"pemula",
@@ -2096,7 +2131,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"saham"
 					],
 					"tag": [
 						"regulasi",
@@ -2480,7 +2515,7 @@
 				],
 				"taxonomies": {
 					"category": [
-						"edukasi"
+						"crypto"
 					],
 					"tag": [
 						"hot-wallet",
@@ -2891,8 +2926,15 @@
 			"groupName": "Migrasi edukasi"
 		},
 		{
+			"source": "/tentang",
+			"destination": "/tentang-kami",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi halaman"
+		},
+		{
 			"source": "/about",
-			"destination": "/tentang",
+			"destination": "/tentang-kami",
 			"type": 301,
 			"enabled": true,
 			"groupName": "Migrasi halaman"

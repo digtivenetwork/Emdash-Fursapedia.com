@@ -18,12 +18,12 @@ serta penyimpanan file lokal.
 | Pencarian | `/cari?q=` |
 | RSS | `/rss.xml` |
 | Sitemap | `/sitemap.xml` |
-| Halaman statis | `/:slug` (contoh `/tentang`) |
+| Halaman statis | `/:slug` (contoh `/tentang-kami`) |
 
 URL lama tetap diarahkan secara permanen: `/berita` → `/edukasi`,
 `/berita/:slug` → `/edukasi/:slug`, `/posts` → `/edukasi`, `/posts/:slug` →
 `/edukasi/:slug`, `/kategori/:slug` → `/:kategori`, `/category/:slug` →
-`/:kategori`, dan `/about` → `/tentang`.
+`/:kategori`, `/tentang` → `/tentang-kami`, dan `/about` → `/tentang-kami`.
 
 ## Fitur edukasi
 
@@ -35,6 +35,8 @@ URL lama tetap diarahkan secara permanen: `/berita` → `/edukasi`,
   komentar, dan newsletter.
 - SEO: canonical, Open Graph/Twitter, JSON-LD, RSS, dan sitemap.
 - Pencarian, arsip kategori/tag/penulis, serta pagination berbasis cursor.
+- Kategori edukasi: Forex (`/forex`), Saham (`/saham`), Crypto (`/crypto`),
+  dan Komoditas & Aset Lain (`/komoditas`).
 - Newsletter memakai Brevo (opsional; lihat environment di bawah).
 
 ## Menjalankan lokal
@@ -99,8 +101,8 @@ npx emdash seed seed/upgrade-pages.json \
 redaksi yang sudah ada tidak ditimpa. `upgrade-pages.json` memakai
 `--on-conflict=skip`, jadi halaman yang sudah ada juga tidak diubah.
 
-Setelah upgrade, restart aplikasi dan verifikasi `/edukasi`, `/tentang`,
-`/rss.xml`, dan `/sitemap.xml`.
+Setelah upgrade, restart aplikasi dan verifikasi `/edukasi`, `/forex`, `/saham`,
+`/crypto`, `/komoditas`, `/tentang-kami`, `/rss.xml`, dan `/sitemap.xml`.
 
 ## Struktur penting
 

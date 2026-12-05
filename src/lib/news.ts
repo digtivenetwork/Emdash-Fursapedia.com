@@ -69,10 +69,10 @@ export const NEWS_TYPE_LABELS: Record<string, string> = {
 	panduan: "Panduan",
 };
 
-export const CATEGORY_ORDER = ["edukasi"];
+export const CATEGORY_ORDER = ["forex", "saham", "crypto", "komoditas"];
 
 /** When an article has several categories, show the most specific one first. */
-const PRIMARY_CATEGORY_PRIORITY = ["edukasi"];
+const PRIMARY_CATEGORY_PRIORITY = ["forex", "saham", "crypto", "komoditas"];
 
 export function absoluteUrl(path: string): string {
 	return new URL(path.startsWith("/") ? path : `/${path}`, `${SITE_ORIGIN}/`)

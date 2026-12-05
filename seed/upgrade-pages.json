@@ -39,11 +39,11 @@
 	"content": {
 		"pages": [
 			{
-				"id": "tentang",
-				"slug": "tentang",
+				"id": "tentang-kami",
+				"slug": "tentang-kami",
 				"status": "published",
 				"data": {
-					"title": "Tentang Fursapedia",
+					"title": "Tentang Kami",
 					"content": [
 						{
 							"_type": "block",

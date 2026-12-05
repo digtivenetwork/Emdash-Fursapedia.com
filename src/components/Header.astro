@@ -1,7 +1,7 @@
 ---
 // Header situs — sticky, dengan dropdown mobile.
 // `overlay` dipakai di landing (transparan di atas hero),
-// `solid` dipakai di halaman berita (bar navy yang selalu terlihat).
+// `solid` dipakai di halaman edukasi (bar navy yang selalu terlihat).
 interface Props {
   variant?: "overlay" | "solid";
 }
@@ -9,10 +9,10 @@ interface Props {
 const { variant = "overlay" } = Astro.props;
 const pathname = Astro.url.pathname;
 const categoryRoots = new Set([
-	"/regulasi",
-	"/waspada",
-	"/update-broker",
-	"/analisis",
+	"/forex",
+	"/saham",
+	"/crypto",
+	"/komoditas",
 ]);
 const isNewsSection =
 	/^\/(edukasi|tag|penulis)(\/|$)/.test(pathname) ||
@@ -36,10 +36,18 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <ul>
-          <li>
-            <a class:list={["nav-link", isNewsSection && "is-active"]} href="/edukasi">
+          <li class="has-menu">
+            <button class:list={["nav-link", isNewsSection && "is-active"]} type="button" aria-expanded="false">
               Edukasi
-            </a>
+              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="submenu">
+              <a href="/edukasi">Semua Edukasi</a>
+              <a href="/forex">Forex</a>
+              <a href="/saham">Saham</a>
+              <a href="/crypto">Crypto</a>
+              <a href="/komoditas">Komoditas &amp; Aset Lain</a>
+            </div>
           </li>
           <li class="has-menu">
             <button class:list={["nav-link", isBrokerSection && "is-active"]} type="button" aria-expanded="false">
@@ -52,17 +60,8 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
               <a href="/#checks">Panduan Memilih</a>
             </div>
           </li>
-          <li class="has-menu">
-            <button class="nav-link" type="button" aria-expanded="false">
-              Tentang
-              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="submenu">
-              <a href="/tentang">Tentang Fursapedia</a>
-              <a href="/metodologi-verifikasi">Metodologi Verifikasi</a>
-              <a href="/pedoman-ulasan">Pedoman Ulasan</a>
-              <a href="/kontak">Kontak Redaksi</a>
-            </div>
+          <li>
+            <a class="nav-link" href="/tentang-kami">Tentang Kami</a>
           </li>
         </ul>
       </nav>
@@ -87,20 +86,21 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           <input id="mobileSearch" name="q" type="search" placeholder="Cari edukasi..." autocomplete="off" />
         </form>
-        <a class="mobile-link" href="/edukasi">Edukasi</a>
+        <details>
+          <summary>Edukasi <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <a href="/edukasi">Semua Edukasi</a>
+          <a href="/forex">Forex</a>
+          <a href="/saham">Saham</a>
+          <a href="/crypto">Crypto</a>
+          <a href="/komoditas">Komoditas &amp; Aset Lain</a>
+        </details>
         <details>
           <summary>Broker <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <a href="/#direktori">Direktori Broker</a>
           <a href="/#summary">Bandingkan Broker</a>
           <a href="/#checks">Panduan Memilih</a>
         </details>
-        <details>
-          <summary>Tentang <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="/tentang">Tentang Fursapedia</a>
-          <a href="/metodologi-verifikasi">Metodologi Verifikasi</a>
-          <a href="/pedoman-ulasan">Pedoman Ulasan</a>
-          <a href="/kontak">Kontak Redaksi</a>
-        </details>
+        <a class="mobile-link" href="/tentang-kami">Tentang Kami</a>
         <a class="btn btn-primary mobile-cta" href="/#direktori">Cek Broker</a>
       </nav>
     </div>

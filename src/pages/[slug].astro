@@ -20,6 +20,10 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
+if (slug === "tentang") {
+	return Astro.redirect("/tentang-kami", 301);
+}
+
 // /edukasi is a static page and never reaches this route. Every other
 // category archive lives at the root, e.g. /regulasi and /waspada.
 const categoryData =

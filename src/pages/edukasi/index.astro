@@ -1,24 +1,38 @@
 ---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
 import News from "../../layouts/News.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
 import Newsletter from "../../components/home/Newsletter.astro";
-import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
+import {
+	CATEGORY_ORDER,
+	categoryPath,
+	POSTS_PER_PAGE,
+	queryPosts,
+} from "../../lib/news";
 
 const requestedCursor = Astro.url.searchParams.get("cursor") || undefined;
 
-const postsResult = await queryPosts({
-	where: { category: "edukasi" },
-	limit: POSTS_PER_PAGE,
-	cursor: requestedCursor,
-});
+const [postsResult, categoriesResult] = await Promise.all([
+	queryPosts({
+		limit: POSTS_PER_PAGE,
+		cursor: requestedCursor,
+	}),
+	getTaxonomyTermsWithCacheHint("category", { includeCounts: true }),
+]);
 
-if (Astro.cache?.enabled && postsResult.cacheHint) {
-	Astro.cache.set(postsResult.cacheHint);
+if (Astro.cache?.enabled) {
+	if (postsResult.cacheHint) Astro.cache.set(postsResult.cacheHint);
+	Astro.cache.set(categoriesResult.cacheHint);
 }
 
 const posts = postsResult.posts;
 const cursor = postsResult.usedCursor;
 const isFirstPage = !cursor;
+const categories = [...categoriesResult.data]
+	.filter((term) => CATEGORY_ORDER.includes(term.slug))
+	.sort(
+		(a, b) => CATEGORY_ORDER.indexOf(a.slug) - CATEGORY_ORDER.indexOf(b.slug),
+	);
 
 const featured = isFirstPage
 	? posts.find((post) => post.data.is_featured)
@@ -65,6 +79,15 @@ const postCount = isFirstPage ? posts.length : 0;
 	</section>
 
 	<div class="container news-index">
+		<nav class="category-chips category-chips--light" aria-label="Kategori edukasi">
+			<a href="/edukasi" aria-current={!cursor ? "page" : undefined}>Semua</a>
+			{
+				categories.map((category) => (
+					<a href={categoryPath(category.slug)}>{category.label}</a>
+				))
+			}
+		</nav>
+
 		{
 			lead && postCount === 1 ? (
 				<section class="lead-single" aria-label="Sorotan utama">
