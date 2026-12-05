@@ -12,7 +12,7 @@ import {
 
 interface Props {
 	post: NewsEntry;
-	variant?: "default" | "featured" | "compact" | "horizontal";
+	variant?: "default" | "featured" | "compact" | "horizontal" | "wide";
 	showExcerpt?: boolean;
 	eager?: boolean;
 }
@@ -30,7 +30,6 @@ const image = post.data.featured_image;
 const excerpt = excerptFor(post);
 const minutes = readingTime(post.data.content);
 const typeLabel = newsTypeLabel(post.data.news_type);
-const showType = !category || category.label.toLowerCase() !== typeLabel.toLowerCase();
 ---
 
 <article class:list={["news-card", `news-card--${variant}`]}>
@@ -61,7 +60,6 @@ const showType = !category || category.label.toLowerCase() !== typeLabel.toLower
 					<span class="news-card__category">{typeLabel}</span>
 				)
 			}
-			{showType && <span class="news-card__type">{typeLabel}</span>}
 		</div>
 
 		<h3 class="news-card__title">

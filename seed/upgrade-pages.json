@@ -181,6 +181,30 @@
 							"children": [
 								{
 									"_type": "span",
+									"text": "Urutan Broker",
+									"_key": "pg-order-h2-span"
+								}
+							],
+							"_key": "pg-order-h2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Urutan Broker Teratas memakai status izin, kelengkapan verifikasi, keanggotaan bursa dan kliring, ada tidaknya peringatan, serta kelengkapan data profil. Urutan ini bukan iklan; jika ada kerja sama komersial, label Afiliasi ditampilkan.",
+									"_key": "pg-order-p-span"
+								}
+							],
+							"_key": "pg-order-p"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
 									"text": "Keterbatasan",
 									"_key": "pg-3-span"
 								}

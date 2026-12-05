@@ -2,8 +2,14 @@
 import { getTaxonomyTermsWithCacheHint } from "emdash";
 import News from "../../layouts/News.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
-import NewsletterForm from "../../components/news/NewsletterForm.astro";
-import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
+import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
+import Tools from "../../components/home/Tools.astro";
+import Newsletter from "../../components/home/Newsletter.astro";
+import {
+	CATEGORY_ORDER,
+	POSTS_PER_PAGE,
+	queryPosts,
+} from "../../lib/news";
 
 const requestedCursor = Astro.url.searchParams.get("cursor") || undefined;
 
@@ -18,138 +24,138 @@ if (Astro.cache?.enabled) {
 }
 
 const posts = postsResult.posts;
-const categories = categoriesResult.data;
 const cursor = postsResult.usedCursor;
 const isFirstPage = !cursor;
+
+const categories = [...categoriesResult.data]
+	.filter((term) => CATEGORY_ORDER.includes(term.slug))
+	.sort(
+		(a, b) => CATEGORY_ORDER.indexOf(a.slug) - CATEGORY_ORDER.indexOf(b.slug),
+	);
 
 const featured = isFirstPage
 	? posts.find((post) => post.data.is_featured)
 	: undefined;
 const lead = isFirstPage ? (featured ?? posts[0]) : undefined;
 const remaining = posts.filter((post) => post.id !== lead?.id);
-const highlights = isFirstPage ? remaining.slice(0, 2) : [];
+const second = isFirstPage ? remaining[0] : undefined;
+const third = isFirstPage ? remaining[1] : undefined;
 const gridPosts = isFirstPage ? remaining.slice(2) : posts;
+const postCount = isFirstPage ? posts.length : 0;
 ---
 
 <News
 	title="Berita & Analisis — Fursapedia"
-	description="Kabar terbaru, analisis mendalam, dan panduan praktis seputar broker, kripto, saham, dan regulasi keuangan di Indonesia."
+	description="Kabar terbaru, analisis, dan panduan seputar broker berjangka, regulasi, dan literasi keuangan di Indonesia."
 	pageType="website"
+	bodyClass="news-index-body"
 	breadcrumbs={[
 		{ name: "Beranda", url: "/" },
 		{ name: "Berita", url: "/berita" },
 	]}
 >
-	<section class="news-hero">
-		<div class="container">
+	<section class="news-hero-card">
+		<div class="news-hero-card__glow" aria-hidden="true"></div>
+		<div class="container news-hero-card__inner">
 			<span class="news-hero__eyebrow">Fursapedia Newsroom</span>
 			<h1>Berita, analisis, dan panduan untuk keputusan finansial yang lebih jernih.</h1>
 			<p>
 				Kami memverifikasi informasi dari regulator, bursa, dan sumber publik,
 				lalu menyajikannya dengan konteks yang cukup untuk Anda nilai sendiri.
 			</p>
-			<nav class="category-chips" aria-label="Kategori berita">
-				<a href="/berita" aria-current="page">Semua</a>
-				{
-					categories.map((category) => (
-						<a href={`/kategori/${category.slug}`}>{category.label}</a>
-					))
-				}
-			</nav>
+			<form class="news-hero-search" action="/cari" method="get" role="search">
+				<label class="sr-only" for="newsSearch">Cari berita</label>
+				<input
+					id="newsSearch"
+					name="q"
+					type="search"
+					placeholder="Cari berita, broker, atau topik..."
+					autocomplete="off"
+				/>
+				<button class="btn btn-primary" type="submit">Cari</button>
+			</form>
 		</div>
 	</section>
 
 	<div class="container news-index">
+		<nav class="category-chips category-chips--light" aria-label="Kategori berita">
+			<a href="/berita" aria-current={!cursor ? "page" : undefined}>Semua</a>
+			{
+				categories.map((category) => (
+					<a href={`/kategori/${category.slug}`}>{category.label}</a>
+				))
+			}
+		</nav>
+
 		{
-			lead ? (
-				<section class="lead-grid" aria-label="Sorotan utama">
+			lead && postCount === 1 ? (
+				<section class="lead-single" aria-label="Sorotan utama">
+					<NewsCard post={lead} variant="wide" eager />
+				</section>
+			) : lead ? (
+				<section
+					class:list={["lead-grid", postCount === 2 && "lead-grid--two"]}
+					aria-label="Sorotan utama"
+				>
 					<NewsCard post={lead} variant="featured" eager />
 					<div class="lead-side">
-						{highlights.map((post) => (
-							<NewsCard post={post} variant="default" showExcerpt={false} />
+						{second && (
+							<NewsCard
+								post={second}
+								variant="default"
+								showExcerpt={postCount === 2}
+								eager
+							/>
+						)}
+						{third && (
+							<NewsCard
+								post={third}
+								variant="default"
+								showExcerpt={false}
+							/>
+						)}
+					</div>
+				</section>
+			) : null
+		}
+
+		{
+			posts.length === 0 ? null : gridPosts.length > 0 ? (
+				<section class="news-latest" aria-labelledby="latestTitle">
+					<div class="news-section-head">
+						<div>
+							<h2 id="latestTitle">
+								{isFirstPage ? "Berita Terbaru" : "Berita Sebelumnya"}
+							</h2>
+							<p>Disusun dari yang paling baru dipublikasikan.</p>
+						</div>
+						<a href="/rss.xml">RSS Feed</a>
+					</div>
+					<div class="news-grid">
+						{gridPosts.map((post) => (
+							<NewsCard post={post} />
 						))}
 					</div>
 				</section>
 			) : null
 		}
 
-		<div class="news-layout">
-			<section aria-labelledby="latestTitle">
-				<div class="news-section-head">
-					<div>
-						<h2 id="latestTitle">
-							{isFirstPage ? "Berita Terbaru" : "Berita Sebelumnya"}
-						</h2>
-						<p>Disusun dari yang paling baru dipublikasikan.</p>
-					</div>
-					<a href="/rss.xml">RSS Feed</a>
-				</div>
-
-				{
-					gridPosts.length === 0 ? (
-						<p class="archive-empty">Belum ada berita lain untuk ditampilkan.</p>
-					) : (
-						<div class="news-grid">
-							{gridPosts.map((post) => (
-								<NewsCard post={post} />
-							))}
-						</div>
-					)
-				}
-
-				<nav class="pagination" aria-label="Navigasi halaman berita">
-					{cursor && <a href="/berita">← Kembali ke awal</a>}
-					<span class="pagination__spacer"></span>
-					{postsResult.nextCursor && (
-						<a
-							href={`/berita?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
-						>
-							Berita lebih lama →
-						</a>
-					)}
-				</nav>
-			</section>
-
-			<aside class="news-sidebar">
-				<div class="side-block">
-					<h2>Kategori</h2>
-					<ul class="side-block__list">
-						{
-							categories.map((category) => (
-								<li>
-									<a href={`/kategori/${category.slug}`}>
-										{category.label}
-										{typeof category.count === "number" && (
-											<span>{category.count}</span>
-										)}
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</div>
-
-				<NewsletterForm
-					variant="sidebar"
-					heading="Kabar penting, langsung ke inbox"
-					description="Update regulasi, peringatan broker, dan analisis pilihan redaksi. Tanpa spam."
-					buttonLabel="Berlangganan"
-				/>
-
-				<div class="side-block">
-					<h2>Tentang Fursapedia</h2>
-					<p style="margin:0 0 12px;color:#5a6675;font-size:14px;line-height:1.65;">
-						Portal berita dan direktori broker berizin di Indonesia. Data
-						bersumber dari regulator dan bursa resmi.
-					</p>
-					<a
-						href="/tentang"
-						style="color:var(--brand-blue);font-size:13.5px;font-weight:600;"
-					>
-						Baca prinsip editorial →
-					</a>
-				</div>
-			</aside>
-		</div>
+		<nav class="pagination" aria-label="Navigasi halaman berita">
+			{cursor && <a href="/berita">← Kembali ke awal</a>}
+			<span class="pagination__spacer"></span>
+			{postsResult.nextCursor && (
+				<a
+					href={`/berita?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
+				>
+					Berita lebih lama →
+				</a>
+			)}
+		</nav>
 	</div>
+
+	<div class="container news-modules">
+		<BrokerQuickCheck />
+	</div>
+	<Tools />
+	<Newsletter />
 </News>

@@ -1,28 +1,159 @@
 ---
-interface Crumb {
-	name: string;
-	url: string;
-}
-
 interface Props {
-	items: Crumb[];
+	items: { name: string; url: string }[];
+	variant?: "light" | "dark";
 }
 
-const { items } = Astro.props;
+const { items, variant = "light" } = Astro.props;
+const lastIndex = items.length - 1;
 ---
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
+<nav
+	class:list={["fp-breadcrumb", variant === "dark" && "fp-breadcrumb--dark"]}
+	aria-label="Breadcrumb"
+>
 	<ol>
 		{
 			items.map((item, index) => (
 				<li>
-					{index < items.length - 1 ? (
-						<a href={item.url}>{item.name}</a>
-					) : (
+					{index === lastIndex ? (
 						<span aria-current="page">{item.name}</span>
+					) : (
+						<a href={item.url}>
+							{index === 0 && (
+								<svg
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M3 11l9-8 9 8" />
+									<path d="M5 10v10h14V10" />
+								</svg>
+							)}
+							{item.name}
+						</a>
 					)}
 				</li>
 			))
 		}
 	</ol>
 </nav>
+
+<style>
+.fp-breadcrumb {
+	margin: 20px 0 18px;
+}
+
+.fp-breadcrumb ol {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	overflow: hidden;
+}
+
+.fp-breadcrumb li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.fp-breadcrumb li + li::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	flex: none;
+	margin-right: 4px;
+	border-top: 1.5px solid #94a3b8;
+	border-right: 1.5px solid #94a3b8;
+	transform: rotate(45deg);
+}
+
+.fp-breadcrumb a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--navy-900, #12304f);
+	text-decoration: none;
+	transition: background .15s, border-color .15s, color .15s;
+}
+
+.fp-breadcrumb a:hover {
+	border-color: var(--navy-900, #12304f);
+	background: var(--navy-900, #12304f);
+	color: #fff;
+}
+
+.fp-breadcrumb a:focus-visible {
+	outline: 2px solid var(--brand-blue, #1d4ed8);
+	outline-offset: 2px;
+}
+
+.fp-breadcrumb [aria-current="page"] span,
+.fp-breadcrumb li > span {
+	display: block;
+	max-width: 46ch;
+	padding: 7px 4px;
+	overflow: hidden;
+	color: #64748b;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fp-breadcrumb--dark a {
+	border-color: rgba(255, 255, 255, .16);
+	background: rgba(255, 255, 255, .08);
+	color: #e6eef8;
+}
+
+.fp-breadcrumb--dark a:hover {
+	border-color: var(--accent-yellow, #f7d917);
+	background: var(--accent-yellow, #f7d917);
+	color: #111a24;
+}
+
+.fp-breadcrumb--dark li + li::before {
+	border-color: #64778d;
+}
+
+.fp-breadcrumb--dark li > span {
+	color: #9fb0c3;
+}
+
+@media (max-width: 640px) {
+	.fp-breadcrumb li:not(:first-child):not(:last-child) {
+		display: none;
+	}
+
+	.fp-breadcrumb li:last-child::before {
+		content: "…";
+		width: auto;
+		height: auto;
+		border: 0;
+		transform: none;
+		color: #94a3b8;
+	}
+
+	.fp-breadcrumb [aria-current="page"] span,
+	.fp-breadcrumb li > span {
+		max-width: 26ch;
+	}
+}
+</style>

@@ -7,6 +7,11 @@ interface Props {
 }
 
 const { variant = "overlay" } = Astro.props;
+const pathname = Astro.url.pathname;
+const isNewsSection = /^\/(berita|kategori|tag|penulis|cari)(\/|$)/.test(
+	pathname,
+);
+const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
 ---
 
 <header
@@ -26,21 +31,21 @@ const { variant = "overlay" } = Astro.props;
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <ul>
           <li class="has-menu">
-            <button class="nav-link" type="button" aria-expanded="false">
+            <button class:list={["nav-link", isNewsSection && "is-active"]} type="button" aria-expanded="false">
               Berita
               <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="submenu">
               <a href="/berita">Semua Berita</a>
-              <a href="/kategori/analisis">Analisis</a>
               <a href="/kategori/edukasi">Edukasi</a>
               <a href="/kategori/regulasi">Regulasi</a>
-              <a href="/kategori/kripto">Kripto</a>
-              <a href="/kategori/saham">Saham</a>
+              <a href="/kategori/waspada">Waspada</a>
+              <a href="/kategori/update-broker">Update Broker</a>
+              <a href="/kategori/analisis">Analisis</a>
             </div>
           </li>
           <li class="has-menu">
-            <button class="nav-link" type="button" aria-expanded="false">
+            <button class:list={["nav-link", isBrokerSection && "is-active"]} type="button" aria-expanded="false">
               Broker
               <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -88,11 +93,11 @@ const { variant = "overlay" } = Astro.props;
         <details>
           <summary>Berita <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <a href="/berita">Semua Berita</a>
-          <a href="/kategori/analisis">Analisis</a>
           <a href="/kategori/edukasi">Edukasi</a>
           <a href="/kategori/regulasi">Regulasi</a>
-          <a href="/kategori/kripto">Kripto</a>
-          <a href="/kategori/saham">Saham</a>
+          <a href="/kategori/waspada">Waspada</a>
+          <a href="/kategori/update-broker">Update Broker</a>
+          <a href="/kategori/analisis">Analisis</a>
         </details>
         <details>
           <summary>Broker <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>

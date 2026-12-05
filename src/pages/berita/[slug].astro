@@ -10,10 +10,15 @@ import { Comments, CommentForm } from "emdash/ui/comments";
 import News from "../../layouts/News.astro";
 import ArticleBlock from "../../components/news/ArticleBlock.astro";
 import Breadcrumbs from "../../components/news/Breadcrumbs.astro";
+import BrokerCta from "../../components/news/BrokerCta.astro";
+import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
 import NewsletterForm from "../../components/news/NewsletterForm.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
 import ShareButtons from "../../components/news/ShareButtons.astro";
 import TableOfContents from "../../components/news/TableOfContents.astro";
+import ToolsCard from "../../components/news/ToolsCard.astro";
+import TopBrokers from "../../components/news/TopBrokers.astro";
+import { getTopBrokers } from "../../lib/brokers";
 import {
 	absoluteUrl,
 	authorLabel,
@@ -54,6 +59,14 @@ const settingsResult = await getSiteSettingsWithCacheHint();
 if (Astro.cache?.enabled) Astro.cache.set(settingsResult.cacheHint);
 const { siteTitle } = resolveStarterSiteIdentity(settingsResult.data);
 
+const [related, topBrokersResult] = await Promise.all([
+	getRelatedPosts(post, 3),
+	getTopBrokers(5),
+]);
+if (Astro.cache?.enabled && topBrokersResult.cacheHint) {
+	Astro.cache.set(topBrokersResult.cacheHint);
+}
+
 const path = postPath(slug);
 const ogImage = featuredImageUrl(post);
 const seo = getSeoMeta(post, {
@@ -67,13 +80,13 @@ const seo = getSeoMeta(post, {
 const tags = post.data.terms?.tag ?? [];
 const category = primaryCategory(post);
 const typeLabel = newsTypeLabel(post.data.news_type);
-const showType = !category || category.label.toLowerCase() !== typeLabel.toLowerCase();
 const bylines = postBylines(post);
 const author = primaryByline(post);
 const minutes = readingTime(post.data.content);
 const headings = extractHeadings(post.data.content);
 const articleUrl = absoluteUrl(path);
-const related = await getRelatedPosts(post, 3);
+const updatedAt = post.data.updatedAt;
+const publishedAt = post.data.publishedAt;
 
 const breadcrumbs = [
 	{ name: "Beranda", url: "/" },
@@ -81,6 +94,20 @@ const breadcrumbs = [
 	...(category ? [{ name: category.label, url: categoryPath(category.slug) }] : []),
 	{ name: post.data.title, url: path },
 ];
+
+const blocks = post.data.content ?? [];
+const h2Indexes = blocks
+	.map((block, index) =>
+		(block as { style?: string }).style === "h2" ? index : -1,
+	)
+	.filter((index) => index >= 0);
+const splitIndex =
+	h2Indexes.length >= 2
+		? h2Indexes[1]
+		: Math.min(blocks.length, Math.max(1, Math.ceil(blocks.length / 2)));
+const firstBlocks = blocks.slice(0, splitIndex);
+const secondBlocks = blocks.slice(splitIndex);
+const fillCount = Math.max(0, 3 - related.length);
 ---
 
 <News
@@ -94,8 +121,8 @@ const breadcrumbs = [
 	bodyClass="news-body"
 	breadcrumbs={breadcrumbs}
 	articleMeta={{
-		publishedTime: post.data.publishedAt?.toISOString() ?? null,
-		modifiedTime: post.data.updatedAt?.toISOString() ?? null,
+		publishedTime: publishedAt?.toISOString() ?? null,
+		modifiedTime: updatedAt?.toISOString() ?? null,
 		author: authorLabel(post),
 	}}
 	readingProgress
@@ -109,9 +136,8 @@ const breadcrumbs = [
 					{category ? (
 						<a href={categoryPath(category.slug)}>{category.label}</a>
 					) : (
-						<a href="/berita">{typeLabel}</a>
+						<span>{typeLabel}</span>
 					)}
-					{showType && <span>{typeLabel}</span>}
 				</div>
 
 				<h1 {...(post.edit?.title as any)}>{post.data.title}</h1>
@@ -144,47 +170,88 @@ const breadcrumbs = [
 					</div>
 
 					<div class="article-meta__info">
-						<time datetime={post.data.publishedAt?.toISOString()}>
-							{formatDate(post.data.publishedAt)}
+						<time datetime={publishedAt?.toISOString()}>
+							{formatDate(publishedAt)}
 						</time>
+						{updatedAt && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span>Diperbarui {formatDate(updatedAt)}</span>
+							</>
+						)}
 						<span aria-hidden="true">·</span>
 						<span>{minutes} menit baca</span>
 					</div>
 
 					<ShareButtons url={articleUrl} title={post.data.title} compact />
 				</div>
+
+				<div class="article-verified">
+					<img
+						src="/assets/icons/icon-verified-blue.svg"
+						alt=""
+						width="14"
+						height="14"
+					/>
+					<span>
+						Diverifikasi dari{" "}
+						<a href="https://bappebti.go.id" target="_blank" rel="noopener noreferrer">
+							BAPPEBTI
+						</a>
+					</span>
+				</div>
 			</header>
 
-			{
-				post.data.featured_image && (
-					<figure class="article-hero" {...(post.edit?.featured_image as any)}>
-						<div class="article-hero__media">
-							<Image
-								image={post.data.featured_image}
-								alt={post.data.featured_image.alt || post.data.title}
-								loading="eager"
-							/>
-						</div>
-						<figcaption>
-							{post.data.image_credit
-								? `Foto: ${post.data.image_credit}`
-								: `Ilustrasi: ${siteTitle}`}
-						</figcaption>
-					</figure>
-				)
-			}
-
 			<div class="article-layout">
-				<div>
-					<div class="toc--mobile">
-						<TableOfContents headings={headings} />
-					</div>
+				<div class="article-main">
+					{
+						post.data.featured_image && (
+							<figure
+								class="article-hero"
+								{...(post.edit?.featured_image as any)}
+							>
+								<div class="article-hero__media">
+									<Image
+										image={post.data.featured_image}
+										alt={post.data.featured_image.alt || post.data.title}
+										loading="eager"
+									/>
+								</div>
+								<figcaption>
+									{post.data.image_credit
+										? `Foto: ${post.data.image_credit}`
+										: `Ilustrasi: ${siteTitle}`}
+								</figcaption>
+							</figure>
+						)
+					}
+
+					<TableOfContents headings={headings} />
 
 					<article class="article-body" data-article-body>
 						<PortableText
-							value={post.data.content}
+							value={firstBlocks}
 							components={{ block: ArticleBlock }}
 						/>
+
+						{
+							secondBlocks.length > 0 && (
+								<>
+									<div class="topbrokers-mobile">
+										<TopBrokers
+											brokers={topBrokersResult.brokers}
+											total={topBrokersResult.total}
+											updatedLabel={topBrokersResult.updatedLabel}
+										/>
+									</div>
+									<BrokerCta />
+									<PortableText
+										value={secondBlocks}
+										components={{ block: ArticleBlock }}
+									/>
+								</>
+							)
+						}
 
 						{
 							post.data.sources && post.data.sources.length > 0 && (
@@ -295,28 +362,42 @@ const breadcrumbs = [
 				</div>
 
 				<aside class="article-aside">
-					<div class="toc--desktop">
-						<TableOfContents headings={headings} />
-					</div>
+					<TopBrokers
+						brokers={topBrokersResult.brokers}
+						total={topBrokersResult.total}
+						updatedLabel={topBrokersResult.updatedLabel}
+					/>
 
 					<NewsletterForm
 						variant="sidebar"
 						heading="Jangan lewatkan kabar penting"
 						description="Ringkasan regulasi dan analisis pilihan redaksi, dikirim ke email Anda."
 					/>
-
-					{
-						related.length > 0 && (
-							<div class="side-block">
-								<h2>Berita Terkait</h2>
-								{related.map((item) => (
-									<NewsCard post={item} variant="compact" />
-								))}
-							</div>
-						)
-					}
 				</aside>
 			</div>
+
+			<section class="related-section" aria-labelledby="relatedTitle">
+				<div class="related-head">
+					<h2 id="relatedTitle">Artikel Terkait</h2>
+					<a href="/berita">Lihat semua berita</a>
+				</div>
+				<div class="related-grid">
+					{related.map((item) => (
+						<NewsCard post={item} />
+					))}
+					{fillCount >= 1 && <BrokerQuickCheck compact />}
+					{fillCount >= 2 && <ToolsCard />}
+					{fillCount >= 3 && (
+						<NewsletterForm
+							variant="sidebar"
+							heading="Kabar penting, langsung ke inbox"
+							description="Update regulasi, peringatan broker, dan analisis pilihan redaksi."
+						/>
+					)}
+				</div>
+			</section>
+
+			<BrokerCta />
 		</div>
 	</div>
 </News>

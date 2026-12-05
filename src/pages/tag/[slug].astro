@@ -1,8 +1,9 @@
 ---
 import { decodeSlug, getTaxonomyTermsWithCacheHint } from "emdash";
 import News from "../../layouts/News.astro";
+import Breadcrumbs from "../../components/news/Breadcrumbs.astro";
+import BrokerQuickCheck from "../../components/news/BrokerQuickCheck.astro";
 import NewsCard from "../../components/news/NewsCard.astro";
-import NewsletterForm from "../../components/news/NewsletterForm.astro";
 import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -43,78 +44,52 @@ const breadcrumbs = [
 	pageType="website"
 	breadcrumbs={breadcrumbs}
 >
-	<section class="news-hero news-hero--compact">
-		<div class="container">
-			<nav class="breadcrumbs" aria-label="Breadcrumb">
-				<ol>
-					<li><a href="/">Beranda</a></li>
-					<li><a href="/berita">Berita</a></li>
-					<li><span aria-current="page">Tag: {tag.label}</span></li>
-				</ol>
-			</nav>
+	<section class="news-hero-card news-hero-card--compact">
+		<div class="container news-hero-card__inner">
+			<Breadcrumbs items={breadcrumbs} variant="dark" />
 			<h1>Tag: {tag.label}</h1>
 			<p>Artikel yang membahas topik {tag.label} di Fursapedia.</p>
 		</div>
 	</section>
 
 	<div class="container archive-page">
-		<div class="archive-layout">
-			<section aria-label={`Artikel dengan tag ${tag.label}`}>
-				{
-					posts.length === 0 ? (
-						<p class="archive-empty">
-							Belum ada artikel dengan tag ini. Kembali ke{" "}
-							<a href="/berita">semua berita</a>.
-						</p>
-					) : (
-						<div class="archive-grid">
-							{posts.map((post) => (
-								<NewsCard post={post} />
-							))}
-						</div>
-					)
-				}
+		<div class="archive-head">
+			<p class="archive-head__meta">
+				{posts.length > 0
+					? `${posts.length} artikel ditampilkan`
+					: "Belum ada artikel"}
+			</p>
+		</div>
 
-				<nav class="pagination" aria-label="Navigasi halaman tag">
-					{cursor && <a href={`/tag/${tag.slug}`}>← Kembali ke awal</a>}
-					<span class="pagination__spacer"></span>
-					{postsResult.nextCursor && (
-						<a
-							href={`/tag/${tag.slug}?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
-						>
-							Artikel lebih lama →
-						</a>
-					)}
-				</nav>
-			</section>
-
-			<aside class="news-sidebar">
-				<NewsletterForm
-					variant="sidebar"
-					heading="Ikuti topik ini"
-					description="Dapatkan artikel baru seputar topik ini lewat email."
-				/>
-				<div class="side-block">
-					<h2>Tag Populer</h2>
-					<ul class="side-block__list">
-						{
-							tagsResult.data
-								.filter((term) => term.slug !== tag.slug)
-								.slice(0, 10)
-								.map((term) => (
-									<li>
-										<a href={`/tag/${term.slug}`}>
-											{term.label}
-											{typeof term.count === "number" && (
-												<span>{term.count}</span>
-											)}
-										</a>
-									</li>
-								))
-						}
-					</ul>
+		{
+			posts.length === 0 ? (
+				<p class="archive-empty">
+					Belum ada artikel dengan tag ini. Kembali ke{" "}
+					<a href="/berita">semua berita</a>.
+				</p>
+			) : (
+				<div class="archive-grid">
+					{posts.map((post) => (
+						<NewsCard post={post} />
+					))}
 				</div>
-			</aside>
+			)
+		}
+
+		<nav class="pagination" aria-label="Navigasi halaman tag">
+			{cursor && <a href={`/tag/${tag.slug}`}>← Kembali ke awal</a>}
+			<span class="pagination__spacer"></span>
+			{postsResult.nextCursor && (
+				<a
+					href={`/tag/${tag.slug}?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
+				>
+					Artikel lebih lama →
+				</a>
+			)}
+		</nav>
+
+		<div class="archive-module">
+			<BrokerQuickCheck />
 		</div>
 	</div>
 </News>

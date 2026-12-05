@@ -14,6 +14,7 @@ serta penyimpanan file lokal.
 | Arsip kategori | `/kategori/:slug` |
 | Arsip tag | `/tag/:slug` |
 | Halaman penulis | `/penulis/:slug` |
+| Profil broker | `/broker/:slug` |
 | Pencarian | `/cari?q=` |
 | RSS | `/rss.xml` |
 | Sitemap | `/sitemap.xml` |
@@ -28,8 +29,9 @@ URL lama tetap diarahkan secara permanen: `/posts` → `/berita`,
 - Koleksi `posts` dengan deck, gambar utama, kredit gambar, jenis konten,
   berita utama, FAQ, dan sumber/referensi.
 - Bylines untuk penulis, kategori hierarkis, dan tag.
-- Halaman artikel dengan breadcrumb, daftar isi, estimasi waktu baca, berita
-  terkait, berbagi sosial, komentar, dan newsletter.
+- Halaman artikel dengan breadcrumb pill, daftar isi di atas artikel, estimasi
+  waktu baca, sidebar Broker Teratas, berita terkait di bawah, berbagi sosial,
+  komentar, dan newsletter.
 - SEO: canonical, Open Graph/Twitter, JSON-LD, RSS, dan sitemap.
 - Pencarian, arsip kategori/tag/penulis, serta pagination berbasis cursor.
 - Newsletter memakai Brevo (opsional; lihat environment di bawah).

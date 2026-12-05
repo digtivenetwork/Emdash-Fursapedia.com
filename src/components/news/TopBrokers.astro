@@ -1,0 +1,227 @@
+---
+import { Image } from "emdash/ui";
+import {
+	brokerPath,
+	brokerStatusLabel,
+	type BrokerEntry,
+} from "../../lib/brokers";
+
+interface Props {
+	brokers: BrokerEntry[];
+	total: number;
+	updatedLabel: string;
+}
+
+const { brokers, total, updatedLabel } = Astro.props;
+---
+
+<section class="fp-topbroker" aria-labelledby="topbroker-title">
+	<header>
+		<h3 id="topbroker-title">Broker Teratas</h3>
+		<p>Berizin Bappebti · Data per {updatedLabel}</p>
+	</header>
+
+	<ol>
+		{
+			brokers.map((broker, index) => (
+				<li>
+					<a href={brokerPath(broker.id)}>
+						<span class="fp-topbroker__rank">{index + 1}</span>
+						<span class="fp-topbroker__logo">
+							{broker.data.logo ? (
+								<Image
+									image={broker.data.logo as any}
+									alt={broker.data.logo.alt || `Logo ${broker.data.name}`}
+									loading="lazy"
+								/>
+							) : (
+								<span>{broker.data.name.charAt(0)}</span>
+							)}
+						</span>
+						<span class="fp-topbroker__info">
+							<strong>{broker.data.name}</strong>
+							<small>{broker.data.tagline || broker.data.regulator || "Broker berjangka"}</small>
+						</span>
+						<span
+							class:list={[
+								"fp-topbroker__badge",
+								broker.data.license_status === "warning" && "is-warning",
+								broker.data.license_status === "revoked" && "is-revoked",
+							]}
+						>
+							{brokerStatusLabel(broker.data.license_status)}
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ol>
+
+	<a class="fp-topbroker__all" href="/#direktori">
+		Lihat Semua {total > 0 ? total : ""} Broker →
+	</a>
+	<a class="fp-topbroker__method" href="/metodologi-verifikasi#urutan-broker">
+		Cara kami menentukan urutan
+	</a>
+</section>
+
+<style>
+.fp-topbroker {
+	padding: 20px;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	background: #fff;
+}
+
+.fp-topbroker header h3 {
+	margin: 0;
+	color: var(--navy-900, #12304f);
+	font-family: var(--font-heading);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.fp-topbroker header p {
+	margin: 4px 0 14px;
+	color: #64748b;
+	font-size: 12.5px;
+}
+
+.fp-topbroker ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fp-topbroker li + li {
+	border-top: 1px solid #e2e8f0;
+}
+
+.fp-topbroker li a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 4px;
+	border-radius: 10px;
+	color: var(--navy-900, #12304f);
+	text-decoration: none;
+	transition: background .15s;
+}
+
+.fp-topbroker li a:hover {
+	background: #f4f7fb;
+}
+
+.fp-topbroker__rank {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--navy-900, #12304f);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.fp-topbroker li:first-child .fp-topbroker__rank {
+	background: var(--accent-yellow, #f7d917);
+	color: var(--navy-900, #12304f);
+}
+
+.fp-topbroker__logo {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	overflow: hidden;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f1f5f9;
+	color: #64748b;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.fp-topbroker__logo :global(img) {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.fp-topbroker__info {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+}
+
+.fp-topbroker__info strong {
+	overflow: hidden;
+	font-size: 13.5px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fp-topbroker__info small {
+	overflow: hidden;
+	color: #64748b;
+	font-size: 11.5px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fp-topbroker__badge {
+	flex: none;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(22, 163, 74, .1);
+	color: #15803d;
+	font-size: 10.5px;
+	font-weight: 700;
+}
+
+.fp-topbroker__badge.is-warning {
+	background: rgba(245, 158, 11, .14);
+	color: #b45309;
+}
+
+.fp-topbroker__badge.is-revoked {
+	background: rgba(220, 38, 38, .1);
+	color: #b91c1c;
+}
+
+.fp-topbroker__all {
+	display: block;
+	margin-top: 14px;
+	padding: 11px;
+	border-radius: 12px;
+	background: var(--brand-blue, #1d4ed8);
+	color: #fff;
+	font-size: 13.5px;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+}
+
+.fp-topbroker__all:hover {
+	filter: brightness(1.08);
+}
+
+.fp-topbroker__method {
+	display: block;
+	margin-top: 10px;
+	color: #64748b;
+	font-size: 12px;
+	text-align: center;
+}
+
+@media (max-width: 480px) {
+	.fp-topbroker__badge {
+		display: none;
+	}
+}
+</style>

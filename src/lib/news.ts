@@ -70,21 +70,19 @@ export const NEWS_TYPE_LABELS: Record<string, string> = {
 };
 
 export const CATEGORY_ORDER = [
-	"berita",
-	"analisis",
 	"edukasi",
 	"regulasi",
-	"kripto",
-	"saham",
+	"waspada",
+	"update-broker",
+	"analisis",
 ];
 
 /** When an article has several categories, show the most specific one first. */
 const PRIMARY_CATEGORY_PRIORITY = [
-	"kripto",
-	"saham",
-	"berita",
-	"analisis",
+	"waspada",
+	"update-broker",
 	"regulasi",
+	"analisis",
 	"edukasi",
 ];
 
@@ -115,7 +113,11 @@ export function newsTypeLabel(value?: string | null): string {
 }
 
 export function primaryCategory(post: NewsEntry): TaxonomyTerm | null {
-	const categories = post.data.terms?.category;
+	// Hide legacy categories (General, Updates, Kripto, Saham) from the new
+	// editorial taxonomy until the production content is migrated.
+	const categories = post.data.terms?.category?.filter((term) =>
+		CATEGORY_ORDER.includes(term.slug),
+	);
 	if (!categories?.length) return null;
 	return [...categories].sort((a, b) => {
 		const aIndex = PRIMARY_CATEGORY_PRIORITY.indexOf(a.slug);

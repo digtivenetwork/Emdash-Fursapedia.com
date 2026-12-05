@@ -6,102 +6,135 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+const items = headings.filter((heading) => heading.level === 2);
 ---
 
 {
-	headings.length >= 2 && (
-		<nav class="toc" aria-labelledby="tocTitle" data-toc>
-			<div class="toc__head">
-				<h2 class="toc__title" id="tocTitle">Daftar Isi</h2>
-				<button
-					class="toc__toggle"
-					type="button"
-					aria-expanded="true"
-					aria-controls="tocList"
+	items.length >= 2 && (
+		<details class="fp-toc" open>
+			<summary>
+				<span>Daftar Isi</span>
+				<svg
+					class="fp-toc__chev"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
 				>
-					<span class="toc__toggle-text">Buka</span>
-					<svg viewBox="0 0 10 6" aria-hidden="true">
-						<path
-							d="M1 1l4 4 4-4"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.6"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				</button>
-			</div>
-			<ol class="toc__list" id="tocList">
-				{headings.map((heading) => (
-					<li class:list={["toc__item", `toc__item--h${heading.level}`]}>
-						<a href={`#${heading.id}`} data-toc-link={heading.id}>
-							{heading.text}
-						</a>
-					</li>
-				))}
-			</ol>
-		</nav>
+					<path d="M6 9l6 6 6-6" />
+				</svg>
+			</summary>
+			<nav aria-label="Daftar isi">
+				<ol>
+					{items.map((item) => (
+						<li>
+							<a href={`#${item.id}`}>{item.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</details>
 	)
 }
 
 <script is:inline>
 	(() => {
-		document.querySelectorAll("[data-toc]").forEach((toc) => {
-			if (!(toc instanceof HTMLElement) || toc.dataset.bound) return;
-			toc.dataset.bound = "1";
-
-			const toggle = toc.querySelector(".toc__toggle");
-			const list = toc.querySelector(".toc__list");
-			const toggleText = toc.querySelector(".toc__toggle-text");
-			const mobile = window.matchMedia("(max-width: 900px)");
-
-			const syncToggle = () => {
-				const open = toc.classList.contains("is-open");
-				if (toggle) toggle.setAttribute("aria-expanded", String(open));
-				if (toggleText) toggleText.textContent = open ? "Tutup" : "Buka";
-			};
-
-			if (mobile.matches) {
-				toc.classList.remove("is-open");
-				syncToggle();
-			}
-
-			if (toggle instanceof HTMLButtonElement && list) {
-				toggle.addEventListener("click", () => {
-					toc.classList.toggle("is-open");
-					syncToggle();
-				});
-			}
-
-			const links = Array.from(
-				toc.querySelectorAll("[data-toc-link]"),
-			).filter((link) => link instanceof HTMLAnchorElement);
-
-			const headings = links
-				.map((link) =>
-					document.getElementById(link.getAttribute("data-toc-link") || ""),
-				)
-				.filter((heading) => heading instanceof HTMLElement);
-
-			if ("IntersectionObserver" in window && headings.length > 0) {
-				const observer = new IntersectionObserver(
-					(entries) => {
-						for (const entry of entries) {
-							if (!entry.isIntersecting) continue;
-							links.forEach((link) => {
-								link.classList.toggle(
-									"is-active",
-									link.getAttribute("data-toc-link") === entry.target.id,
-								);
-							});
-							break;
-						}
-					},
-					{ rootMargin: "-110px 0px -65% 0px", threshold: 0 },
-				);
-				headings.forEach((heading) => observer.observe(heading));
-			}
-		});
+		if (window.matchMedia("(max-width: 768px)").matches) {
+			document.querySelectorAll(".fp-toc").forEach((toc) => {
+				toc.removeAttribute("open");
+			});
+		}
 	})();
 </script>
+
+<style>
+.fp-toc {
+	margin: 26px 0 30px;
+	padding: 4px 24px;
+	border: 1px solid #e2e8f0;
+	border-left: 4px solid var(--accent-yellow, #f7d917);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.fp-toc summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 15px 0;
+	list-style: none;
+	color: var(--navy-900, #12304f);
+	cursor: pointer;
+	font-family: var(--font-heading);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.fp-toc summary::-webkit-details-marker {
+	display: none;
+}
+
+.fp-toc__chev {
+	color: #64748b;
+	transition: transform .2s;
+}
+
+.fp-toc[open] .fp-toc__chev {
+	transform: rotate(180deg);
+}
+
+.fp-toc ol {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px 32px;
+	margin: 0;
+	padding: 0 0 16px;
+	list-style: none;
+	counter-reset: toc;
+}
+
+.fp-toc li {
+	counter-increment: toc;
+	min-width: 0;
+}
+
+.fp-toc li a {
+	display: flex;
+	gap: 10px;
+	padding: 7px 0;
+	color: var(--navy-900, #12304f);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.45;
+	text-decoration: none;
+}
+
+.fp-toc li a::before {
+	content: counter(toc) ".";
+	flex: none;
+	min-width: 22px;
+	color: var(--brand-blue, #1d4ed8);
+	font-weight: 700;
+}
+
+.fp-toc li a:hover {
+	color: var(--brand-blue, #1d4ed8);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+	.fp-toc {
+		padding: 0 16px;
+	}
+
+	.fp-toc ol {
+		grid-template-columns: 1fr;
+	}
+}
+</style>
