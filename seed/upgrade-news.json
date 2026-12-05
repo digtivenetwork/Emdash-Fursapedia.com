@@ -12,7 +12,7 @@
 			"label": "Berita",
 			"labelSingular": "Berita",
 			"description": "Artikel berita, analisis, edukasi, dan regulasi Fursapedia.",
-			"urlPattern": "/berita/{slug}",
+			"urlPattern": "/edukasi/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -136,27 +136,7 @@
 				{
 					"slug": "edukasi",
 					"label": "Edukasi",
-					"description": "Panduan praktis untuk memahami produk dan risiko."
-				},
-				{
-					"slug": "regulasi",
-					"label": "Regulasi",
-					"description": "Perkembangan aturan, izin, dan pengawasan."
-				},
-				{
-					"slug": "waspada",
-					"label": "Waspada",
-					"description": "Peringatan broker, penipuan, dan praktik yang perlu dihindari."
-				},
-				{
-					"slug": "update-broker",
-					"label": "Update Broker",
-					"description": "Perubahan profil, layanan, dan status broker."
-				},
-				{
-					"slug": "analisis",
-					"label": "Analisis",
-					"description": "Pembahasan mendalam atas peristiwa dan data pasar."
+					"description": "Panduan praktis untuk memahami produk, broker, dan risiko keuangan."
 				}
 			]
 		},
@@ -246,18 +226,8 @@
 				},
 				{
 					"type": "custom",
-					"label": "Berita",
-					"url": "/berita"
-				},
-				{
-					"type": "custom",
 					"label": "Edukasi",
-					"url": "/kategori/edukasi"
-				},
-				{
-					"type": "custom",
-					"label": "Regulasi",
-					"url": "/kategori/regulasi"
+					"url": "/edukasi"
 				},
 				{
 					"type": "custom",
@@ -274,25 +244,46 @@
 	],
 	"redirects": [
 		{
-			"source": "/posts",
-			"destination": "/berita",
+			"source": "/berita",
+			"destination": "/edukasi",
 			"type": 301,
 			"enabled": true,
-			"groupName": "Migrasi berita"
+			"groupName": "Migrasi edukasi"
+		},
+		{
+			"source": "/berita/[slug]",
+			"destination": "/edukasi/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi edukasi"
+		},
+		{
+			"source": "/posts",
+			"destination": "/edukasi",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi edukasi"
 		},
 		{
 			"source": "/posts/[slug]",
-			"destination": "/berita/[slug]",
+			"destination": "/edukasi/[slug]",
 			"type": 301,
 			"enabled": true,
-			"groupName": "Migrasi berita"
+			"groupName": "Migrasi edukasi"
+		},
+		{
+			"source": "/kategori/[slug]",
+			"destination": "/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Migrasi edukasi"
 		},
 		{
 			"source": "/category/[slug]",
-			"destination": "/kategori/[slug]",
+			"destination": "/[slug]",
 			"type": 301,
 			"enabled": true,
-			"groupName": "Migrasi berita"
+			"groupName": "Migrasi edukasi"
 		},
 		{
 			"source": "/about",

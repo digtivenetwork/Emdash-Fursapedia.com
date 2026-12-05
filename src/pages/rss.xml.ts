@@ -58,9 +58,9 @@ export const GET: APIRoute = async () => {
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>${escapeXml(SITE_NAME)} — Berita</title>
-		<link>${escapeXml(`${SITE_ORIGIN}/berita`)}</link>
-		<description>Berita, analisis, edukasi, dan regulasi keuangan dari ${escapeXml(SITE_NAME)}.</description>
+		<title>${escapeXml(SITE_NAME)} — Edukasi</title>
+		<link>${escapeXml(`${SITE_ORIGIN}/edukasi`)}</link>
+		<description>Edukasi, analisis, dan panduan keuangan dari ${escapeXml(SITE_NAME)}.</description>
 		<language>id-ID</language>
 		<lastBuildDate>${latestDate}</lastBuildDate>
 		<atom:link href="${escapeXml(absoluteUrl("/rss.xml"))}" rel="self" type="application/rss+xml" />

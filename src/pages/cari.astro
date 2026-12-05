@@ -24,8 +24,8 @@ const items = results?.items ?? [];
 ---
 
 <News
-	title={q ? `Hasil pencarian "${q}" — Fursapedia` : "Cari Berita — Fursapedia"}
-	description="Cari berita, analisis, dan panduan di Fursapedia."
+	title={q ? `Hasil pencarian "${q}" — Fursapedia` : "Cari Edukasi — Fursapedia"}
+	description="Cari edukasi, analisis, dan panduan di Fursapedia."
 	pageType="website"
 	robots="noindex, follow"
 	breadcrumbs={[
@@ -36,7 +36,7 @@ const items = results?.items ?? [];
 	<div class="container search-page">
 		<div class="search-head">
 			<h1>Cari di Fursapedia</h1>
-			<p>Telusuri berita, analisis, regulasi, dan panduan yang relevan.</p>
+			<p>Telusuri edukasi, analisis, regulasi, dan panduan yang relevan.</p>
 
 			<form class="search-form" action="/cari" method="get" role="search">
 				<label class="sr-only" for="searchQuery">Kata kunci</label>
@@ -60,12 +60,12 @@ const items = results?.items ?? [];
 				) : !q ? (
 					<p class="archive-empty">
 						Ketik kata kunci untuk mulai mencari. Anda juga bisa menjelajahi{" "}
-						<a href="/berita">semua berita</a>.
+						<a href="/edukasi">semua edukasi</a>.
 					</p>
 				) : items.length === 0 ? (
 					<p class="archive-empty">
 						Tidak ada hasil untuk <strong>“{q}”</strong>. Coba kata kunci lain
-						atau <a href="/berita">lihat semua berita</a>.
+						atau <a href="/edukasi">lihat semua edukasi</a>.
 					</p>
 				) : (
 					<>
@@ -75,7 +75,7 @@ const items = results?.items ?? [];
 						{items.map((item) => (
 							<article class="search-result">
 								<h2>
-									<a href={item.url ?? `/berita/${item.slug ?? item.id}`}>
+									<a href={item.url ?? `/edukasi/${item.slug ?? item.id}`}>
 										{item.title ?? item.slug ?? "Tanpa judul"}
 									</a>
 								</h2>
@@ -85,7 +85,7 @@ const items = results?.items ?? [];
 									<p>Artikel di Fursapedia.</p>
 								)}
 								<span class="search-result__url">
-									{item.url ?? `/berita/${item.slug ?? item.id}`}
+									{item.url ?? `/edukasi/${item.slug ?? item.id}`}
 								</span>
 							</article>
 						))}

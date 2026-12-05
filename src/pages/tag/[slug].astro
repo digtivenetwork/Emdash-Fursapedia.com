@@ -32,7 +32,7 @@ const posts = postsResult.posts;
 const cursor = postsResult.usedCursor;
 const breadcrumbs = [
 	{ name: "Beranda", url: "/" },
-	{ name: "Berita", url: "/berita" },
+	{ name: "Edukasi", url: "/edukasi" },
 	{ name: `Tag: ${tag.label}`, url: `/tag/${tag.slug}` },
 ];
 ---
@@ -64,7 +64,7 @@ const breadcrumbs = [
 			posts.length === 0 ? (
 				<p class="archive-empty">
 					Belum ada artikel dengan tag ini. Kembali ke{" "}
-					<a href="/berita">semua berita</a>.
+					<a href="/edukasi">semua edukasi</a>.
 				</p>
 			) : (
 				<div class="archive-grid">

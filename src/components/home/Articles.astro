@@ -1,6 +1,7 @@
 ---
 import { Image } from "emdash/ui";
 import {
+	categoryPath,
 	excerptFor,
 	formatDate,
 	getLatestPosts,
@@ -8,18 +9,18 @@ import {
 	primaryCategory,
 } from "../../lib/news";
 
-const posts = await getLatestPosts(3);
+const posts = await getLatestPosts(3, "edukasi");
 ---
 
 <section class="section articles" id="articles" aria-labelledby="articlesTitle">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title" id="articlesTitle">Berita Terbaru</h2>
-      <a class="link-arrow" href="/berita">Lihat semua <span aria-hidden="true">→</span></a>
+      <h2 class="section-title" id="articlesTitle">Edukasi Terbaru</h2>
+      <a class="link-arrow" href="/edukasi">Lihat semua <span aria-hidden="true">→</span></a>
     </div>
 
     {posts.length === 0 ? (
-      <p class="articles-empty">Belum ada berita yang dipublikasikan.</p>
+      <p class="articles-empty">Belum ada edukasi yang dipublikasikan.</p>
     ) : (
       <div class="article-grid">
         {posts.map((post) => {
@@ -37,7 +38,7 @@ const posts = await getLatestPosts(3);
                 )}
               </a>
               <div class="article-card__meta">
-                {category && <a href={`/kategori/${category.slug}`}>{category.label}</a>}
+                {category && <a href={categoryPath(category.slug)}>{category.label}</a>}
                 <time datetime={post.data.publishedAt?.toISOString()}>
                   {formatDate(post.data.publishedAt, "short")}
                 </time>

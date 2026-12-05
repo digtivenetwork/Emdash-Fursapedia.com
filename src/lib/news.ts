@@ -69,22 +69,10 @@ export const NEWS_TYPE_LABELS: Record<string, string> = {
 	panduan: "Panduan",
 };
 
-export const CATEGORY_ORDER = [
-	"edukasi",
-	"regulasi",
-	"waspada",
-	"update-broker",
-	"analisis",
-];
+export const CATEGORY_ORDER = ["edukasi"];
 
 /** When an article has several categories, show the most specific one first. */
-const PRIMARY_CATEGORY_PRIORITY = [
-	"waspada",
-	"update-broker",
-	"regulasi",
-	"analisis",
-	"edukasi",
-];
+const PRIMARY_CATEGORY_PRIORITY = ["edukasi"];
 
 export function absoluteUrl(path: string): string {
 	return new URL(path.startsWith("/") ? path : `/${path}`, `${SITE_ORIGIN}/`)
@@ -92,11 +80,12 @@ export function absoluteUrl(path: string): string {
 }
 
 export function postPath(slug: string): string {
-	return `/berita/${slug}`;
+	return `/edukasi/${slug}`;
 }
 
 export function categoryPath(slug: string): string {
-	return `/kategori/${slug}`;
+	// The main section is /edukasi; every other category lives at the root.
+	return slug === "edukasi" ? "/edukasi" : `/${slug}`;
 }
 
 export function tagPath(slug: string): string {
@@ -108,7 +97,7 @@ export function authorPath(slug: string): string {
 }
 
 export function newsTypeLabel(value?: string | null): string {
-	if (!value) return "Berita";
+	if (!value) return "Edukasi";
 	return NEWS_TYPE_LABELS[value] ?? value.charAt(0).toUpperCase() + value.slice(1);
 }
 
@@ -339,8 +328,14 @@ export async function hydrateTerms(
 	}
 }
 
-export async function getLatestPosts(limit = 3): Promise<NewsEntry[]> {
-	const { posts } = await queryPosts({ limit });
+export async function getLatestPosts(
+	limit = 3,
+	category?: string,
+): Promise<NewsEntry[]> {
+	const { posts } = await queryPosts({
+		limit,
+		where: category ? { category } : undefined,
+	});
 	return posts;
 }
 

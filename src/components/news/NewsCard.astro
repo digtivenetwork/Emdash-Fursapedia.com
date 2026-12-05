@@ -1,6 +1,7 @@
 ---
 import { Image } from "emdash/ui";
 import {
+	categoryPath,
 	excerptFor,
 	formatDate,
 	newsTypeLabel,
@@ -53,7 +54,7 @@ const typeLabel = newsTypeLabel(post.data.news_type);
 		<div class="news-card__eyebrow">
 			{
 				category ? (
-					<a class="news-card__category" href={`/kategori/${category.slug}`}>
+					<a class="news-card__category" href={categoryPath(category.slug)}>
 						{category.label}
 					</a>
 				) : (

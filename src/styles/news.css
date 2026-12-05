@@ -2152,3 +2152,17 @@ body.news-shell .news-hero-card {
     margin-top: 12px;
   }
 }
+
+.category-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #c3d0dd;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.category-back:hover {
+  color: #fff;
+}

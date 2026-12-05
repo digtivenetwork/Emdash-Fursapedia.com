@@ -8,9 +8,15 @@ interface Props {
 
 const { variant = "overlay" } = Astro.props;
 const pathname = Astro.url.pathname;
-const isNewsSection = /^\/(berita|kategori|tag|penulis|cari)(\/|$)/.test(
-	pathname,
-);
+const categoryRoots = new Set([
+	"/regulasi",
+	"/waspada",
+	"/update-broker",
+	"/analisis",
+]);
+const isNewsSection =
+	/^\/(edukasi|tag|penulis)(\/|$)/.test(pathname) ||
+	categoryRoots.has(pathname);
 const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
 ---
 
@@ -30,19 +36,10 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <ul>
-          <li class="has-menu">
-            <button class:list={["nav-link", isNewsSection && "is-active"]} type="button" aria-expanded="false">
-              Berita
-              <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="submenu">
-              <a href="/berita">Semua Berita</a>
-              <a href="/kategori/edukasi">Edukasi</a>
-              <a href="/kategori/regulasi">Regulasi</a>
-              <a href="/kategori/waspada">Waspada</a>
-              <a href="/kategori/update-broker">Update Broker</a>
-              <a href="/kategori/analisis">Analisis</a>
-            </div>
+          <li>
+            <a class:list={["nav-link", isNewsSection && "is-active"]} href="/edukasi">
+              Edukasi
+            </a>
           </li>
           <li class="has-menu">
             <button class:list={["nav-link", isBrokerSection && "is-active"]} type="button" aria-expanded="false">
@@ -71,9 +68,9 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
       </nav>
 
       <form class="header-search" action="/cari" method="get" role="search">
-        <label class="sr-only" for="headerSearch">Cari berita</label>
+        <label class="sr-only" for="headerSearch">Cari edukasi</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <input id="headerSearch" name="q" type="search" placeholder="Cari berita..." autocomplete="off" />
+        <input id="headerSearch" name="q" type="search" placeholder="Cari edukasi..." autocomplete="off" />
       </form>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -86,19 +83,11 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
   <div class="mobile-menu" id="mobileMenu" hidden>
       <nav aria-label="Navigasi mobile">
         <form class="mobile-search" action="/cari" method="get" role="search">
-          <label class="sr-only" for="mobileSearch">Cari berita</label>
+          <label class="sr-only" for="mobileSearch">Cari edukasi</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.2 16.2L21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="mobileSearch" name="q" type="search" placeholder="Cari berita..." autocomplete="off" />
+          <input id="mobileSearch" name="q" type="search" placeholder="Cari edukasi..." autocomplete="off" />
         </form>
-        <details>
-          <summary>Berita <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <a href="/berita">Semua Berita</a>
-          <a href="/kategori/edukasi">Edukasi</a>
-          <a href="/kategori/regulasi">Regulasi</a>
-          <a href="/kategori/waspada">Waspada</a>
-          <a href="/kategori/update-broker">Update Broker</a>
-          <a href="/kategori/analisis">Analisis</a>
-        </details>
+        <a class="mobile-link" href="/edukasi">Edukasi</a>
         <details>
           <summary>Broker <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <a href="/#direktori">Direktori Broker</a>
@@ -112,7 +101,6 @@ const isBrokerSection = /^\/broker(\/|$)/.test(pathname);
           <a href="/pedoman-ulasan">Pedoman Ulasan</a>
           <a href="/kontak">Kontak Redaksi</a>
         </details>
-        <a class="mobile-link" href="/berita">Berita Terbaru</a>
         <a class="btn btn-primary mobile-cta" href="/#direktori">Cek Broker</a>
       </nav>
     </div>

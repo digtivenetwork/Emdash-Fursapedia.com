@@ -9,6 +9,8 @@ import { PortableText } from "emdash/ui";
 import News from "../layouts/News.astro";
 import ArticleBlock from "../components/news/ArticleBlock.astro";
 import Breadcrumbs from "../components/news/Breadcrumbs.astro";
+import CategoryArchive from "../components/news/CategoryArchive.astro";
+import { loadCategoryPage } from "../lib/category";
 import { SITE_ORIGIN } from "../lib/news";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
@@ -18,53 +20,78 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+// /edukasi is a static page and never reaches this route. Every other
+// category archive lives at the root, e.g. /regulasi and /waspada.
+const categoryData =
+	slug === "edukasi"
+		? null
+		: await loadCategoryPage(
+				slug,
+				Astro.url.searchParams.get("cursor") || undefined,
+			);
 
-if (!page) {
-	return Astro.rewrite("/404");
+let page: any = null;
+let seo: any = null;
+let breadcrumbs: { name: string; url: string }[] = [];
+
+if (!categoryData) {
+	const { entry, cacheHint } = await getEmDashEntry("pages", slug);
+	if (!entry) {
+		return Astro.rewrite("/404");
+	}
+
+	if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+	page = entry;
+
+	const settingsResult = await getSiteSettingsWithCacheHint();
+	if (Astro.cache?.enabled) Astro.cache.set(settingsResult.cacheHint);
+	const { siteTitle } = resolveStarterSiteIdentity(settingsResult.data);
+
+	const path = `/${slug}`;
+	seo = getSeoMeta(page, {
+		siteTitle,
+		siteUrl: SITE_ORIGIN,
+		path,
+	});
+
+	breadcrumbs = [
+		{ name: "Beranda", url: "/" },
+		{ name: page.data.title, url: path },
+	];
 }
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-
-const settingsResult = await getSiteSettingsWithCacheHint();
-if (Astro.cache?.enabled) Astro.cache.set(settingsResult.cacheHint);
-const { siteTitle } = resolveStarterSiteIdentity(settingsResult.data);
-
-const path = `/${slug}`;
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: SITE_ORIGIN,
-	path,
-});
-
-const breadcrumbs = [
-	{ name: "Beranda", url: "/" },
-	{ name: page.data.title, url: path },
-];
 ---
 
-<News
-	title={seo.title}
-	pageTitle={seo.ogTitle}
-	description={seo.description}
-	image={seo.ogImage}
-	canonical={seo.canonical}
-	content={{ collection: "pages", id: page.data.id, slug }}
-	pageType="website"
-	breadcrumbs={breadcrumbs}
->
-	<div class="container page-shell">
-		<Breadcrumbs items={breadcrumbs} />
+{
+	categoryData ? (
+		<CategoryArchive data={categoryData} />
+	) : (
+		page &&
+		seo && (
+			<News
+				title={seo.title}
+				pageTitle={seo.ogTitle}
+				description={seo.description}
+				image={seo.ogImage}
+				canonical={seo.canonical}
+				content={{ collection: "pages", id: page.data.id, slug }}
+				pageType="website"
+				breadcrumbs={breadcrumbs}
+			>
+				<div class="container page-shell">
+					<Breadcrumbs items={breadcrumbs} />
 
-		<header class="page-head">
-			<h1 {...(page.edit?.title as any)}>{page.data.title}</h1>
-		</header>
+					<header class="page-head">
+						<h1 {...(page.edit?.title as any)}>{page.data.title}</h1>
+					</header>
 
-		<article class="article-body page-body">
-			<PortableText
-				value={page.data.content}
-				components={{ block: ArticleBlock }}
-			/>
-		</article>
-	</div>
-</News>
+					<article class="article-body page-body">
+						<PortableText
+							value={page.data.content}
+							components={{ block: ArticleBlock }}
+						/>
+					</article>
+				</div>
+			</News>
+		)
+	)
+}

@@ -1,0 +1,135 @@
+---
+import News from "../../layouts/News.astro";
+import NewsCard from "../../components/news/NewsCard.astro";
+import Newsletter from "../../components/home/Newsletter.astro";
+import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
+
+const requestedCursor = Astro.url.searchParams.get("cursor") || undefined;
+
+const postsResult = await queryPosts({
+	where: { category: "edukasi" },
+	limit: POSTS_PER_PAGE,
+	cursor: requestedCursor,
+});
+
+if (Astro.cache?.enabled && postsResult.cacheHint) {
+	Astro.cache.set(postsResult.cacheHint);
+}
+
+const posts = postsResult.posts;
+const cursor = postsResult.usedCursor;
+const isFirstPage = !cursor;
+
+const featured = isFirstPage
+	? posts.find((post) => post.data.is_featured)
+	: undefined;
+const lead = isFirstPage ? (featured ?? posts[0]) : undefined;
+const remaining = posts.filter((post) => post.id !== lead?.id);
+const second = isFirstPage ? remaining[0] : undefined;
+const third = isFirstPage ? remaining[1] : undefined;
+const gridPosts = isFirstPage ? remaining.slice(2) : posts;
+const postCount = isFirstPage ? posts.length : 0;
+---
+
+<News
+	title="Edukasi — Fursapedia"
+	description="Panduan, analisis, dan literasi keuangan untuk membantu Anda memahami broker, regulasi, dan risiko investasi di Indonesia."
+	pageType="website"
+	bodyClass="news-index-body"
+	breadcrumbs={[
+		{ name: "Beranda", url: "/" },
+		{ name: "Edukasi", url: "/edukasi" },
+	]}
+>
+	<section class="news-hero-card">
+		<div class="news-hero-card__glow" aria-hidden="true"></div>
+		<div class="container news-hero-card__inner">
+			<span class="news-hero__eyebrow">Fursapedia Edukasi</span>
+			<h1>Edukasi finansial untuk keputusan yang lebih jernih.</h1>
+			<p>
+				Kami memverifikasi informasi dari regulator, bursa, dan sumber publik,
+				lalu menyajikannya dengan konteks yang cukup untuk Anda nilai sendiri.
+			</p>
+			<form class="news-hero-search" action="/cari" method="get" role="search">
+				<label class="sr-only" for="newsSearch">Cari edukasi</label>
+				<input
+					id="newsSearch"
+					name="q"
+					type="search"
+					placeholder="Cari edukasi, broker, atau topik..."
+					autocomplete="off"
+				/>
+				<button class="btn btn-primary" type="submit">Cari</button>
+			</form>
+		</div>
+	</section>
+
+	<div class="container news-index">
+		{
+			lead && postCount === 1 ? (
+				<section class="lead-single" aria-label="Sorotan utama">
+					<NewsCard post={lead} variant="wide" eager />
+				</section>
+			) : lead ? (
+				<section
+					class:list={["lead-grid", postCount === 2 && "lead-grid--two"]}
+					aria-label="Sorotan utama"
+				>
+					<NewsCard post={lead} variant="featured" eager />
+					<div class="lead-side">
+						{second && (
+							<NewsCard
+								post={second}
+								variant="default"
+								showExcerpt={postCount === 2}
+								eager
+							/>
+						)}
+						{third && (
+							<NewsCard
+								post={third}
+								variant="default"
+								showExcerpt={false}
+							/>
+						)}
+					</div>
+				</section>
+			) : null
+		}
+
+		{
+			posts.length === 0 ? null : gridPosts.length > 0 ? (
+				<section class="news-latest" aria-labelledby="latestTitle">
+					<div class="news-section-head">
+						<div>
+							<h2 id="latestTitle">
+								{isFirstPage ? "Edukasi Terbaru" : "Edukasi Sebelumnya"}
+							</h2>
+							<p>Disusun dari yang paling baru dipublikasikan.</p>
+						</div>
+						<a href="/rss.xml">RSS Feed</a>
+					</div>
+					<div class="news-grid">
+						{gridPosts.map((post) => (
+							<NewsCard post={post} />
+						))}
+					</div>
+				</section>
+			) : null
+		}
+
+		<nav class="pagination" aria-label="Navigasi halaman edukasi">
+			{cursor && <a href="/edukasi">← Kembali ke awal</a>}
+			<span class="pagination__spacer"></span>
+			{postsResult.nextCursor && (
+				<a
+					href={`/edukasi?cursor=${encodeURIComponent(postsResult.nextCursor)}`}
+				>
+					Artikel lebih lama →
+				</a>
+			)}
+		</nav>
+	</div>
+
+	<Newsletter />
+</News>

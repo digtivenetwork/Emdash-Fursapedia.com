@@ -1,6 +1,6 @@
 # Fursapedia
 
-Portal berita dan direktori broker berizin di Indonesia. Dibangun dengan
+Portal edukasi dan direktori broker berizin di Indonesia. Dibangun dengan
 [EmDash](https://emdashcms.com) (Astro) dan berjalan di Node.js dengan SQLite
 serta penyimpanan file lokal.
 
@@ -9,9 +9,9 @@ serta penyimpanan file lokal.
 | Halaman | Route |
 |---|---|
 | Beranda / direktori broker | `/` |
-| Semua berita | `/berita` |
-| Detail berita | `/berita/:slug` |
-| Arsip kategori | `/kategori/:slug` |
+| Semua edukasi | `/edukasi` |
+| Detail edukasi | `/edukasi/:slug` |
+| Arsip kategori | `/:kategori` |
 | Arsip tag | `/tag/:slug` |
 | Halaman penulis | `/penulis/:slug` |
 | Profil broker | `/broker/:slug` |
@@ -20,17 +20,18 @@ serta penyimpanan file lokal.
 | Sitemap | `/sitemap.xml` |
 | Halaman statis | `/:slug` (contoh `/tentang`) |
 
-URL lama tetap diarahkan secara permanen: `/posts` → `/berita`,
-`/posts/:slug` → `/berita/:slug`, `/category/:slug` → `/kategori/:slug`, dan
-`/about` → `/tentang`.
+URL lama tetap diarahkan secara permanen: `/berita` → `/edukasi`,
+`/berita/:slug` → `/edukasi/:slug`, `/posts` → `/edukasi`, `/posts/:slug` →
+`/edukasi/:slug`, `/kategori/:slug` → `/:kategori`, `/category/:slug` →
+`/:kategori`, dan `/about` → `/tentang`.
 
-## Fitur berita
+## Fitur edukasi
 
 - Koleksi `posts` dengan deck, gambar utama, kredit gambar, jenis konten,
-  berita utama, FAQ, dan sumber/referensi.
+  artikel utama, FAQ, dan sumber/referensi.
 - Bylines untuk penulis, kategori hierarkis, dan tag.
 - Halaman artikel dengan breadcrumb pill, daftar isi di atas artikel, estimasi
-  waktu baca, sidebar Broker Teratas, berita terkait di bawah, berbagi sosial,
+  waktu baca, sidebar Broker Teratas, artikel terkait di bawah, berbagi sosial,
   komentar, dan newsletter.
 - SEO: canonical, Open Graph/Twitter, JSON-LD, RSS, dan sitemap.
 - Pencarian, arsip kategori/tag/penulis, serta pagination berbasis cursor.
@@ -81,7 +82,7 @@ sudah berjalan, gunakan dua seed upgrade berikut **setelah backup** database
 dan folder upload:
 
 ```bash
-# 1. Schema berita, kategori, tag, byline, menu, dan redirect.
+# 1. Schema edukasi, kategori, tag, byline, menu, dan redirect.
 npx emdash seed seed/upgrade-news.json \
   --database /path/persisten/emdash.db \
   --uploads-dir /path/persisten/uploads \
@@ -98,15 +99,15 @@ npx emdash seed seed/upgrade-pages.json \
 redaksi yang sudah ada tidak ditimpa. `upgrade-pages.json` memakai
 `--on-conflict=skip`, jadi halaman yang sudah ada juga tidak diubah.
 
-Setelah upgrade, restart aplikasi dan verifikasi `/berita`, `/tentang`,
+Setelah upgrade, restart aplikasi dan verifikasi `/edukasi`, `/tentang`,
 `/rss.xml`, dan `/sitemap.xml`.
 
 ## Struktur penting
 
 | Path | Isi |
 |---|---|
-| `src/pages/berita/` | Arsip dan detail berita |
-| `src/pages/kategori/`, `src/pages/tag/`, `src/pages/penulis/` | Arsip taksonomi dan penulis |
+| `src/pages/edukasi/` | Arsip dan detail edukasi |
+| `src/pages/kategori/`, `src/pages/tag/`, `src/pages/penulis/` | Arsip kategori (root), tag, dan penulis |
 | `src/components/news/` | Kartu berita, TOC, share, newsletter |
 | `src/layouts/News.astro` | Layout halaman berita |
 | `src/lib/news.ts` | Query, formatting, SEO, dan helper berita |

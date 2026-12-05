@@ -1,0 +1,393 @@
+---
+import {
+	decodeSlug,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import { Comments, CommentForm } from "emdash/ui/comments";
+import News from "../../layouts/News.astro";
+import ArticleBlock from "../../components/news/ArticleBlock.astro";
+import Breadcrumbs from "../../components/news/Breadcrumbs.astro";
+import BrokerCta from "../../components/news/BrokerCta.astro";
+import NewsletterForm from "../../components/news/NewsletterForm.astro";
+import NewsCard from "../../components/news/NewsCard.astro";
+import ShareButtons from "../../components/news/ShareButtons.astro";
+import TableOfContents from "../../components/news/TableOfContents.astro";
+import TopBrokers from "../../components/news/TopBrokers.astro";
+import { getTopBrokers } from "../../lib/brokers";
+import {
+	absoluteUrl,
+	authorLabel,
+	categoryPath,
+	excerptFor,
+	extractHeadings,
+	featuredImageUrl,
+	formatDate,
+	getRelatedPosts,
+	newsTypeLabel,
+	postBylines,
+	postPath,
+	primaryByline,
+	primaryCategory,
+	readingTime,
+	SITE_ORIGIN,
+	tagPath,
+	type NewsEntry,
+} from "../../lib/news";
+import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const { entry, cacheHint } = await getEmDashEntry("posts", slug);
+
+if (!entry) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const post = entry as unknown as NewsEntry;
+const settingsResult = await getSiteSettingsWithCacheHint();
+if (Astro.cache?.enabled) Astro.cache.set(settingsResult.cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(settingsResult.data);
+
+const [related, topBrokersResult] = await Promise.all([
+	getRelatedPosts(post, 3),
+	getTopBrokers(5),
+]);
+if (Astro.cache?.enabled && topBrokersResult.cacheHint) {
+	Astro.cache.set(topBrokersResult.cacheHint);
+}
+
+const path = postPath(slug);
+const ogImage = featuredImageUrl(post);
+const seo = getSeoMeta(post, {
+	siteTitle,
+	siteUrl: SITE_ORIGIN,
+	path,
+	defaultDescription: excerptFor(post),
+	defaultOgImage: ogImage ?? undefined,
+});
+
+const tags = post.data.terms?.tag ?? [];
+const category = primaryCategory(post);
+const typeLabel = newsTypeLabel(post.data.news_type);
+const bylines = postBylines(post);
+const author = primaryByline(post);
+const minutes = readingTime(post.data.content);
+const headings = extractHeadings(post.data.content);
+const articleUrl = absoluteUrl(path);
+const updatedAt = post.data.updatedAt;
+const publishedAt = post.data.publishedAt;
+
+const breadcrumbs = [
+	{ name: "Beranda", url: "/" },
+	{ name: "Edukasi", url: "/edukasi" },
+	...(category && category.slug !== "edukasi"
+		? [{ name: category.label, url: categoryPath(category.slug) }]
+		: []),
+	{ name: post.data.title, url: path },
+];
+
+const blocks = post.data.content ?? [];
+const h2Indexes = blocks
+	.map((block, index) =>
+		(block as { style?: string }).style === "h2" ? index : -1,
+	)
+	.filter((index) => index >= 0);
+const splitIndex =
+	h2Indexes.length >= 2
+		? h2Indexes[1]
+		: Math.min(blocks.length, Math.max(1, Math.ceil(blocks.length / 2)));
+const firstBlocks = blocks.slice(0, splitIndex);
+const secondBlocks = blocks.slice(splitIndex);
+---
+
+<News
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	content={{ collection: "posts", id: post.data.id, slug }}
+	pageType="article"
+	bodyClass="news-body"
+	breadcrumbs={breadcrumbs}
+	articleMeta={{
+		publishedTime: publishedAt?.toISOString() ?? null,
+		modifiedTime: updatedAt?.toISOString() ?? null,
+		author: authorLabel(post),
+	}}
+	readingProgress
+>
+	<div class="article-page">
+		<div class="article-shell">
+			<header class="article-header">
+				<Breadcrumbs items={breadcrumbs} />
+
+				<div class="article-kicker">
+					{category ? (
+						<a href={categoryPath(category.slug)}>{category.label}</a>
+					) : (
+						<span>{typeLabel}</span>
+					)}
+				</div>
+
+				<h1 {...(post.edit?.title as any)}>{post.data.title}</h1>
+
+				{post.data.deck && <p class="article-deck">{post.data.deck}</p>}
+
+				<div class="article-meta">
+					<div class="article-author">
+						<span class="article-author__avatar" aria-hidden="true">
+							{author
+								? author.displayName
+										.split(/\s+/)
+										.slice(0, 2)
+										.map((part) => part.charAt(0).toUpperCase())
+										.join("")
+								: "RF"}
+						</span>
+						<div>
+							<div class="article-author__name">
+								{author ? (
+									<a href={`/penulis/${author.slug}`}>{author.displayName}</a>
+								) : (
+									"Redaksi Fursapedia"
+								)}
+							</div>
+							{bylines[0]?.roleLabel && (
+								<div class="article-author__role">{bylines[0].roleLabel}</div>
+							)}
+						</div>
+					</div>
+
+					<div class="article-meta__info">
+						<time datetime={publishedAt?.toISOString()}>
+							{formatDate(publishedAt)}
+						</time>
+						{updatedAt && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span>Diperbarui {formatDate(updatedAt)}</span>
+							</>
+						)}
+						<span aria-hidden="true">·</span>
+						<span>{minutes} menit baca</span>
+					</div>
+
+					<ShareButtons url={articleUrl} title={post.data.title} compact />
+				</div>
+
+				<div class="article-verified">
+					<img
+						src="/assets/icons/icon-verified-blue.svg"
+						alt=""
+						width="14"
+						height="14"
+					/>
+					<span>
+						Diverifikasi dari{" "}
+						<a href="https://bappebti.go.id" target="_blank" rel="noopener noreferrer">
+							BAPPEBTI
+						</a>
+					</span>
+				</div>
+			</header>
+
+			<div class="article-layout">
+				<div class="article-main">
+					{
+						post.data.featured_image && (
+							<figure
+								class="article-hero"
+								{...(post.edit?.featured_image as any)}
+							>
+								<div class="article-hero__media">
+									<Image
+										image={post.data.featured_image}
+										alt={post.data.featured_image.alt || post.data.title}
+										loading="eager"
+									/>
+								</div>
+								<figcaption>
+									{post.data.image_credit
+										? `Foto: ${post.data.image_credit}`
+										: `Ilustrasi: ${siteTitle}`}
+								</figcaption>
+							</figure>
+						)
+					}
+
+					<TableOfContents headings={headings} />
+
+					<article class="article-body" data-article-body>
+						<PortableText
+							value={firstBlocks}
+							components={{ block: ArticleBlock }}
+						/>
+
+						{
+							secondBlocks.length > 0 && (
+								<>
+									<div class="topbrokers-mobile">
+										<TopBrokers
+											brokers={topBrokersResult.brokers}
+											total={topBrokersResult.total}
+											updatedLabel={topBrokersResult.updatedLabel}
+										/>
+									</div>
+									<BrokerCta />
+									<PortableText
+										value={secondBlocks}
+										components={{ block: ArticleBlock }}
+									/>
+								</>
+							)
+						}
+
+						{
+							post.data.sources && post.data.sources.length > 0 && (
+								<section class="article-sources" aria-labelledby="sourcesTitle">
+									<h2 id="sourcesTitle">Sumber &amp; Referensi</h2>
+									<ol>
+										{post.data.sources.map((source) => (
+											<li>
+												{source.url ? (
+													<a
+														href={source.url}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{source.label}
+													</a>
+												) : (
+													source.label
+												)}
+											</li>
+										))}
+									</ol>
+								</section>
+							)
+						}
+
+						{
+							post.data.faq && post.data.faq.length > 0 && (
+								<section class="article-faq" aria-labelledby="faqTitle">
+									<h2 id="faqTitle">Pertanyaan yang Sering Diajukan</h2>
+									{post.data.faq.map((item) => (
+										<div class="article-faq__item">
+											<h3>{item.question}</h3>
+											<p>{item.answer}</p>
+										</div>
+									))}
+								</section>
+							)
+						}
+
+						{
+							tags.length > 0 && (
+								<div class="article-tags">
+									<span class="article-tags__label">Tag</span>
+									{tags.map((tag) => (
+										<a href={tagPath(tag.slug)}>{tag.label}</a>
+									))}
+								</div>
+							)
+						}
+
+						<div style="margin-top:28px;">
+							<ShareButtons
+								url={articleUrl}
+								title={post.data.title}
+								label="Bagikan artikel ini"
+							/>
+						</div>
+
+						{author && (
+							<aside class="article-author-box" aria-label="Tentang penulis">
+								<span class="article-author-box__avatar" aria-hidden="true">
+									{author.displayName
+										.split(/\s+/)
+										.slice(0, 2)
+										.map((part) => part.charAt(0).toUpperCase())
+										.join("")}
+								</span>
+								<div>
+									<h2>{author.displayName}</h2>
+									<p>{author.bio ?? "Kontributor Fursapedia."}</p>
+									<a href={`/penulis/${author.slug}`}>Lihat semua artikel →</a>
+								</div>
+							</aside>
+						)}
+
+						<section class="article-comments" aria-labelledby="commentsTitle">
+							<h2 id="commentsTitle">Diskusi</h2>
+							<Comments
+								collection="posts"
+								contentId={post.data.id}
+								threaded
+								locale="id-ID"
+								labels={{
+									heading: (count) =>
+										count > 0 ? `${count} komentar` : "Belum ada komentar",
+									member: "Anggota",
+									like: "Suka",
+								}}
+							/>
+							<CommentForm
+								collection="posts"
+								contentId={post.data.id}
+								labels={{
+									name: "Nama",
+									email: "Email",
+									comment: "Komentar",
+									submit: "Kirim komentar",
+									submitting: "Mengirim...",
+									published: "Komentar Anda sudah tayang.",
+									pending: "Komentar Anda menunggu moderasi.",
+									error: "Komentar gagal dikirim. Silakan coba lagi.",
+									networkError: "Koneksi bermasalah. Silakan coba lagi.",
+								}}
+							/>
+						</section>
+					</article>
+				</div>
+
+				<aside class="article-aside">
+					<TopBrokers
+						brokers={topBrokersResult.brokers}
+						total={topBrokersResult.total}
+						updatedLabel={topBrokersResult.updatedLabel}
+					/>
+
+					<NewsletterForm
+						variant="sidebar"
+						heading="Jangan lewatkan kabar penting"
+						description="Ringkasan regulasi dan analisis pilihan redaksi, dikirim ke email Anda."
+					/>
+				</aside>
+			</div>
+
+			<section class="related-section" aria-labelledby="relatedTitle">
+				<div class="related-head">
+					<h2 id="relatedTitle">Artikel Terkait</h2>
+					<a href="/edukasi">Lihat semua edukasi</a>
+				</div>
+				<div class="related-grid">
+					{related.map((item) => (
+						<NewsCard post={item} />
+					))}
+				</div>
+			</section>
+
+			<BrokerCta />
+		</div>
+	</div>
+</News>
