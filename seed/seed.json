@@ -1030,393 +1030,6 @@
 		],
 		"posts": [
 			{
-				"id": "post-dompet-kripto-hot-wallet-vs-cold-wallet",
-				"slug": "dompet-kripto-hot-wallet-vs-cold-wallet",
-				"status": "published",
-				"data": {
-					"title": "Dompet Kripto: Hot Wallet vs Cold Wallet, Mana yang Lebih Aman?",
-					"deck": "Hot wallet praktis untuk transaksi harian, cold wallet lebih aman untuk penyimpanan jangka panjang. Pahami cara kerja, risiko, dan cara memilihnya.",
-					"excerpt": "Perbedaan hot wallet dan cold wallet, risiko masing-masing, serta cara menyimpan aset kripto dengan lebih aman.",
-					"news_type": "edukasi",
-					"is_featured": true,
-					"featured_image": {
-						"$media": {
-							"file": "assets/articles/rekening-terpisah.jpeg",
-							"alt": "Ilustrasi keamanan aset digital dan dompet kripto"
-						}
-					},
-					"image_credit": "Dokumentasi Fursapedia",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Dompet kripto adalah alat untuk menyimpan kunci privat yang memberi Anda kendali atas aset digital. Pilihan antara hot wallet dan cold wallet bukan sekadar soal merek atau harga, tetapi soal seberapa besar risiko yang siap Anda ambil.",
-									"_key": "hc-1-span"
-								}
-							],
-							"_key": "hc-1"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Apa itu hot wallet?",
-									"_key": "hc-2-span"
-								}
-							],
-							"_key": "hc-2"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Hot wallet adalah dompet kripto yang terhubung ke internet. Bentuknya bisa aplikasi mobile, ekstensi browser, atau akun di exchange. Karena selalu online, hot wallet mudah dipakai untuk transaksi sehari-hari, tetapi juga lebih terbuka terhadap serangan siber.",
-									"_key": "hc-3-span"
-								}
-							],
-							"_key": "hc-3"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Apa itu cold wallet?",
-									"_key": "hc-4-span"
-								}
-							],
-							"_key": "hc-4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Cold wallet menyimpan kunci privat secara offline, umumnya di perangkat keras khusus atau kertas. Karena tidak terhubung langsung ke internet, cold wallet jauh lebih sulit dijangkau peretas. Konsekuensinya, transaksi membutuhkan langkah tambahan dan tidak praktis untuk aktivitas harian.",
-									"_key": "hc-5-span"
-								}
-							],
-							"_key": "hc-5"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Hot wallet vs cold wallet: perbandingan",
-									"_key": "hc-6-span"
-								}
-							],
-							"_key": "hc-6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Tidak ada dompet yang unggul di semua aspek. Hot wallet menang di kemudahan, sedangkan cold wallet menang di keamanan jangka panjang. Berikut poin yang perlu dipertimbangkan.",
-									"_key": "hc-7-span"
-								}
-							],
-							"_key": "hc-7"
-						},
-						{
-							"_type": "block",
-							"style": "h3",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Kelebihan hot wallet",
-									"_key": "hc-8-span"
-								}
-							],
-							"_key": "hc-8"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Mudah diakses dari ponsel atau browser tanpa perangkat tambahan.",
-									"_key": "hc-9-span"
-								}
-							],
-							"_key": "hc-9",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Cocok untuk transaksi cepat, pembayaran, atau trading aktif.",
-									"_key": "hc-10-span"
-								}
-							],
-							"_key": "hc-10",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Banyak pilihan gratis dengan antarmuka yang ramah pemula.",
-									"_key": "hc-11-span"
-								}
-							],
-							"_key": "hc-11",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "h3",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Kelebihan cold wallet",
-									"_key": "hc-12-span"
-								}
-							],
-							"_key": "hc-12"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Kunci privat tidak tersimpan di perangkat yang terhubung internet.",
-									"_key": "hc-13-span"
-								}
-							],
-							"_key": "hc-13",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Lebih tahan terhadap malware, phishing, dan pencurian akun.",
-									"_key": "hc-14-span"
-								}
-							],
-							"_key": "hc-14",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Cocok untuk menyimpan aset dalam jumlah besar dan jangka panjang.",
-									"_key": "hc-15-span"
-								}
-							],
-							"_key": "hc-15",
-							"listItem": "bullet",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Mana yang sebaiknya dipilih?",
-									"_key": "hc-16-span"
-								}
-							],
-							"_key": "hc-16"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Untuk pemula, hot wallet dari penyedia yang reputasinya jelas bisa menjadi titik awal. Namun, begitu nilai aset bertambah, memindahkan sebagian besar dana ke cold wallet adalah langkah yang lebih bijak. Prinsipnya, pisahkan dana yang sering dipakai dari dana yang disimpan jangka panjang.",
-									"_key": "hc-17-span"
-								}
-							],
-							"_key": "hc-17"
-						},
-						{
-							"_type": "block",
-							"style": "blockquote",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Aturan praktisnya: simpan dana harian di hot wallet, dan tabungan jangka panjang di cold wallet.",
-									"_key": "hc-18-span"
-								}
-							],
-							"_key": "hc-18"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Cara menjaga keamanan dompet kripto",
-									"_key": "hc-19-span"
-								}
-							],
-							"_key": "hc-19"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Simpan seed phrase secara offline dan jangan pernah membagikannya ke siapa pun.",
-									"_key": "hc-20-span"
-								}
-							],
-							"_key": "hc-20",
-							"listItem": "number",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Aktifkan autentikasi dua faktor pada akun exchange dan email.",
-									"_key": "hc-21-span"
-								}
-							],
-							"_key": "hc-21",
-							"listItem": "number",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Periksa alamat tujuan sebelum mengirim aset; kesalahan alamat tidak bisa dibatalkan.",
-									"_key": "hc-22-span"
-								}
-							],
-							"_key": "hc-22",
-							"listItem": "number",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Beli perangkat cold wallet dari penjual resmi, bukan dari marketplace yang tidak terverifikasi.",
-									"_key": "hc-23-span"
-								}
-							],
-							"_key": "hc-23",
-							"listItem": "number",
-							"level": 1
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Kesimpulan",
-									"_key": "hc-24-span"
-								}
-							],
-							"_key": "hc-24"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Hot wallet dan cold wallet saling melengkapi. Gunakan hot wallet untuk kebutuhan yang membutuhkan kecepatan, dan cold wallet untuk menyimpan aset yang tidak ingin Anda sentuh setiap hari. Yang terpenting bukan dompetnya, melainkan disiplin Anda dalam menjaga kunci privat.",
-									"_key": "hc-25-span"
-								}
-							],
-							"_key": "hc-25"
-						}
-					],
-					"faq": [
-						{
-							"question": "Apakah hot wallet bisa dipakai untuk menyimpan aset jangka panjang?",
-							"answer": "Bisa, tetapi risikonya lebih tinggi karena hot wallet selalu terhubung internet. Untuk aset jangka panjang dalam jumlah besar, cold wallet lebih disarankan."
-						},
-						{
-							"question": "Apakah cold wallet sepenuhnya bebas dari risiko?",
-							"answer": "Tidak. Cold wallet mengurangi risiko serangan online, tetapi tetap rentan terhadap kerusakan perangkat, kehilangan seed phrase, atau pencurian fisik."
-						},
-						{
-							"question": "Berapa nilai aset yang sebaiknya disimpan di cold wallet?",
-							"answer": "Tidak ada angka baku. Jika nilai aset sudah signifikan bagi Anda atau tidak akan dipakai dalam waktu dekat, memindahkannya ke cold wallet adalah langkah yang wajar."
-						}
-					],
-					"sources": [
-						{
-							"label": "Bappebti — Daftar Pedagang Berjangka",
-							"url": "https://bappebti.go.id"
-						},
-						{
-							"label": "Otoritas Jasa Keuangan — Literasi Keuangan Digital",
-							"url": "https://ojk.go.id"
-						},
-						{
-							"label": "Bitcoin.org — Memilih Dompet",
-							"url": "https://bitcoin.org/id/pilih-dompet-anda"
-						}
-					]
-				},
-				"bylines": [
-					{
-						"byline": "byline-redaksi"
-					}
-				],
-				"taxonomies": {
-					"category": [
-						"kripto",
-						"edukasi"
-					],
-					"tag": [
-						"hot-wallet",
-						"cold-wallet",
-						"keamanan",
-						"kripto",
-						"pemula"
-					]
-				}
-			},
-			{
 				"id": "post-cek-legalitas-broker-bappebti",
 				"slug": "cara-cek-legalitas-broker-forex-di-bappebti",
 				"status": "published",
@@ -2071,6 +1684,822 @@
 					"tag": [
 						"rekening-terpisah",
 						"keamanan",
+						"pemula"
+					]
+				}
+			},
+			{
+				"id": "post-panduan-memilih-broker-berjangka-untuk-pemula",
+				"slug": "panduan-memilih-broker-berjangka-untuk-pemula",
+				"status": "published",
+				"data": {
+					"title": "Panduan Memilih Broker Berjangka untuk Pemula",
+					"deck": "Dari status izin sampai rekening terpisah, ini urutan hal yang perlu Anda periksa sebelum membuka akun.",
+					"excerpt": "Langkah praktis memilih broker berjangka: cek izin, badan hukum, rekening, platform, dan biaya.",
+					"news_type": "panduan",
+					"is_featured": false,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/cek-legalitas-broker.jpeg",
+							"alt": "Ilustrasi memilih broker berjangka untuk pemula"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Memilih broker berjangka bukan soal siapa yang menawarkan bonus terbesar. Urutan yang lebih aman adalah memeriksa legalitas, badan hukum, rekening, lalu baru membandingkan platform dan biaya.",
+									"_key": "pb-1-span"
+								}
+							],
+							"_key": "pb-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "1. Cek status izin di Bappebti",
+									"_key": "pb-2-span"
+								}
+							],
+							"_key": "pb-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Buka daftar pedagang berjangka resmi Bappebti dan cocokkan nama badan hukum, nomor izin, serta jenis kegiatan yang diizinkan. Jangan berhenti pada logo atau klaim di halaman utama.",
+									"_key": "pb-3-span"
+								}
+							],
+							"_key": "pb-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "2. Cocokkan badan hukum dan domain",
+									"_key": "pb-4-span"
+								}
+							],
+							"_key": "pb-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pastikan nama perusahaan di halaman Tentang Kami sama dengan yang tercantum di dokumen izin. Periksa juga domain resmi dan kanal komunikasi yang digunakan.",
+									"_key": "pb-5-span"
+								}
+							],
+							"_key": "pb-5"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "3. Pastikan rekening tujuan adalah rekening terpisah",
+									"_key": "pb-6-span"
+								}
+							],
+							"_key": "pb-6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Setoran nasabah seharusnya masuk ke rekening terpisah atas nama badan hukum broker, bukan rekening pribadi. Jika instruksi transfer berubah mendadak, verifikasi lewat kanal resmi.",
+									"_key": "pb-7-span"
+								}
+							],
+							"_key": "pb-7"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "4. Pahami biaya dan mekanisme trading",
+									"_key": "pb-8-span"
+								}
+							],
+							"_key": "pb-8"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bandingkan spread, komisi, swap, dan biaya penarikan. Pahami juga jenis akun, leverage, serta mekanisme margin sebelum menyetorkan dana.",
+									"_key": "pb-9-span"
+								}
+							],
+							"_key": "pb-9"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "pb-10-span"
+								}
+							],
+							"_key": "pb-10"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Broker yang baik tidak menghindari pertanyaan. Jika informasi izin, badan hukum, atau rekening sulit diverifikasi, tunda keputusan dan cari alternatif lain.",
+									"_key": "pb-11-span"
+								}
+							],
+							"_key": "pb-11"
+						}
+					],
+					"faq": [
+						{
+							"question": "Apakah broker berizin otomatis aman untuk semua produk?",
+							"answer": "Izin menunjukkan pengawasan, bukan jaminan keuntungan. Tetap pahami produk, biaya, dan risiko yang melekat pada transaksi berjangka."
+						},
+						{
+							"question": "Bagaimana cara memastikan rekening tujuan benar?",
+							"answer": "Cocokkan nama pemilik rekening dengan badan hukum broker yang tercantum di dokumen izin, dan konfirmasi melalui kanal resmi."
+						},
+						{
+							"question": "Apakah bonus deposit layak menjadi pertimbangan utama?",
+							"answer": "Bonus bisa berguna, tetapi biasanya disertai syarat. Prioritaskan legalitas, keamanan dana, dan transparansi biaya sebelum mengejar bonus."
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti - Daftar Pedagang Berjangka",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "JFX - Bursa Berjangka Jakarta",
+							"url": "https://www.jfx.co.id"
+						},
+						{
+							"label": "OJK - Literasi Keuangan",
+							"url": "https://ojk.go.id"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksi"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"edukasi"
+					],
+					"tag": [
+						"pemula",
+						"legalitas",
+						"bappebti",
+						"rekening-terpisah"
+					]
+				}
+			},
+			{
+				"id": "post-risiko-di-balik-imbal-hasil-tinggi",
+				"slug": "risiko-di-balik-imbal-hasil-tinggi",
+				"status": "published",
+				"data": {
+					"title": "Risiko di Balik Imbal Hasil Tinggi: Cara Membaca Penawaran Investasi",
+					"deck": "Imbal hasil yang terdengar terlalu bagus sering menyembunyikan risiko yang tidak disebutkan. Ini cara membacanya.",
+					"excerpt": "Cara mengenali penawaran investasi yang menjanjikan imbal hasil tinggi tanpa menjelaskan risikonya.",
+					"news_type": "analisis",
+					"is_featured": false,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/risiko-imbal-hasil-tinggi.png",
+							"alt": "Ilustrasi risiko di balik imbal hasil tinggi"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Penawaran dengan imbal hasil tinggi selalu terdengar menarik. Namun, semakin tinggi imbal hasil yang dijanjikan, semakin penting untuk bertanya risiko apa yang menyertainya dan siapa yang menanggungnya.",
+									"_key": "ri-1-span"
+								}
+							],
+							"_key": "ri-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kenapa imbal hasil tinggi perlu dicurigai?",
+									"_key": "ri-2-span"
+								}
+							],
+							"_key": "ri-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Imbal hasil bukan hadiah. Biasanya ia berasal dari risiko kredit, risiko pasar, risiko likuiditas, atau kombinasi ketiganya. Jika sebuah produk hanya menonjolkan angka return tanpa menjelaskan sumbernya, informasinya belum lengkap.",
+									"_key": "ri-3-span"
+								}
+							],
+							"_key": "ri-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Tiga hal yang harus dijelaskan",
+									"_key": "ri-4-span"
+								}
+							],
+							"_key": "ri-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Sumber imbal hasil dan aset dasar yang menghasilkan return.",
+									"_key": "ri-5-span"
+								}
+							],
+							"_key": "ri-5",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Risiko utama, termasuk kemungkinan kehilangan modal.",
+									"_key": "ri-6-span"
+								}
+							],
+							"_key": "ri-6",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Biaya, periode penguncian, dan cara mencairkan dana.",
+									"_key": "ri-7-span"
+								}
+							],
+							"_key": "ri-7",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pertanyaan yang perlu diajukan",
+									"_key": "ri-8-span"
+								}
+							],
+							"_key": "ri-8"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apakah produk diawasi regulator, dan izin apa yang dimiliki penerbitnya?",
+									"_key": "ri-9-span"
+								}
+							],
+							"_key": "ri-9",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apakah ada skenario di mana modal saya berkurang atau tidak bisa ditarik?",
+									"_key": "ri-10-span"
+								}
+							],
+							"_key": "ri-10",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apakah imbal hasil dijamin, atau hanya proyeksi yang bisa berubah?",
+									"_key": "ri-11-span"
+								}
+							],
+							"_key": "ri-11",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "ri-12-span"
+								}
+							],
+							"_key": "ri-12"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Waspadai penawaran yang menekankan kepastian untung tanpa menjelaskan kerugian. Keputusan investasi yang baik dimulai dari pemahaman risiko, bukan dari besarnya angka imbal hasil.",
+									"_key": "ri-13-span"
+								}
+							],
+							"_key": "ri-13"
+						}
+					],
+					"faq": [
+						{
+							"question": "Apa tanda penawaran investasi yang perlu diwaspadai?",
+							"answer": "Janji imbal hasil tetap yang jauh di atas pasar, tanpa penjelasan sumber return, risiko, biaya, atau mekanisme penarikan dana."
+						},
+						{
+							"question": "Apakah imbal hasil tinggi selalu penipuan?",
+							"answer": "Tidak selalu. Tetapi imbal hasil tinggi harus disertai penjelasan risiko yang sepadan. Jika risikonya tidak dijelaskan, informasi produk belum memadai."
+						},
+						{
+							"question": "Di mana saya bisa memeriksa izin produk keuangan?",
+							"answer": "Untuk produk berjangka dan komoditas, cek Bappebti. Untuk produk jasa keuangan lainnya, cek OJK. Pastikan nama badan hukum dan produknya sesuai."
+						}
+					],
+					"sources": [
+						{
+							"label": "OJK - Sikapi Uangmu",
+							"url": "https://sikapiuangmu.ojk.go.id"
+						},
+						{
+							"label": "Bappebti - Edukasi Konsumen",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "OJK - Literasi Keuangan",
+							"url": "https://ojk.go.id"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-riset"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"analisis"
+					],
+					"tag": [
+						"regulasi",
+						"keamanan",
+						"pemula"
+					]
+				}
+			},
+			{
+				"id": "post-dompet-kripto-hot-wallet-vs-cold-wallet",
+				"slug": "dompet-kripto-hot-wallet-vs-cold-wallet",
+				"status": "published",
+				"data": {
+					"title": "Dompet Kripto: Hot Wallet vs Cold Wallet, Mana yang Lebih Aman?",
+					"deck": "Hot wallet praktis untuk transaksi harian, cold wallet lebih aman untuk penyimpanan jangka panjang. Pahami cara kerja, risiko, dan cara memilihnya.",
+					"excerpt": "Perbedaan hot wallet dan cold wallet, risiko masing-masing, serta cara menyimpan aset kripto dengan lebih aman.",
+					"news_type": "edukasi",
+					"is_featured": true,
+					"featured_image": {
+						"$media": {
+							"file": "assets/articles/hot-wallet-vs-cold-wallet.png",
+							"alt": "Ilustrasi hot wallet dan cold wallet untuk aset kripto"
+						}
+					},
+					"image_credit": "Dokumentasi Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dompet kripto adalah alat untuk menyimpan kunci privat yang memberi Anda kendali atas aset digital. Pilihan antara hot wallet dan cold wallet bukan sekadar soal merek atau harga, tetapi soal seberapa besar risiko yang siap Anda ambil.",
+									"_key": "hc-1-span"
+								}
+							],
+							"_key": "hc-1"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu hot wallet?",
+									"_key": "hc-2-span"
+								}
+							],
+							"_key": "hc-2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet adalah dompet kripto yang terhubung ke internet. Bentuknya bisa aplikasi mobile, ekstensi browser, atau akun di exchange. Karena selalu online, hot wallet mudah dipakai untuk transaksi sehari-hari, tetapi juga lebih terbuka terhadap serangan siber.",
+									"_key": "hc-3-span"
+								}
+							],
+							"_key": "hc-3"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa itu cold wallet?",
+									"_key": "hc-4-span"
+								}
+							],
+							"_key": "hc-4"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cold wallet menyimpan kunci privat secara offline, umumnya di perangkat keras khusus atau kertas. Karena tidak terhubung langsung ke internet, cold wallet jauh lebih sulit dijangkau peretas. Konsekuensinya, transaksi membutuhkan langkah tambahan dan tidak praktis untuk aktivitas harian.",
+									"_key": "hc-5-span"
+								}
+							],
+							"_key": "hc-5"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet vs cold wallet: perbandingan",
+									"_key": "hc-6-span"
+								}
+							],
+							"_key": "hc-6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Tidak ada dompet yang unggul di semua aspek. Hot wallet menang di kemudahan, sedangkan cold wallet menang di keamanan jangka panjang. Berikut poin yang perlu dipertimbangkan.",
+									"_key": "hc-7-span"
+								}
+							],
+							"_key": "hc-7"
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kelebihan hot wallet",
+									"_key": "hc-8-span"
+								}
+							],
+							"_key": "hc-8"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mudah diakses dari ponsel atau browser tanpa perangkat tambahan.",
+									"_key": "hc-9-span"
+								}
+							],
+							"_key": "hc-9",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cocok untuk transaksi cepat, pembayaran, atau trading aktif.",
+									"_key": "hc-10-span"
+								}
+							],
+							"_key": "hc-10",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Banyak pilihan gratis dengan antarmuka yang ramah pemula.",
+									"_key": "hc-11-span"
+								}
+							],
+							"_key": "hc-11",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kelebihan cold wallet",
+									"_key": "hc-12-span"
+								}
+							],
+							"_key": "hc-12"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kunci privat tidak tersimpan di perangkat yang terhubung internet.",
+									"_key": "hc-13-span"
+								}
+							],
+							"_key": "hc-13",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Lebih tahan terhadap malware, phishing, dan pencurian akun.",
+									"_key": "hc-14-span"
+								}
+							],
+							"_key": "hc-14",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cocok untuk menyimpan aset dalam jumlah besar dan jangka panjang.",
+									"_key": "hc-15-span"
+								}
+							],
+							"_key": "hc-15",
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mana yang sebaiknya dipilih?",
+									"_key": "hc-16-span"
+								}
+							],
+							"_key": "hc-16"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Untuk pemula, hot wallet dari penyedia yang reputasinya jelas bisa menjadi titik awal. Namun, begitu nilai aset bertambah, memindahkan sebagian besar dana ke cold wallet adalah langkah yang lebih bijak. Prinsipnya, pisahkan dana yang sering dipakai dari dana yang disimpan jangka panjang.",
+									"_key": "hc-17-span"
+								}
+							],
+							"_key": "hc-17"
+						},
+						{
+							"_type": "block",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aturan praktisnya: simpan dana harian di hot wallet, dan tabungan jangka panjang di cold wallet.",
+									"_key": "hc-18-span"
+								}
+							],
+							"_key": "hc-18"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cara menjaga keamanan dompet kripto",
+									"_key": "hc-19-span"
+								}
+							],
+							"_key": "hc-19"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Simpan seed phrase secara offline dan jangan pernah membagikannya ke siapa pun.",
+									"_key": "hc-20-span"
+								}
+							],
+							"_key": "hc-20",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aktifkan autentikasi dua faktor pada akun exchange dan email.",
+									"_key": "hc-21-span"
+								}
+							],
+							"_key": "hc-21",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Periksa alamat tujuan sebelum mengirim aset; kesalahan alamat tidak bisa dibatalkan.",
+									"_key": "hc-22-span"
+								}
+							],
+							"_key": "hc-22",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Beli perangkat cold wallet dari penjual resmi, bukan dari marketplace yang tidak terverifikasi.",
+									"_key": "hc-23-span"
+								}
+							],
+							"_key": "hc-23",
+							"listItem": "number",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kesimpulan",
+									"_key": "hc-24-span"
+								}
+							],
+							"_key": "hc-24"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hot wallet dan cold wallet saling melengkapi. Gunakan hot wallet untuk kebutuhan yang membutuhkan kecepatan, dan cold wallet untuk menyimpan aset yang tidak ingin Anda sentuh setiap hari. Yang terpenting bukan dompetnya, melainkan disiplin Anda dalam menjaga kunci privat.",
+									"_key": "hc-25-span"
+								}
+							],
+							"_key": "hc-25"
+						}
+					],
+					"faq": [
+						{
+							"question": "Apakah hot wallet bisa dipakai untuk menyimpan aset jangka panjang?",
+							"answer": "Bisa, tetapi risikonya lebih tinggi karena hot wallet selalu terhubung internet. Untuk aset jangka panjang dalam jumlah besar, cold wallet lebih disarankan."
+						},
+						{
+							"question": "Apakah cold wallet sepenuhnya bebas dari risiko?",
+							"answer": "Tidak. Cold wallet mengurangi risiko serangan online, tetapi tetap rentan terhadap kerusakan perangkat, kehilangan seed phrase, atau pencurian fisik."
+						},
+						{
+							"question": "Berapa nilai aset yang sebaiknya disimpan di cold wallet?",
+							"answer": "Tidak ada angka baku. Jika nilai aset sudah signifikan bagi Anda atau tidak akan dipakai dalam waktu dekat, memindahkannya ke cold wallet adalah langkah yang wajar."
+						}
+					],
+					"sources": [
+						{
+							"label": "Bappebti — Daftar Pedagang Berjangka",
+							"url": "https://bappebti.go.id"
+						},
+						{
+							"label": "Otoritas Jasa Keuangan — Literasi Keuangan Digital",
+							"url": "https://ojk.go.id"
+						},
+						{
+							"label": "Bitcoin.org — Memilih Dompet",
+							"url": "https://bitcoin.org/id/pilih-dompet-anda"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksi"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"kripto",
+						"edukasi"
+					],
+					"tag": [
+						"hot-wallet",
+						"cold-wallet",
+						"keamanan",
+						"kripto",
 						"pemula"
 					]
 				}

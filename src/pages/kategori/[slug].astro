@@ -9,7 +9,7 @@ import NewsletterForm from "../../components/news/NewsletterForm.astro";
 import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
 
 const slug = decodeSlug(Astro.params.slug);
-const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const requestedCursor = Astro.url.searchParams.get("cursor") || undefined;
 
 const categoriesResult = await getTaxonomyTermsWithCacheHint("category", {
 	includeCounts: true,
@@ -25,7 +25,7 @@ if (!category) {
 const postsResult = await queryPosts({
 	where: { category: category.slug },
 	limit: POSTS_PER_PAGE,
-	cursor,
+	cursor: requestedCursor,
 });
 
 if (Astro.cache?.enabled) {
@@ -34,6 +34,7 @@ if (Astro.cache?.enabled) {
 }
 
 const posts = postsResult.posts;
+const cursor = postsResult.usedCursor;
 const categories = categoriesResult.data;
 const breadcrumbs = [
 	{ name: "Beranda", url: "/" },

@@ -270,27 +270,55 @@ export interface PostQueryResult {
 	posts: NewsEntry[];
 	nextCursor?: string;
 	cacheHint?: unknown;
+	/** The cursor actually used, or undefined when an invalid cursor fell back to page one. */
+	usedCursor?: string;
 }
 
 /** Query published posts and hydrate their category terms for cards. */
+async function fetchPostPage(
+	options: PostQueryOptions,
+	cursor: string | undefined,
+) {
+	return getEmDashCollection("posts", {
+		status: "published",
+		orderBy: options.orderBy ?? { published_at: "desc" },
+		limit: options.limit ?? POSTS_PER_PAGE,
+		cursor,
+		where: options.where,
+	});
+}
+
 export async function queryPosts(
 	options: PostQueryOptions = {},
 ): Promise<PostQueryResult> {
-	const { entries, nextCursor, cacheHint, error } = await getEmDashCollection(
-		"posts",
-		{
-			status: "published",
-			orderBy: options.orderBy ?? { published_at: "desc" },
-			limit: options.limit ?? POSTS_PER_PAGE,
-			cursor: options.cursor,
-			where: options.where,
-		},
-	);
+	let result: Awaited<ReturnType<typeof fetchPostPage>>;
+	let usedCursor = options.cursor;
+	try {
+		result = await fetchPostPage(options, options.cursor);
+	} catch (error) {
+		// A stale or malformed pagination cursor should show the first page,
+		// not take the whole archive down with a 500.
+		if (!options.cursor) throw error;
+		console.warn("[news] invalid pagination cursor, falling back to page one", error);
+		result = await fetchPostPage(options, undefined);
+		usedCursor = undefined;
+	}
+
+	if (result.error && options.cursor) {
+		console.warn(
+			"[news] pagination cursor query failed, falling back to page one",
+			result.error,
+		);
+		result = await fetchPostPage(options, undefined);
+		usedCursor = undefined;
+	}
+
+	const { entries, nextCursor, cacheHint, error } = result;
 	if (error) throw error;
 
 	const posts = entries as unknown as NewsEntry[];
 	await hydrateTerms(posts);
-	return { posts, nextCursor, cacheHint };
+	return { posts, nextCursor, cacheHint, usedCursor };
 }
 
 /** Attach category terms to entries fetched through getEmDashCollection. */

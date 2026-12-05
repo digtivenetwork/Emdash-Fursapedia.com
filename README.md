@@ -1,49 +1,114 @@
-# EmDash Starter Template
+# Fursapedia
 
-A general-purpose starting point for building sites with [EmDash](https://github.com/emdash-cms/emdash). Runs on any Node.js server with SQLite and local file storage. Includes posts, pages, categories, and tags with minimal styling -- designed as a base you can build on rather than a finished theme.
+Portal berita dan direktori broker berizin di Indonesia. Dibangun dengan
+[EmDash](https://emdashcms.com) (Astro) dan berjalan di Node.js dengan SQLite
+serta penyimpanan file lokal.
 
-## What's Included
+## Halaman
 
-- Posts with category and tag archives
-- Static pages via slug routing
-- Seed data with demo content
-- Minimal layout and styling
-
-## Pages
-
-| Page | Route |
+| Halaman | Route |
 |---|---|
-| Homepage | `/` |
-| All posts | `/posts` |
-| Single post | `/posts/:slug` |
-| Category archive | `/category/:slug` |
-| Tag archive | `/tag/:slug` |
-| Static pages | `/:slug` |
-| 404 | fallback |
+| Beranda / direktori broker | `/` |
+| Semua berita | `/berita` |
+| Detail berita | `/berita/:slug` |
+| Arsip kategori | `/kategori/:slug` |
+| Arsip tag | `/tag/:slug` |
+| Halaman penulis | `/penulis/:slug` |
+| Pencarian | `/cari?q=` |
+| RSS | `/rss.xml` |
+| Sitemap | `/sitemap.xml` |
+| Halaman statis | `/:slug` (contoh `/tentang`) |
 
-## Infrastructure
+URL lama tetap diarahkan secara permanen: `/posts` → `/berita`,
+`/posts/:slug` → `/berita/:slug`, `/category/:slug` → `/kategori/:slug`, dan
+`/about` → `/tentang`.
 
-- **Runtime:** Node.js
-- **Database:** SQLite (local file)
-- **Storage:** Local filesystem
-- **Framework:** Astro with `@astrojs/node`
+## Fitur berita
 
-## Getting Started
+- Koleksi `posts` dengan deck, gambar utama, kredit gambar, jenis konten,
+  berita utama, FAQ, dan sumber/referensi.
+- Bylines untuk penulis, kategori hierarkis, dan tag.
+- Halaman artikel dengan breadcrumb, daftar isi, estimasi waktu baca, berita
+  terkait, berbagi sosial, komentar, dan newsletter.
+- SEO: canonical, Open Graph/Twitter, JSON-LD, RSS, dan sitemap.
+- Pencarian, arsip kategori/tag/penulis, serta pagination berbasis cursor.
+- Newsletter memakai Brevo (opsional; lihat environment di bawah).
+
+## Menjalankan lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the starter seed during setup. The site is available at http://localhost:4321.
+Buka `http://localhost:4321`. Untuk mengisi database lokal dari seed:
 
-## Want Cloudflare Instead?
+```bash
+# sekali saja, dari root repo
+npx emdash seed seed/seed.json --database data.db --uploads-dir uploads --content
+```
 
-See the [Cloudflare variant](../starter-cloudflare) for a version that deploys to Cloudflare Workers with D1 and R2.
+Atau buka `http://localhost:4321/_emdash/api/setup/dev-bypass` untuk membuat
+admin pengembangan dan menerapkan seed.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/starter-cloudflare)
+Variabel lokal yang dipakai saat menjalankan server:
 
-## See Also
+```bash
+DATABASE_PATH=/absolute/path/to/data.db
+UPLOADS_PATH=/absolute/path/to/uploads
+EMDASH_SITE_URL=http://localhost:4321
+```
 
-- [All templates](../)
-- [EmDash documentation](https://docs.emdashcms.com/)
+## Environment produksi
+
+| Variabel | Keterangan |
+|---|---|
+| `EMDASH_ENCRYPTION_KEY` | Kunci enkripsi EmDash |
+| `EMDASH_SITE_URL` | `https://fursapedia.com` |
+| `DATABASE_PATH` | Path SQLite persisten, di luar folder deploy |
+| `UPLOADS_PATH` | Folder upload persisten, di luar folder deploy |
+| `BREVO_API_KEY` | API key Brevo untuk newsletter (opsional) |
+| `BREVO_LIST_ID` | ID list Brevo tujuan pendaftaran (opsional) |
+
+Jangan menyimpan nilai secret di repo atau di file yang ikut ter-commit.
+
+## Upgrade produksi
+
+Seed hanya diterapkan otomatis saat instalasi pertama. Untuk database yang
+sudah berjalan, gunakan dua seed upgrade berikut **setelah backup** database
+dan folder upload:
+
+```bash
+# 1. Schema berita, kategori, tag, byline, menu, dan redirect.
+npx emdash seed seed/upgrade-news.json \
+  --database /path/persisten/emdash.db \
+  --uploads-dir /path/persisten/uploads \
+  --on-conflict=update --content
+
+# 2. Halaman statis baru. Seed ini hanya menambah halaman yang belum ada.
+npx emdash seed seed/upgrade-pages.json \
+  --database /path/persisten/emdash.db \
+  --uploads-dir /path/persisten/uploads \
+  --on-conflict=skip --content
+```
+
+`upgrade-news.json` tidak berisi contoh artikel berita, sehingga konten
+redaksi yang sudah ada tidak ditimpa. `upgrade-pages.json` memakai
+`--on-conflict=skip`, jadi halaman yang sudah ada juga tidak diubah.
+
+Setelah upgrade, restart aplikasi dan verifikasi `/berita`, `/tentang`,
+`/rss.xml`, dan `/sitemap.xml`.
+
+## Struktur penting
+
+| Path | Isi |
+|---|---|
+| `src/pages/berita/` | Arsip dan detail berita |
+| `src/pages/kategori/`, `src/pages/tag/`, `src/pages/penulis/` | Arsip taksonomi dan penulis |
+| `src/components/news/` | Kartu berita, TOC, share, newsletter |
+| `src/layouts/News.astro` | Layout halaman berita |
+| `src/lib/news.ts` | Query, formatting, SEO, dan helper berita |
+| `src/styles/news.css` | Desain modul berita |
+| `seed/seed.json` | Schema + konten demo untuk instalasi baru |
+| `seed/upgrade-news.json` | Upgrade schema/navigasi untuk database yang sudah ada |
+| `seed/upgrade-pages.json` | Penambahan halaman statis tanpa menimpa konten |

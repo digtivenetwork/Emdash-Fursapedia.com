@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ilustrasi risiko di balik imbal hasil tinggi">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111d"/>
+      <stop offset=".55" stop-color="#0c2135"/>
+      <stop offset="1" stop-color="#07141f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset=".62" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="warn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102a40"/>
+      <stop offset="1" stop-color="#081725"/>
+    </linearGradient>
+    <radialGradient id="glow-warm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow2" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+    <pattern id="grid2" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#6ea8c9" stroke-opacity=".075" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg2)"/>
+  <rect width="1200" height="675" fill="url(#grid2)"/>
+  <ellipse cx="300" cy="380" rx="330" ry="300" fill="url(#glow-cool)"/>
+  <ellipse cx="910" cy="330" rx="330" ry="300" fill="url(#glow-warm)"/>
+
+  <g opacity=".5" fill="#a7c7dd">
+    <circle cx="102" cy="110" r="2"/>
+    <circle cx="156" cy="84" r="1.3"/>
+    <circle cx="1098" cy="104" r="1.8"/>
+    <circle cx="1042" cy="72" r="1.2"/>
+    <circle cx="118" cy="566" r="1.5"/>
+    <circle cx="1080" cy="578" r="1.7"/>
+    <circle cx="1006" cy="548" r="1.1"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="600" y="92" fill="#fcd34d" font-size="15" font-weight="700" letter-spacing="7">FURSAPEDIA · ANALISIS</text>
+    <text x="600" y="168" fill="#ffffff" font-size="64" font-weight="900" letter-spacing="-1">IMBAL HASIL TINGGI</text>
+    <text x="600" y="205" fill="#a9c2d6" font-size="20" letter-spacing="1">Apa risiko yang tidak ikut dijelaskan?</text>
+  </g>
+
+  <!-- Chart panel -->
+  <g transform="translate(92 285)" filter="url(#shadow2)">
+    <rect x="0" y="0" width="620" height="292" rx="22" fill="url(#panel)" stroke="#35536c" stroke-width="1.5"/>
+    <g opacity=".7" stroke="#3f5f77" stroke-width="1">
+      <path d="M40 70H580M40 120H580M40 170H580M40 220H580"/>
+    </g>
+    <g opacity=".55" fill="#809bb0" font-family="Arial, Helvetica, sans-serif" font-size="12">
+      <text x="22" y="74">100</text>
+      <text x="28" y="124">75</text>
+      <text x="28" y="174">50</text>
+      <text x="28" y="224">25</text>
+    </g>
+    <path d="M40 238L138 214L222 180L304 188L390 140L468 96L560 58" fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 238L138 214L222 180L304 188L390 140L468 96L560 58L560 248L40 248Z" fill="url(#line)" opacity=".09"/>
+    <path d="M468 96L520 168L574 196" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"/>
+    <circle cx="468" cy="96" r="10" fill="#fbbf24" stroke="#fff7d6" stroke-width="3"/>
+    <text x="468" y="72" text-anchor="middle" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">PUNCAK</text>
+    <text x="310" y="282" text-anchor="middle" fill="#7f9ab0" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2">WAKTU</text>
+  </g>
+
+  <!-- Warning triangle -->
+  <g transform="translate(760 300)" filter="url(#shadow2)">
+    <path d="M130 0l130 226H0L130 0z" fill="url(#warn)" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="116" y="70" width="28" height="92" rx="14" fill="#3b2a05"/>
+    <circle cx="130" cy="188" r="16" fill="#3b2a05"/>
+  </g>
+
+  <!-- Risk labels -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="406" y="582" width="388" height="42" rx="21" fill="#2a1b06" stroke="#f59e0b" stroke-opacity=".6"/>
+    <text x="600" y="609" fill="#fcd34d" font-size="16" font-weight="700" letter-spacing="1.4">PERIKSA RISIKO, BUKAN HANYA IMBAL</text>
+  </g>
+
+  <rect x="0" y="662" width="1200" height="13" fill="#f97316" opacity=".85"/>
+</svg>

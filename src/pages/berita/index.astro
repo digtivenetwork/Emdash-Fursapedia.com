@@ -5,10 +5,10 @@ import NewsCard from "../../components/news/NewsCard.astro";
 import NewsletterForm from "../../components/news/NewsletterForm.astro";
 import { POSTS_PER_PAGE, queryPosts } from "../../lib/news";
 
-const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const requestedCursor = Astro.url.searchParams.get("cursor") || undefined;
 
 const [postsResult, categoriesResult] = await Promise.all([
-	queryPosts({ limit: POSTS_PER_PAGE, cursor }),
+	queryPosts({ limit: POSTS_PER_PAGE, cursor: requestedCursor }),
 	getTaxonomyTermsWithCacheHint("category", { includeCounts: true }),
 ]);
 
@@ -19,11 +19,16 @@ if (Astro.cache?.enabled) {
 
 const posts = postsResult.posts;
 const categories = categoriesResult.data;
+const cursor = postsResult.usedCursor;
 const isFirstPage = !cursor;
 
-const lead = isFirstPage ? posts[0] : undefined;
-const highlights = isFirstPage ? posts.slice(1, 3) : [];
-const gridPosts = isFirstPage ? posts.slice(3) : posts;
+const featured = isFirstPage
+	? posts.find((post) => post.data.is_featured)
+	: undefined;
+const lead = isFirstPage ? (featured ?? posts[0]) : undefined;
+const remaining = posts.filter((post) => post.id !== lead?.id);
+const highlights = isFirstPage ? remaining.slice(0, 2) : [];
+const gridPosts = isFirstPage ? remaining.slice(2) : posts;
 ---
 
 <News

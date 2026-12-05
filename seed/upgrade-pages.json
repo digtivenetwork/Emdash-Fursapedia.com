@@ -1,0 +1,557 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Fursapedia Pages Upgrade",
+		"description": "Halaman statis Fursapedia (tentang, metodologi, kebijakan). Seed ini hanya menambah halaman yang belum ada dan tidak menimpa konten yang sudah ada.",
+		"author": "Fursapedia"
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "tentang",
+				"slug": "tentang",
+				"status": "published",
+				"data": {
+					"title": "Tentang Fursapedia",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fursapedia adalah portal berita dan direktori broker yang membantu pembaca memahami produk keuangan, regulasi, dan risiko investasi di Indonesia.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa yang kami lakukan",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami mengumpulkan informasi dari regulator, bursa, dan sumber publik lain, lalu menyajikannya dalam bahasa yang mudah dipahami. Setiap artikel berita ditulis untuk memberi konteks, bukan sekadar mengulang siaran pers.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Prinsip editorial",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami memisahkan konten editorial dari kerja sama komersial. Jika sebuah artikel memuat tautan afiliasi, hal itu akan dijelaskan secara terbuka. Kami juga terbuka terhadap koreksi data dan akan memperbarui artikel bila ada informasi baru yang relevan.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kontak",
+									"_key": "pg-5-span"
+								}
+							],
+							"_key": "pg-5"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pertanyaan, koreksi, atau masukan dapat dikirim melalui halaman kontak. Untuk informasi tentang cara kami memverifikasi data broker, lihat halaman metodologi verifikasi.",
+									"_key": "pg-6-span"
+								}
+							],
+							"_key": "pg-6"
+						}
+					]
+				}
+			},
+			{
+				"id": "metodologi-verifikasi",
+				"slug": "metodologi-verifikasi",
+				"status": "published",
+				"data": {
+					"title": "Metodologi Verifikasi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fursapedia memeriksa data broker dari sumber resmi seperti Bappebti, bursa berjangka, dan kliring. Kami tidak menganggap data dari iklan atau materi pemasaran broker sebagai bukti tunggal.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apa yang kami periksa",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami mencocokkan nama badan hukum, nomor izin, status izin, jenis kegiatan yang diizinkan, serta keberadaan rekening resmi. Untuk produk tertentu, kami juga mencatat platform yang tersedia dan peringatan regulator.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keterbatasan",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Status izin dapat berubah kapan saja. Tanggal verifikasi dicantumkan agar pembaca tahu kapan data terakhir diperiksa. Informasi di Fursapedia bukan pengganti pengecekan langsung ke regulator.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "pedoman-ulasan",
+				"slug": "pedoman-ulasan",
+				"status": "published",
+				"data": {
+					"title": "Pedoman Ulasan",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ulasan di Fursapedia bertujuan membantu pembaca memahami kelebihan dan keterbatasan suatu produk atau layanan. Kami tidak menerima imbalan untuk mengubah kesimpulan editorial.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cara kami menilai",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Penilaian mempertimbangkan legalitas, transparansi biaya, kemudahan penggunaan, kualitas layanan, dan kejelasan informasi risiko. Setiap klaim faktual sedapat mungkin ditautkan ke sumber publik.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Koreksi",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Jika Anda menemukan kesalahan data, kirimkan bukti pendukung melalui halaman kontak. Kami akan meninjau dan memperbarui artikel bila diperlukan.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "kebijakan-privasi",
+				"slug": "kebijakan-privasi",
+				"status": "published",
+				"data": {
+					"title": "Kebijakan Privasi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fursapedia menghormati privasi pembaca. Kami hanya mengumpulkan data yang diperlukan untuk menjalankan situs, mengirim newsletter bila Anda berlangganan, dan memahami performa konten secara agregat.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Data yang kami kumpulkan",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Data yang Anda kirim secara sukarela, seperti alamat email untuk newsletter atau pesan melalui formulir kontak. Kami juga dapat memproses data teknis dasar seperti jenis perangkat dan halaman yang dikunjungi.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Penggunaan data",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Alamat email digunakan untuk mengirim newsletter dan informasi yang relevan. Anda dapat berhenti berlangganan kapan saja melalui tautan di setiap email. Kami tidak menjual data pribadi kepada pihak ketiga.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "penafian-risiko",
+				"slug": "penafian-risiko",
+				"status": "published",
+				"data": {
+					"title": "Penafian Risiko",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Seluruh informasi di Fursapedia bersifat umum dan edukatif. Informasi ini bukan rekomendasi investasi, ajakan membeli atau menjual produk tertentu, maupun jaminan hasil.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Risiko pasar",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Investasi dan trading memiliki risiko, termasuk kehilangan sebagian atau seluruh modal. Kinerja masa lalu tidak menjamin hasil di masa depan. Pastikan Anda memahami produk sebelum mengambil keputusan.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Tanggung jawab pembaca",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keputusan investasi sepenuhnya menjadi tanggung jawab pembaca. Konsultasikan dengan penasihat keuangan yang berwenang jika diperlukan, dan selalu periksa informasi terbaru dari regulator.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "syarat-ketentuan",
+				"slug": "syarat-ketentuan",
+				"status": "published",
+				"data": {
+					"title": "Syarat & Ketentuan",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dengan mengakses Fursapedia, Anda setuju untuk menggunakan situs ini secara wajar dan tidak menyalahgunakannya untuk kegiatan yang melanggar hukum.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hak kekayaan intelektual",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Teks, desain, dan elemen visual Fursapedia dilindungi hukum yang berlaku. Anda boleh membagikan tautan artikel, tetapi tidak boleh menyalin seluruh konten tanpa izin tertulis.",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Perubahan",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami dapat memperbarui syarat dan ketentuan ini dari waktu ke waktu. Versi terbaru akan dipublikasikan di halaman ini.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			},
+			{
+				"id": "kontak",
+				"slug": "kontak",
+				"status": "published",
+				"data": {
+					"title": "Kontak Redaksi",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Punya pertanyaan, koreksi data, atau usulan topik? Kirimkan pesan ke redaksi Fursapedia melalui alamat email resmi yang tercantum di halaman ini.",
+									"_key": "pg-0-span"
+								}
+							],
+							"_key": "pg-0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Email",
+									"_key": "pg-1-span"
+								}
+							],
+							"_key": "pg-1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "redaksi@fursapedia.com",
+									"_key": "pg-2-span"
+								}
+							],
+							"_key": "pg-2"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Waktu respons",
+									"_key": "pg-3-span"
+								}
+							],
+							"_key": "pg-3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Kami berusaha merespons pesan dalam 2–3 hari kerja. Untuk koreksi yang menyangkut data broker, sertakan tautan atau dokumen pendukung agar proses peninjauan lebih cepat.",
+									"_key": "pg-4-span"
+								}
+							],
+							"_key": "pg-4"
+						}
+					]
+				}
+			}
+		]
+	}
+}
