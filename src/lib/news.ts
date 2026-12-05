@@ -168,18 +168,21 @@ export function formatDateTime(value: Date | string | null | undefined): string 
 	}).format(date);
 }
 
+function nodeText(node: unknown): string {
+	if (typeof node === "string") return node;
+	if (!node || typeof node !== "object") return "";
+	const { text, children } = node as { text?: unknown; children?: unknown };
+	if (typeof text === "string") return text;
+	if (Array.isArray(children)) return children.map(nodeText).join("");
+	return "";
+}
+
 export function blockText(block: unknown): string {
 	if (typeof block === "string") return block;
 	if (!block || typeof block !== "object") return "";
 	const children = (block as { children?: unknown }).children;
 	if (!Array.isArray(children)) return "";
-	return children
-		.map((child) =>
-			child && typeof child === "object" && "text" in child
-				? String((child as { text?: unknown }).text ?? "")
-				: "",
-		)
-		.join("");
+	return children.map(nodeText).join("");
 }
 
 export function readingTime(blocks: PortableTextBlock[] | null | undefined): number {
